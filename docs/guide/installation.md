@@ -5,11 +5,12 @@
 | Dependency | Version | Notes |
 | --- | --- | --- |
 | `vue` | `^3.5.0` | Peer dependency |
-| `tailwindcss` | `^3.4.0` | Peer dependency; Tailwind 3 config format |
+| `tailwindcss` | `^3.4.0 \|\| ^4.0.0` | Peer dependency; Tailwind CSS v4 setup shown here |
 
 Both peers are declared on the package, so your package manager will warn if they are
-missing or out of range. Tailwind 4 is outside the peer range: the preset targets
-Tailwind 3's `presets` / `darkMode` config format.
+missing or out of range. The JavaScript preset is loaded in Tailwind 4 through the
+`@config` directive; Tailwind 3 keeps working with the same preset for consumers such as
+`@nuxtjs/tailwindcss` v6.
 
 The library also depends on [Reka UI](https://reka-ui.com) for accessible primitives and
 on [`@lucide/vue`](https://lucide.dev) for icons. They install with the package; you do

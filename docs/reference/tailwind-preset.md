@@ -2,7 +2,14 @@
 
 The `@myghf/ui` preset maps every `--myghf-*` token to a Tailwind utility and sets the library's
 `darkMode` strategy. It is the default export of `@myghf/ui/tailwind-preset` (built to
-`dist/tailwindPreset.js`):
+`dist/tailwindPreset.js`). In Tailwind CSS v4, load the JavaScript config from CSS with
+`@config`:
+
+```css
+/* app.css */
+@import 'tailwindcss';
+@config './tailwind.config.js';
+```
 
 ```js
 // tailwind.config.js
@@ -22,6 +29,7 @@ The preset provides:
   `muted` (plus the `grey` alias);
 - the font families — `font-sans`, `font-serif`, `font-ar`;
 - the `popover` and `dialog` shadows;
+- the `accordion-down` and `accordion-up` height animations;
 - `darkMode: ['class', '.dark']`.
 
 > Import `@myghf/ui/tokens.css` as well. Every colour value is
@@ -113,8 +121,18 @@ stacks — the brand fonts are not bundled, so consumers must supply them. See t
 | `shadow-popover` | `0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)` | Popovers, menus, dropdowns |
 | `shadow-dialog` | `0 20px 25px -5px rgb(0 0 0 / 0.25)` | Dialogs and drawers |
 
-Beyond the families and shadows above, the preset adds no other `theme` extensions, so the rest of
-Tailwind's default scale stays available.
+## Animations
+
+| Utility | Keyframes | Use |
+| --- | --- | --- |
+| `animate-accordion-down` | `height: 0` → `var(--reka-accordion-content-height)` | Opening an accordion panel |
+| `animate-accordion-up` | `var(--reka-accordion-content-height)` → `height: 0` | Closing an accordion panel |
+
+Both run for `200ms ease-out`. The `Accordion` component applies them only under `motion-safe:`,
+so reduced-motion users get an instant open/close.
+
+Beyond the families, shadows, and animations above, the preset adds no other `theme` extensions, so
+the rest of Tailwind's default scale stays available.
 
 ## Notes
 

@@ -18,9 +18,19 @@ Import the token stylesheet **once**, from your app entry stylesheet:
 
 It defines the `--myghf-*` custom properties on `:root` and a dark block under both
 `[data-theme='dark']` and `.dark`. Import it before your own rules so your overrides win by
-source order.
+source order. The [preset step](#2-load-the-tailwind-preset) below adds Tailwind itself.
 
 ## 2. Load the Tailwind preset
+
+Tailwind CSS v4 loads JavaScript config files from CSS. Import Tailwind and point it at your
+config with `@config` (adjust the path if your config lives elsewhere):
+
+```css
+/* app.css */
+@import 'tailwindcss';
+@import '@myghf/ui/tokens.css';
+@config './tailwind.config.js';
+```
 
 ```js
 // tailwind.config.js
@@ -31,6 +41,10 @@ export default {
   content: [/* your globs */, './node_modules/@myghf/ui/dist/**/*.js'],
 }
 ```
+
+On Tailwind CSS v3, use the same `tailwind.config.js` and keep the `@tailwind base;`,
+`@tailwind components;`, and `@tailwind utilities;` directives instead of `@import 'tailwindcss';`
+and `@config`.
 
 The preset provides:
 

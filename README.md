@@ -14,7 +14,7 @@
 | Dependency | Version | Notes |
 | --- | --- | --- |
 | [`vue`](https://vuejs.org) | `^3.5.0` (peer) | Vue 2 is not supported. |
-| [`tailwindcss`](https://tailwindcss.com) | `^3.4.0` (peer) | **Tailwind CSS v4 is not supported** — the preset is a v3-style JavaScript preset, and v4 configures through CSS instead. |
+| [`tailwindcss`](https://tailwindcss.com) | `^3.4.0 \|\| ^4.0.0` (peer) | Tailwind CSS v4 is supported through `@config`; v3 remains supported for `@nuxtjs/tailwindcss` v6. |
 | [`nuxt`](https://nuxt.com) | `^3.0.0 \|\| ^4.0.0` (optional peer) | Only needed for the `@myghf/ui/nuxt` module; plain Vue apps skip it. |
 | [`@nuxtjs/tailwindcss`](https://tailwindcss.nuxtjs.org) | `^6.0.0` (optional peer) | Required for the module's automatic Tailwind wiring. |
 | Node.js | `>=18.0.0` | The package ships ESM. Building it, and the release workflow, need Node `>=22.14.0`. |
@@ -28,14 +28,14 @@ install the packed tarball in clean Vue and Nuxt projects.
 npm install @myghf/ui
 ```
 
-Import the design tokens once in your app entry stylesheet:
+Import Tailwind, the design tokens, and the preset's config in your app entry stylesheet:
 
 ```css
 /* app.css */
+@import 'tailwindcss';
 @import '@myghf/ui/tokens.css';
+@config './tailwind.config.js';
 ```
-
-Then load the Tailwind preset and include the library's output in your `content` globs:
 
 ```js
 // tailwind.config.js
