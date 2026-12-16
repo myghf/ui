@@ -36,6 +36,7 @@ const open = ref('clinical')
 | --- | --- | --- | --- |
 | `modelValue` | `string \| string[]` | — | Open item value(s). Bind with `v-model`. |
 | `type` | `'single' \| 'multiple'` | `'single'` | One open item, or several. |
+| `exclusive` | `boolean` | `true` unless `type="multiple"` | Opening one item closes the others. Overrides `type` when set. |
 | `collapsible` | `boolean` | `true` | When `single`, allow closing the open item. |
 | `disabled` | `boolean` | `false` | Disables every item. |
 
@@ -63,6 +64,8 @@ const open = ref('clinical')
 - reka-ui renders each header as a `button` with `aria-expanded` and `aria-controls`, wired to a
   panel with `role="region"`; <kbd>Enter</kbd>/<kbd>Space</kbd> toggle it, and the chevron is
   decorative (`aria-hidden`).
+- Panels animate their height open and closed using the preset's `accordion-down` and
+  `accordion-up` animations. The motion is skipped under `prefers-reduced-motion: reduce`.
 
 ## Dark mode & RTL
 

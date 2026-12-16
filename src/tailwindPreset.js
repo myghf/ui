@@ -93,6 +93,20 @@ export default {
         popover: '0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)',
         dialog: '0 20px 25px -5px rgb(0 0 0 / 0.25)',
       },
+      keyframes: {
+        'accordion-down': {
+          from: { height: '0' },
+          to: { height: 'var(--reka-accordion-content-height)' },
+        },
+        'accordion-up': {
+          from: { height: 'var(--reka-accordion-content-height)' },
+          to: { height: '0' },
+        },
+      },
+      animation: {
+        'accordion-down': 'accordion-down 200ms ease-out',
+        'accordion-up': 'accordion-up 200ms ease-out',
+      },
     },
   },
 }

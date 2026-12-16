@@ -1,24 +1,35 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { AccordionRoot } from 'reka-ui'
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
     /** Open item value(s). Bind with `v-model`. */
     modelValue?: string | string[]
     type?: 'single' | 'multiple'
+    /**
+     * Keep only one item open at a time: opening another closes the rest.
+     * Overrides `type` when set; defaults to `true` unless `type="multiple"`.
+     */
+    exclusive?: boolean
     /** When `single`, allow closing the open item. */
     collapsible?: boolean
     disabled?: boolean
   }>(),
-  { type: 'single', collapsible: true, disabled: false },
+  { exclusive: undefined, collapsible: true, disabled: false },
 )
+
+const resolvedType = computed<'single' | 'multiple'>(() => {
+  const exclusive = props.exclusive ?? props.type !== 'multiple'
+  return exclusive ? 'single' : 'multiple'
+})
 
 const emit = defineEmits<{ 'update:modelValue': [value: string | string[]] }>()
 </script>
 
 <template>
   <AccordionRoot
-    :type="type"
+    :type="resolvedType"
     :collapsible="collapsible"
     :disabled="disabled"
     :model-value="modelValue"

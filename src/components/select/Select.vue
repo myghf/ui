@@ -167,7 +167,7 @@ function remove(value: unknown) {
         v-if="open"
         position="popper"
         :side-offset="4"
-        class="z-50 min-w-[--reka-select-trigger-width] rounded-md border border-border bg-surface p-1 shadow-popover"
+        class="z-50 min-w-[var(--reka-select-trigger-width)] rounded-md border border-border bg-surface p-1 shadow-popover"
       >
         <SelectItem
           v-for="opt in options"
