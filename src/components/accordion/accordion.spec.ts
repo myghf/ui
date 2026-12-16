@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { mount } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
-import { h } from 'vue'
+import { defineComponent, h, nextTick, ref } from 'vue'
 import Accordion from './Accordion.vue'
 import AccordionItem from './AccordionItem.vue'
 
@@ -15,6 +15,35 @@ function mountAccordion(props: Record<string, unknown> = {}) {
       ],
     },
   })
+}
+
+function mountStatefulAccordion(
+  props: Record<string, unknown> = {},
+  initialValue: string | string[] = 'a',
+) {
+  const Host = defineComponent({
+    setup() {
+      const open = ref<string | string[]>(initialValue)
+      return () =>
+        h(
+          Accordion,
+          {
+            ...props,
+            modelValue: open.value,
+            'onUpdate:modelValue': (value: string | string[]) => {
+              open.value = value
+            },
+          },
+          {
+            default: () => [
+              h(AccordionItem, { value: 'a', title: 'Section A' }, { default: () => 'Body A' }),
+              h(AccordionItem, { value: 'b', title: 'Section B' }, { default: () => 'Body B' }),
+            ],
+          },
+        )
+    },
+  })
+  return mount(Host)
 }
 
 describe('Accordion', () => {
@@ -54,5 +83,33 @@ describe('Accordion', () => {
     })
     expect(custom.find('h2').exists()).toBe(true)
     expect(custom.find('h3').exists()).toBe(false)
+  })
+
+  it('animates the content open and closed, only when motion is safe', () => {
+    const content = mountAccordion({ modelValue: 'a' }).find('[role="region"]')
+    expect(content.classes()).toContain('overflow-hidden')
+    expect(content.classes()).toContain('motion-safe:data-[state=open]:animate-accordion-down')
+    expect(content.classes()).toContain('motion-safe:data-[state=closed]:animate-accordion-up')
+    expect(content.classes()).not.toContain('data-[state=closed]:hidden')
+  })
+
+  it('closes the other item when exclusive is enabled even if type is multiple', async () => {
+    const wrapper = mountStatefulAccordion({ type: 'multiple', exclusive: true }, 'a')
+    await wrapper.findAll('button')[1].trigger('click')
+    await nextTick()
+
+    const triggers = wrapper.findAll('button')
+    expect(triggers[0].attributes('aria-expanded')).toBe('false')
+    expect(triggers[1].attributes('aria-expanded')).toBe('true')
+  })
+
+  it('allows multiple open items when exclusive is false', async () => {
+    const wrapper = mountStatefulAccordion({ exclusive: false }, ['a'])
+    await wrapper.findAll('button')[1].trigger('click')
+    await nextTick()
+
+    const triggers = wrapper.findAll('button')
+    expect(triggers[0].attributes('aria-expanded')).toBe('true')
+    expect(triggers[1].attributes('aria-expanded')).toBe('true')
   })
 })

@@ -39,7 +39,9 @@ const headingTag = computed(() => `h${props.headingLevel}`)
         />
       </AccordionTrigger>
     </AccordionHeader>
-    <AccordionContent class="pb-3 text-sm text-muted data-[state=closed]:hidden">
+    <AccordionContent
+      class="overflow-hidden pb-3 text-sm text-muted motion-safe:data-[state=open]:animate-accordion-down motion-safe:data-[state=closed]:animate-accordion-up"
+    >
       <slot />
     </AccordionContent>
   </RekaAccordionItem>
