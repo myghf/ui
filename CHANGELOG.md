@@ -1,5 +1,12 @@
 # @myghf/ui
 
+## 0.14.0
+
+### Minor Changes
+
+- c9f1fd5: feat(accordion): animate open/close and add an exclusive prop
+- 79cfe37: feat: support Tailwind CSS v4 and upgrade repo tooling to Tailwind 4.3.5
+
 ## 0.13.0
 
 ### Minor Changes
