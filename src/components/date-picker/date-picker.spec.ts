@@ -96,6 +96,48 @@ describe('DatePicker', () => {
     expect(picker.get('[data-test="weekdays"]').text()).toMatch(/^Sun/i)
   })
 
+  it('opens localized month and year selector views from the header', async () => {
+    const wrapper = await open({
+      mode: 'date',
+      locale: 'en-US',
+      modelValue: new Date(2026, 8, 27),
+    })
+    const picker = panel(wrapper)
+    expect(picker.get('[data-test="month-label"]').text()).toContain('September')
+    await picker.get('[data-test="month-trigger"]').trigger('click')
+    const monthOptions = picker.findAll('[data-test^="month-option-"]')
+    expect(monthOptions).toHaveLength(12)
+    expect(monthOptions[0].text()).toBe('Jan')
+    await picker.get('[data-test="month-option-1"]').trigger('click')
+    expect(picker.get('[data-test="month-label"]').text()).toContain('January')
+    expect(picker.findAll('[data-test="weekdays"] button').length).toBeGreaterThan(0)
+
+    await picker.get('[data-test="year-trigger"]').trigger('click')
+    expect(picker.get('[data-test="year-range"]').text()).toContain('2016')
+    expect(picker.get('[data-test="year-range"]').text()).toContain('2027')
+    await picker.get('[data-test="year-option-2024"]').trigger('click')
+    expect(picker.get('[data-test="month-label"]').text()).toContain('2024')
+  })
+
+  it('pages by year ranges and years in the selector views', async () => {
+    const picker = panel(
+      await open({ mode: 'date', locale: 'en-US', modelValue: new Date(2026, 8, 27) }),
+    )
+    await picker.get('[data-test="year-trigger"]').trigger('click')
+    await picker.get('[data-test="previous-year-range"]').trigger('click')
+    expect(picker.get('[data-test="year-range"]').text()).toContain('2004')
+    await picker.get('[data-test="year-option-2004"]').trigger('click')
+    expect(picker.get('[data-test="month-label"]').text()).toContain('2004')
+    await picker.get('[data-test="month-trigger"]').trigger('click')
+    await picker.get('[data-test="previous-year"]').trigger('click')
+    expect(picker.get('[data-test="months-year-trigger"]').text()).toBe('2003')
+  })
+
+  it('uses the AHC CalendarDays icon on the trigger', async () => {
+    const wrapper = await open({ mode: 'date' })
+    expect(wrapper.get('[aria-haspopup="dialog"] svg').classes()).toContain('lucide-calendar-days')
+  })
+
   it('flips navigation chevrons in RTL', async () => {
     const picker = panel(await open())
     expect(picker.get('[aria-label="Previous month"]').html()).toContain('rtl:rotate-180')
@@ -160,6 +202,13 @@ describe('DatePicker Hijri calendar', () => {
   it('stays Gregorian by default', async () => {
     const picker = panel(await open({ mode: 'date', locale: 'en-US' }))
     expect(picker.get('[data-test="month-label"]').text()).not.toMatch(/14\d\d/)
+  })
+
+  it('keeps Hijri calendars on month paging without month/year views', async () => {
+    const picker = panel(await hijri())
+    expect(picker.find('[data-test="month-label"]').exists()).toBe(true)
+    expect(picker.find('[data-test="month-trigger"]').exists()).toBe(false)
+    expect(picker.find('[data-test="year-trigger"]').exists()).toBe(false)
   })
 
   it('formats the selected date in the Hijri calendar', async () => {
