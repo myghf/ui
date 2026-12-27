@@ -1,8 +1,14 @@
 // @vitest-environment jsdom
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { defineComponent, h } from 'vue'
-import { createConfig, defaultConfig, provideMyGhfConfig, useMyGhfConfig } from './config'
+import {
+  createConfig,
+  defaultConfig,
+  provideMyGhfConfig,
+  useMyGhfConfig,
+  useProvidedLocale,
+} from './config'
 
 function probe() {
   const state: { config: ReturnType<typeof useMyGhfConfig> | null } = { config: null }
@@ -38,6 +44,42 @@ describe('createConfig', () => {
     const config = createConfig({ locale: 'ar', labels: { close: 'Done' } })
     expect(config.labels.close).toBe('Done')
     expect(config.labels.clear).toBe('مسح')
+  })
+})
+
+describe('useProvidedLocale', () => {
+  it('returns undefined without a provider and does not warn', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    let locale: string | undefined = 'unset'
+    const Probe = defineComponent({
+      setup() {
+        locale = useProvidedLocale()
+        return () => h('div')
+      },
+    })
+    mount(Probe)
+    expect(locale).toBeUndefined()
+    expect(warn).not.toHaveBeenCalled()
+    warn.mockRestore()
+  })
+
+  it('returns the provided locale', () => {
+    let locale: string | undefined = 'unset'
+    const Probe = defineComponent({
+      setup() {
+        locale = useProvidedLocale()
+        return () => h('div')
+      },
+    })
+    mount(
+      defineComponent({
+        setup() {
+          provideMyGhfConfig(createConfig({ locale: 'ar-EG' }))
+          return () => h(Probe)
+        },
+      }),
+    )
+    expect(locale).toBe('ar-EG')
   })
 })
 
