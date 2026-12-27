@@ -12,6 +12,15 @@ is an ancestor of) the components that call `useToast()`, and the injected store
 available from any descendant. `createToastStore()` builds a store directly when you need
 to share or pre-seed one.
 
+**AHC drop-in bridge:** mounted `bare` (`<Toaster />` with no `store` prop and no default
+slot), `Toaster` renders a `vue-sonner` `<Toaster>` configured to AHC's defaults
+(`top-right`, `richColors`, close button, 4200ms, theme from `useTheme`, font/border radius
+options), so existing `toast.success()` / `toast.error()` calls display without changing
+call sites. Import `vue-sonner/style.css` in the consumer app (as AHC does in its
+`main.css`). When a `store` prop or default slot is present, the custom Reka toast store
+renders with the AHC white card (`rounded-xl border border-border bg-surface shadow-lg`,
+status icon, mono/muted metadata).
+
 The normal pattern is to call `useToast()` in a component that lives inside `<Toaster>`:
 
 ```vue

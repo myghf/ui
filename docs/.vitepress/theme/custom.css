@@ -3,6 +3,7 @@
 
 /* Tailwind, using the MYGHF preset from docs/tailwind.config.js. */
 @import 'tailwindcss';
+@import 'vue-sonner/style.css';
 @config '../../tailwind.config.js';
 
 /*

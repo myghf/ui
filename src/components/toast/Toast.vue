@@ -48,10 +48,7 @@ const defaultIcons: Record<Tone, string> = {
     :type="type"
     data-toast-root
     :data-duration="resolvedDuration"
-    :class="[
-      'pointer-events-auto flex w-full items-start gap-3 rounded-lg p-4 text-sm shadow-popover',
-      toneClasses[severity].soft,
-    ]"
+    class="pointer-events-auto flex w-full items-start gap-3 rounded-xl border border-border bg-surface p-4 text-sm text-foreground shadow-lg"
     @update:open="(open) => !open && emit('close')"
   >
     <Icon
@@ -60,12 +57,12 @@ const defaultIcons: Record<Tone, string> = {
     />
 
     <div class="min-w-0 flex-1">
-      <ToastTitle v-if="item.title" class="font-medium">
+      <ToastTitle v-if="item.title" class="font-medium text-foreground">
         {{ item.title }}
       </ToastTitle>
       <ToastDescription
         v-if="item.description"
-        :class="['leading-relaxed', item.title ? 'mt-1' : '']"
+        :class="['text-[0.8125rem] leading-relaxed text-muted', item.title ? 'mt-1' : '']"
       >
         {{ item.description }}
       </ToastDescription>
@@ -74,7 +71,7 @@ const defaultIcons: Record<Tone, string> = {
     <RekaToastAction
       v-if="item.action"
       :alt-text="item.action.label"
-      class="-my-1 shrink-0 rounded-md px-2 py-1 font-medium transition-colors hover:bg-black/10 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+      class="-my-1 shrink-0 rounded-lg px-2 py-1 font-medium text-primary-600 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
       @click="item.action.onClick()"
     >
       {{ item.action.label }}
@@ -83,7 +80,7 @@ const defaultIcons: Record<Tone, string> = {
     <ToastClose
       v-if="item.closable !== false"
       :aria-label="labels.close"
-      class="-me-1 -mt-1 shrink-0 rounded-md p-1 transition-colors hover:bg-black/10 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+      class="-me-1 -mt-1 shrink-0 rounded-lg p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
     >
       <X class="size-4" />
     </ToastClose>
