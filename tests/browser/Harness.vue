@@ -6,13 +6,21 @@ import {
   AccordionItem,
   Alert,
   Avatar,
+  Badge,
   BarChart,
   Breadcrumbs,
   Button,
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
   Checkbox,
   Combobox,
   DataTable,
   type DataTableFeatures,
+  DateInput,
   DatePicker,
   DropdownMenu,
   DropdownMenuContent,
@@ -31,6 +39,12 @@ import {
   RadioGroup,
   Select,
   SelectButton,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Separator,
+  Skeleton,
   Sparkline,
   Spinner,
   StatCard,
@@ -56,6 +70,7 @@ import {
   Timeline,
   TimelineItem,
   Tooltip,
+  TooltipHint,
 } from '@myghf/ui'
 
 const checked = ref(true)
@@ -64,7 +79,8 @@ const radio = ref('a')
 const segmented = ref('a')
 const tab = ref('one')
 const accordion = ref('a')
-const picked = ref('')
+const picked = ref<string | null>(null)
+const isoDate = ref<string | null>(null)
 const combobox = ref('')
 const text = ref('')
 const number = ref(3)
@@ -123,8 +139,14 @@ const harnessExpanded: Record<string, boolean> = { r1: true }
           <Button variant="secondary">Secondary</Button>
           <Button variant="destructive">Destructive</Button>
           <Button variant="outline">Outline</Button>
+          <Button variant="success">Success</Button>
+          <Button variant="warning">Warning</Button>
+          <Button variant="link">Link</Button>
+          <Button variant="soft">Soft</Button>
+          <Button size="lg">Large</Button>
           <Button variant="ghost">Ghost</Button>
           <Button size="icon" icon="plus" aria-label="Add record" />
+          <Button size="icon-lg" icon="settings" aria-label="Settings" />
           <Button disabled>Disabled</Button>
           <Button loading>Saving</Button>
         </Inline>
@@ -137,6 +159,28 @@ const harnessExpanded: Record<string, boolean> = { r1: true }
           <Tag tone="danger">Danger</Tag>
           <Tag tone="success" removable>Removable</Tag>
         </Inline>
+
+        <Inline gap="sm">
+          <Badge>Default</Badge>
+          <Badge variant="secondary">Secondary</Badge>
+          <Badge variant="outline">Outline</Badge>
+          <Badge variant="success">Stable</Badge>
+          <Badge variant="warning">Review</Badge>
+          <Badge variant="info">Info</Badge>
+          <Badge variant="destructive">Critical</Badge>
+          <Badge variant="accent">Cardiology</Badge>
+        </Inline>
+
+        <h2 class="text-lg font-semibold text-foreground">Card</h2>
+        <Card>
+          <CardHeader>
+            <CardTitle>Referral volumes</CardTitle>
+            <CardDescription>Cardiology procedures this quarter.</CardDescription>
+          </CardHeader>
+          <CardContent>Card content</CardContent>
+          <CardFooter><Button size="sm" variant="outline">Export</Button></CardFooter>
+        </Card>
+        <Separator />
 
         <Stack gap="sm">
           <Alert tone="info" title="Info" description="Informational message." />
@@ -167,7 +211,16 @@ const harnessExpanded: Record<string, boolean> = { r1: true }
         </FormField>
 
         <FormField label="Unit">
-          <Select v-model="picked" :options="selectOptions" placeholder="Pick a unit" clearable />
+          <Select v-model="picked">
+            <SelectTrigger clearable aria-label="Unit">
+              <SelectValue placeholder="Pick a unit" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem v-for="option in selectOptions" :key="option.value" :value="option.value">
+                {{ option.label }}
+              </SelectItem>
+            </SelectContent>
+          </Select>
         </FormField>
 
         <FormField label="Notes">
@@ -185,6 +238,11 @@ const harnessExpanded: Record<string, boolean> = { r1: true }
         <FormField label="Admission date">
           <DatePicker v-model="date" />
         </FormField>
+
+        <div class="grid gap-2">
+          <Label for="harness-iso-date">ISO date</Label>
+          <DateInput v-model="isoDate" input-id="harness-iso-date" />
+        </div>
 
         <FormField label="Appointment time">
           <TimePicker v-model="time" hour-format="12" :minute-step="15" />
@@ -232,6 +290,7 @@ const harnessExpanded: Record<string, boolean> = { r1: true }
 
       <Inline gap="sm">
         <Tooltip text="Saves and closes"><Button size="sm">Save</Button></Tooltip>
+        <TooltipHint text="Save record"><Button size="sm" variant="soft">Hover hint</Button></TooltipHint>
         <Popover>
           <template #trigger><Button size="sm" variant="outline">Filters</Button></template>
           <p class="text-sm text-muted">Filter the records here.</p>
