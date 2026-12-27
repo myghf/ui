@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import DateInputBasic from '../.vitepress/theme/demos/date-input/basic.vue'
+</script>
+
 # DateInput
 
 `DateInput` is the AHC Analytics drop-in date field: an editable ISO `YYYY-MM-DD` input
@@ -23,9 +27,9 @@ const date = ref<string | null>('2026-12-27')
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `modelValue` | `string \| null` | `null` | Selected date as an ISO `YYYY-MM-DD` string, or `null` when empty. |
-| `inputId` | `string` | — | `id` applied to the text input for external labels. |
+| `inputId` | `string` | FormField id | `id` applied to the text input for external labels. Falls back to the enclosing `FormField` id; explicit `inputId` wins. |
 | `disabled` | `boolean` | `false` | Disables the input, calendar trigger, and footer actions. |
-| `invalid` | `boolean` | `false` | Applies the error border/ring and sets `aria-invalid`. Typing an unparseable value also marks the input invalid. |
+| `invalid` | `boolean` | FormField / `false` | Applies the error border/ring (`border-error-500`, `ring-error-500/25`) and sets `aria-invalid`. Falls back to the enclosing `FormField`; unparseable typed text also marks the input invalid. |
 | `placeholder` | `string` | `'YYYY-MM-DD'` | Placeholder shown when empty. |
 
 ## Events
@@ -46,8 +50,11 @@ const date = ref<string | null>('2026-12-27')
 
 ## Accessibility
 
-- The input is a native text input with `inputmode="numeric"`, `maxlength="10"`, and
-  `aria-haspopup="dialog"`; the calendar button has `aria-label="Open datepicker"`.
+- The input is a native text input with `inputmode="numeric"` and `maxlength="10"`; the
+  calendar button has `aria-label="Open datepicker"`, `aria-haspopup="dialog"`, and
+  `aria-expanded` reflecting the popover state.
+- Inside a `FormField`, the input inherits the field `id`, `aria-describedby` (description
+  and error ids), `aria-invalid`, and `required`; explicit props win.
 - The calendar lives in a Reka `Popover` anchored to the field; focus moves into the
   popover on open and returns on close.
 - Provide a visible `<Label>` via `input-id` or an `aria-label`.

@@ -107,6 +107,33 @@ export default defineNuxtConfig({
 | `prefix` | `string` | `''` | Optional prefix added to every auto-imported **component** name. With `prefix: 'My'` the button is registered as `<MyButton>`; the unprefixed `<Button>` is no longer auto-registered (import it explicitly if you still need it). Composables and utilities are never prefixed. |
 | `tailwind` | `boolean` | `true` | Wire the Tailwind preset and content glob into `@nuxtjs/tailwindcss`. Set to `false` to opt out and silence the "not detected" warning. |
 
+## Fonts and toast CSS
+
+The module wires `@myghf/ui/tokens.css` automatically, but two optional assets are app-level
+imports (just like in the [Setup guide](/guide/setup)):
+
+1. **Fonts** — load Instrument Sans Variable and IBM Plex Mono with Fontsource (or your own
+   `@font-face` rules) in `nuxt.config.ts` `css` or a client plugin:
+
+   ```ts
+   // nuxt.config.ts
+   export default defineNuxtConfig({
+     modules: ['@myghf/ui/nuxt', '@nuxtjs/tailwindcss'],
+     css: [
+       '@fontsource-variable/instrument-sans',
+       '@fontsource/ibm-plex-mono/400.css',
+       '@fontsource/ibm-plex-mono/500.css',
+       '@fontsource/ibm-plex-mono/600.css',
+       'vue-sonner/style.css',
+     ],
+   })
+   ```
+
+2. **Toaster CSS** — if you use the bare `<Toaster />` vue-sonner bridge (AHC-compatible
+   `toast.success()` etc.), include `vue-sonner/style.css` as shown above. `vue-sonner` ships
+   as a dependency of `@myghf/ui`; add it directly if your package manager does not expose
+   transitive packages (`npm install vue-sonner`).
+
 ## What the module wires
 
 At setup the module adds:
@@ -120,8 +147,8 @@ At setup the module adds:
   glob (`./node_modules/@myghf/ui/dist/**/*.js`) is part of the Tailwind config, so
   Tailwind can see the classes the library ships.
 - **Tailwind preset** — the `@myghf/ui/tailwind-preset` object is part of the same
-  Tailwind config, giving you the brand scales, semantic colours, fonts,
-  shadows, and `darkMode: ['class', '.dark']`.
+  Tailwind config, giving you the brand scales, semantic colours, font families,
+  AHC radius/spacing/shadow/motion scales, and `darkMode: ['class', '.dark']`.
 - **Components** — when component auto-imports are enabled, every component export is
   registered with Nuxt's `addComponent`, so `<Button>`, `<FormField>`, `<DropdownMenu>`,
   and the rest work in any template without an import.

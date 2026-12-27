@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import DialogBasic from '../.vitepress/theme/demos/dialog/basic.vue'
 import DialogSizes from '../.vitepress/theme/demos/dialog/sizes.vue'
+import DialogForm from '../.vitepress/theme/demos/dialog/form.vue'
 </script>
 
 # Dialog
@@ -71,6 +72,17 @@ default panel is `max-w-lg` and scrolls its body when content exceeds `90vh`.
 </Demo>
 
 <<< ../.vitepress/theme/demos/dialog/sizes.vue
+
+### Controlled form dialog
+
+Combine the compound parts with `FormField`, `Input`, `Textarea`, and `DialogClose` for a
+controlled form modal. `DialogClose as-child` closes the dialog from any custom control.
+
+<Demo>
+  <DialogForm />
+</Demo>
+
+<<< ../.vitepress/theme/demos/dialog/form.vue
 
 ## Parts
 

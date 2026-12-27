@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import SeparatorBasic from '../.vitepress/theme/demos/separator/basic.vue'
+</script>
+
 # Separator
 
 `Separator` is a hairline divider built on Reka UI's `Separator`. It defaults to a
@@ -16,6 +20,19 @@ import { Separator } from '@myghf/ui'
   </div>
 </template>
 ```
+
+## Examples
+
+### Horizontal and vertical
+
+The default separator is a full-width horizontal hairline. For inline metadata groups,
+set `orientation="vertical"` and give the separator a height with `class`.
+
+<Demo>
+  <SeparatorBasic />
+</Demo>
+
+<<< ../.vitepress/theme/demos/separator/basic.vue
 
 ## Props
 

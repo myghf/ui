@@ -27,9 +27,13 @@ The preset provides:
   (steps `50`–`900`);
 - the semantic colours — `background`, `foreground`, `surface`, `surface-muted`, `border`,
   `muted` (plus the `grey` alias);
-- the font families — `font-sans`, `font-serif`, `font-ar`;
-- the `popover` and `dialog` shadows;
-- the `accordion-down` and `accordion-up` height animations;
+- the font families — `sans` (Instrument Sans Variable → Helvetica Neue), `mono` (IBM Plex
+  Mono), `serif` (Trajan Pro), and `ar` (GE SS Two);
+- the AHC radius scale — `sm` 4px, `md` 6px, `lg` 8px, `xl` 10px, `2xl` 12px;
+- the spacing additions — `0.75` (3px), `4.5`, `5.5`, `8.5`, `9.5` (38px controls);
+- shadows — `xs`, `sm`, `md`, `lg`, plus the legacy `popover` and `dialog` aliases;
+- motion — `accordion-down`/`accordion-up`, `overlay-in`/`overlay-out`, `pop-in`/`pop-out`,
+  and `progress-slide`;
 - `darkMode: ['class', '.dark']`.
 
 > Import `@myghf/ui/tokens.css` as well. Every colour value is
@@ -103,23 +107,53 @@ works on brand and semantic colours alike:
 
 ## Font families
 
-| Utility | Stack |
-| --- | --- |
-| `font-sans` | `Helvetica Neue`, `Helvetica`, `Arial`, `sans-serif` |
-| `font-serif` | `Trajan Pro`, `Trajan`, `Times New Roman`, `serif` |
-| `font-ar` | `GE SS Two`, `Adobe Arabic`, `Segoe UI`, `Tahoma`, `sans-serif` |
+| Utility | Stack | Use |
+| --- | --- | --- |
+| `font-sans` | `Instrument Sans Variable`, `Instrument Sans`, `Helvetica Neue`, `Helvetica`, `Arial`, `sans-serif` | Default UI/body copy (AHC-aligned) |
+| `font-mono` | `IBM Plex Mono`, `ui-monospace`, `SFMono-Regular`, `Menlo`, `monospace` | Numerals, KPIs, table headers, eyebrows, timestamps, codes |
+| `font-serif` | `Trajan Pro`, `Trajan`, `Times New Roman`, `serif` | Formal or ceremonial headlines |
+| `font-ar` | `GE SS Two`, `Adobe Arabic`, `Segoe UI`, `Tahoma`, `sans-serif` | Arabic / RTL content (`<div dir="rtl" class="font-ar">`) |
 
-`font-sans` is the default for body and UI copy; `font-serif` is reserved for formal or ceremonial
-headlines; set `font-ar` on RTL content (`<div dir="rtl" class="font-ar">`). These are fallback
-stacks — the brand fonts are not bundled, so consumers must supply them. See the
-[RTL & bilingual guide](/guide/rtl) and `DESIGN.md`.
+The brand/UI fonts are not bundled — load Instrument Sans Variable and IBM Plex Mono with
+Fontsource (or your own `@font-face` rules) to get the exact AHC look; otherwise the fallback
+stacks apply. See [Installation](/guide/installation), the [RTL & bilingual guide](/guide/rtl), and
+`DESIGN.md`.
+
+## Radius
+
+| Utility | Value | Use |
+| --- | --- | --- |
+| `rounded-sm` | `0.25rem` | Tiny chips/indicators |
+| `rounded-md` | `0.375rem` | Checkboxes, badges, small inner controls |
+| `rounded-lg` | `0.5rem` | Menu items, segmented triggers, small buttons |
+| `rounded-xl` | `0.625rem` | Buttons, inputs, selects, pills, popovers |
+| `rounded-2xl` | `0.75rem` | Cards, dialogs, large sheets |
+
+## Spacing additions
+
+The preset adds the AHC control sizes on top of Tailwind's default spacing scale:
+
+| Key | Value | Example |
+| --- | --- | --- |
+| `0.75` | `0.1875rem` (3px) | `h-0.75` progress track |
+| `4.5` | `1.125rem` | `size-4.5` checkbox/radio/switch thumb |
+| `5.5` | `1.375rem` | `h-5.5` switch track |
+| `8.5` | `2.125rem` | `size-8.5` avatars |
+| `9.5` | `2.375rem` (38px) | `h-9.5` buttons/inputs/selects |
+
+Because Tailwind spacing feeds `size-*`, `w-*`, `h-*`, and padding utilities, classes like
+`h-9.5`, `w-9.5`, `size-4.5`, and `size-9.5` work in both Tailwind v3 and v4.
 
 ## Shadows
 
 | Utility | Value | Use |
 | --- | --- | --- |
-| `shadow-popover` | `0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)` | Popovers, menus, dropdowns |
-| `shadow-dialog` | `0 20px 25px -5px rgb(0 0 0 / 0.25)` | Dialogs and drawers |
+| `shadow-xs` | `0 1px 2px rgb(0 0 0 / 0.05)` | Controls, buttons, inputs |
+| `shadow-sm` | `0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)` | Cards, banners |
+| `shadow-md` | same as `shadow-sm` | Mid-depth floating elements/tooltips |
+| `shadow-lg` | `0 20px 25px -5px rgb(0 0 0 / 0.2)` | Popovers, menus, selects, dialogs, drawers, toasts |
+| `shadow-popover` | same as `shadow-sm` | Legacy alias kept for existing consumers |
+| `shadow-dialog` | `0 20px 25px -5px rgb(0 0 0 / 0.25)` | Legacy alias kept for existing consumers |
 
 ## Animations
 
@@ -127,12 +161,17 @@ stacks — the brand fonts are not bundled, so consumers must supply them. See t
 | --- | --- | --- |
 | `animate-accordion-down` | `height: 0` → `var(--reka-accordion-content-height)` | Opening an accordion panel |
 | `animate-accordion-up` | `var(--reka-accordion-content-height)` → `height: 0` | Closing an accordion panel |
+| `animate-overlay-in` | `opacity: 0` → `1` (200ms ease-out) | Dialog/drawer/overlay enter |
+| `animate-overlay-out` | `opacity: 1` → `0` (150ms ease-in forwards) | Overlay exit |
+| `animate-pop-in` | `opacity: 0; scale: 0.95` → `opacity: 1; scale: 1` (200ms ease-out) | Popover/select/menu/tooltip enter |
+| `animate-pop-out` | `opacity: 1; scale: 1` → `opacity: 0; scale: 0.95` (150ms ease-in forwards) | Popover/select/menu exit |
+| `animate-progress-slide` | `translateX(-120%)` → `translateX(360%)` (1.1s ease-in-out infinite) | Indeterminate progress bar |
 
-Both run for `200ms ease-out`. The `Accordion` component applies them only under `motion-safe:`,
-so reduced-motion users get an instant open/close.
+Components pair these with `motion-reduce:animate-none` (or `motion-safe:` on accordion) so
+reduced-motion users get instant state changes.
 
-Beyond the families, shadows, and animations above, the preset adds no other `theme` extensions, so
-the rest of Tailwind's default scale stays available.
+Beyond the colour families and the extensions above, the rest of Tailwind's default scale stays
+available.
 
 ## Notes
 

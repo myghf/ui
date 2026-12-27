@@ -46,6 +46,12 @@ Two consequences follow:
   `muted` — describe roles rather than hues, so semantic utilities adapt to dark mode with
   no extra classes.
 
+Beyond colours, the Tailwind preset adds **typography, radius, shadow, spacing, and motion
+scales** (for example `font-sans` → Instrument Sans Variable, `font-mono` → IBM Plex Mono,
+`rounded-xl` 10px, `h-9.5`/`size-9.5` 38px controls, `shadow-xs`/`shadow-lg`, `animate-pop-in`).
+Those live in the preset rather than `tokens.css`; see the
+[Tailwind preset reference](/reference/tailwind-preset) for the full tables.
+
 ## Overriding tokens
 
 Override any `--myghf-*` variable **after** importing `tokens.css`:

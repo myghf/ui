@@ -1,6 +1,10 @@
 import type { Theme } from 'vitepress'
 import DefaultTheme from 'vitepress/theme'
 import { useTheme } from '@myghf/ui'
+import '@fontsource-variable/instrument-sans'
+import '@fontsource/ibm-plex-mono/400.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/ibm-plex-mono/600.css'
 import Demo from './Demo.vue'
 import './custom.css'
 

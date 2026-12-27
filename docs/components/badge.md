@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import BadgeVariants from '../.vitepress/theme/demos/badge/variants.vue'
+</script>
+
 # Badge
 
 `Badge` is a compact AHC-style metadata label: mono uppercase text on a soft tinted
@@ -16,6 +20,20 @@ import { Badge } from '@myghf/ui'
   <Badge variant="outline">Cardiology</Badge>
 </template>
 ```
+
+## Examples
+
+### Variants
+
+The eight tonal variants cover solid status labels (`default`, `secondary`) and soft
+tinted metadata (`success`, `warning`, `info`, `destructive`, `accent`, `outline`). Every
+tinted variant has a paired `dark:` treatment.
+
+<Demo>
+  <BadgeVariants />
+</Demo>
+
+<<< ../.vitepress/theme/demos/badge/variants.vue
 
 ## Props
 

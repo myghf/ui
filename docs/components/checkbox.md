@@ -81,8 +81,8 @@ None. `Checkbox` does not call `defineExpose`.
 ## Dark mode & RTL
 
 - The box styles from semantic tokens (`bg-surface`, `border-border`) and turns `primary-500`
-  when checked, so it adapts to dark mode automatically. The focus ring uses
-  `dark:focus-visible:ring-offset-background` so it stays visible on dark surfaces.
+  when checked, so it adapts to dark mode automatically. Focus uses
+  `focus-visible:ring-2 focus-visible:ring-primary-500/35` with no offset color dependency.
 - The control has no directional layout: the check glyph is centred and there is no physical
   padding, so it needs no RTL override. Place it with logical flex/gap utilities in your own
   layout.

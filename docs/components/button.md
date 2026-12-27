@@ -66,6 +66,26 @@ accessible name.
 
 <<< ../.vitepress/theme/demos/button/icons.vue
 
+### As-child links and `buttonVariants`
+
+`as-child` renders the single slotted element as the button, merging the button's classes and
+attributes onto it (useful for `RouterLink`/`<a>`). `buttonVariants` returns the same class
+recipe directly when you need to style a custom element.
+
+```vue
+<script setup lang="ts">
+import { Button, buttonVariants } from '@myghf/ui'
+</script>
+
+<template>
+  <Button as-child variant="outline">
+    <RouterLink to="/reports">Reports</RouterLink>
+  </Button>
+  <Button variant="success" size="lg">Save changes</Button>
+  <a :class="buttonVariants({ variant: 'soft', size: 'sm' })" href="/reports">Reports</a>
+</template>
+```
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -124,10 +144,11 @@ None. `Button` does not call `defineExpose`.
 
 - `outline` and `ghost` style from semantic tokens (`bg-surface`, `text-foreground`,
   `border-border`, `hover:bg-surface-muted`), so they adapt to dark mode automatically.
-- `default`, `secondary`, and `destructive` use brand-scale backgrounds with white text;
-  brand scales do not change in dark mode, so these are identical in both themes. The
-  focus-ring offset uses `dark:focus-visible:ring-offset-background` so the ring stays
-  visible on dark surfaces.
+- `default`, `secondary`, `destructive`, `success`, and `warning` use brand-scale
+  backgrounds; `default` stays on `primary-700` so white text meets WCAG AA. `outline`,
+  `ghost`, `link`, and `soft` adapt through semantic/dark variants (`dark:text-primary-300`
+  for link text). The focus-ring offset uses `dark:focus-visible:ring-offset-background` so
+  the ring stays visible on dark surfaces.
 - Buttons are direction-neutral: sizes use symmetric `px-*` padding and the base uses
   `gap-2`, an inline-flex layout, and `whitespace-nowrap`. No logical-property overrides
   are required.

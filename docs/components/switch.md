@@ -81,8 +81,9 @@ None. `Switch` does not call `defineExpose`.
 ## Dark mode & RTL
 
 - The track styles from semantic tokens (`bg-surface-muted` off, `bg-primary-500` on) and the
-  thumb is `bg-surface`, so it adapts to dark mode automatically. The focus ring uses
-  `dark:focus-visible:ring-offset-background` so it stays visible on dark surfaces.
+  thumb is `bg-white`, with `focus-visible:ring-2 focus-visible:ring-primary-500/35` and
+  `focus-visible:ring-offset-2`, so it adapts to dark mode automatically. Invalid switches use
+  `border-error-500` and `aria-invalid`.
 - The thumb animates with logical translation: `data-[state=checked]:translate-x-*` in LTR
   and `rtl:data-[state=checked]:-translate-x-*` in RTL, so the knob moves toward the trailing
   edge in both directions.

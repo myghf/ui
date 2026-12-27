@@ -54,7 +54,8 @@
   --vp-c-border: rgb(var(--myghf-border));
   --vp-c-gutter: rgb(var(--myghf-border));
   /* type */
-  --vp-font-family-base: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --vp-font-family-base: 'Instrument Sans Variable', 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --vp-font-family-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /*

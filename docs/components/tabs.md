@@ -63,14 +63,30 @@ anywhere, including controls outside the tab strip. `TabsContent` accepts
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `modelValue` | `string` | — | Value of the active tab. Bind it with `v-model`. |
+| `defaultValue` | `string` | — | Initial tab for uncontrolled usage. |
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Forwarded to Reka `TabsRoot`. |
+| `activationMode` | `'automatic' \| 'manual'` | `'automatic'` | Forwarded to Reka `TabsRoot`. |
+| `unmountOnHide` | `boolean` | `true` | Unmounts inactive panels when `true`. |
+| `asChild` | `boolean` | `false` | Render through the slotted child. |
 
-`Tabs` renders reka's `TabsRoot` and forwards only `modelValue`; the reka defaults apply
-(horizontal orientation, automatic activation, inactive panels unmounted).
+`Tabs` forwards all Reka `TabsRootProps` and emits `update:modelValue`; layout classes can be
+passed through normal attribute/class fallthrough. A minimal uncontrolled example:
+
+```vue
+<Tabs default-value="overview">
+  <TabsList>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="vitals">Vitals</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview">Overview panel</TabsContent>
+  <TabsContent value="vitals" :padding="true">Vitals panel</TabsContent>
+</Tabs>
+```
 
 ### TabsList
 
-No props. Renders reka's `TabsList` as the tab strip; extra attributes fall through to the
-underlying element.
+Accepts Reka `TabsListProps` + `class`. Renders the segmented AHC pill track; `class` is
+merged with `cn` so `w-full`, `sm:w-auto`, or grid utilities can override the default.
 
 ### TabsTrigger
 
@@ -78,6 +94,9 @@ underlying element.
 | --- | --- | --- | --- |
 | `value` | `string` | — (required) | Associates the trigger with the `TabsContent` of the same value. |
 | `disabled` | `boolean` | `false` | Removes the trigger from keyboard navigation and prevents activation. |
+| `class` | `string` | — | Merged onto the trigger via `cn`. |
+
+All remaining Reka `TabsTriggerProps` are forwarded.
 
 ### TabsContent
 
@@ -85,6 +104,7 @@ underlying element.
 | --- | --- | --- | --- |
 | `value` | `string` | — (required) | The tab this panel belongs to. |
 | `padding` | `boolean` | `false` | Adds `pt-4` above the panel when set to `true`. |
+| `class` | `string` | — | Merged onto the panel via `cn`. |
 
 ## Events
 
@@ -119,11 +139,11 @@ Drive the component through the bound `modelValue`.
   <kbd>Arrow Left</kbd>/<kbd>Arrow Right</kbd> (and <kbd>Home</kbd>/<kbd>End</kbd>) move
   between triggers. With the default automatic activation, moving focus also activates the
   tab.
-- `Tabs` does **not** expose reka's `orientation`, `activationMode`, or `dir` props, so you
-  cannot switch to vertical layout or manual activation through the wrapper.
-- Inactive panels are unmounted by default, so any local state inside a hidden
-  `TabsContent` is discarded when you switch away. Keep long-lived state above `Tabs` (or in
-  a store). The `padding` prop is purely presentational.
+- `Tabs` forwards Reka's `orientation`, `activationMode`, `unmountOnHide`, `dir`, and
+  `asChild` props, so vertical layout and manual activation work through the wrapper.
+- Inactive panels are unmounted by default (`unmountOnHide`), so any local state inside a
+  hidden `TabsContent` is discarded when you switch away. Keep long-lived state above
+  `Tabs` (or in a store). The `padding` prop is purely presentational.
 
 ## Dark mode & RTL
 

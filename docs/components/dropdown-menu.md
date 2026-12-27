@@ -186,7 +186,7 @@ react to `select` on the items.
 ## Dark mode & RTL
 
 - The content uses semantic tokens (`bg-surface`, `border-border`, `text-foreground`,
-  `shadow-popover`); highlighted and disabled items use `surface-muted` and opacity, so
+  `shadow-lg`, `z-[100]`); highlighted and disabled items use `surface-muted` and opacity, so
   both themes are covered.
 - Item layout is logical: an inline-flex row with `gap-2` and symmetric padding, so it
   needs no RTL override. `DropdownMenuContent`'s `align` and `side` are resolved by

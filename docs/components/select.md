@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import SelectBasic from '../.vitepress/theme/demos/select/basic.vue'
 import SelectMultiple from '../.vitepress/theme/demos/select/multiple.vue'
+import SelectFormField from '../.vitepress/theme/demos/select/form-field.vue'
 </script>
 
 # Select
@@ -62,12 +63,24 @@ and emits the new array on `update:modelValue`.
 
 <<< ../.vitepress/theme/demos/select/multiple.vue
 
+### Form field integration and disabled options
+
+Wrap the `Select` in [`FormField`](/components/form-field) to inherit `id`,
+`aria-describedby`, `invalid`, and `required`; `SelectTrigger` reads the field context via
+`useFieldControl`. Items can be individually `disabled`.
+
+<Demo>
+  <SelectFormField />
+</Demo>
+
+<<< ../.vitepress/theme/demos/select/form-field.vue
+
 ## Parts
 
 | Component | Description |
 | --- | --- |
 | `Select` | Root (`SelectRootProps`/emits): `modelValue`, `defaultValue`, `multiple`, `disabled`, `required`, `name`, `dir`. Provides the clear context (`null`) used by a clearable trigger and form-field `required` wiring. |
-| `SelectTrigger` | Relative wrapper + combobox button (`h-9.5 rounded-xl border-border bg-surface shadow-xs`, blue focus ring). Props: Reka `SelectTriggerProps` + `class`, `clearable`, `invalid`, `required`, `id`. Uses `useFieldControl` for `FormField` wiring. |
+| `SelectTrigger` | Relative wrapper + combobox button (`h-9.5 rounded-xl border-border bg-surface shadow-xs`, blue focus ring). Props: all Reka `SelectTriggerProps` (including `asChild`/`as`, forwarded to the trigger; `asChild` renders the single slotted child) + `class`, `clearable`, `invalid`, `required`, `id`. Uses `useFieldControl` for `FormField` wiring. |
 | `SelectValue` | Reka `SelectValue` wrapper; pass `placeholder`. |
 | `SelectContent` | Portalled popper (`z-[100]`, `rounded-xl`, `border-border`, `bg-surface`, `shadow-lg`, max height 72, min width = trigger width, `p-1.5` viewport). Defaults `position="popper"`, `sideOffset=6`. Accepts `class` and Reka `SelectContent` props. |
 | `SelectItem` | Reka `SelectItem` with `rounded-lg` row, highlighted `surface-muted`, and a trailing check in `primary-500`. Accepts Reka `SelectItemProps` + `class`. |
@@ -96,5 +109,6 @@ and emits the new array on `update:modelValue`.
 - Trigger, content, items, and check use semantic tokens (`bg-surface`, `border-border`,
   `text-foreground`, `text-muted`, `bg-surface-muted`, `text-primary-500`) so dark mode is
   automatic.
-- Layout is logical: trigger padding, clear button `end-8`, content `pe-*`, and item
-  indicator `end-2.5`, so the control mirrors under RTL.
+- Layout is logical: trigger padding (`ps-3 pe-3`, `pe-12` when clearable), clear button
+  `end-8`, item `ps-2.5 pe-8`, and item indicator `end-2.5`, so the control mirrors under
+  RTL.

@@ -56,6 +56,16 @@ ring to `error-500` and sets `aria-invalid`; it is a **visual + ARIA** flag (see
 
 <<< ../.vitepress/theme/demos/input/sizes.vue
 
+### Uncontrolled and compact overrides
+
+Use `defaultValue` for an uncontrolled initial value and pass `class` to override utilities on
+the inner `<input>` (merged with `cn`, so conflicting classes resolve in your favor):
+
+```vue
+<Input defaultValue="Amina Farouk" placeholder="Patient name" />
+<Input class="h-8 w-60" placeholder="Compact search" />
+```
+
 ### Inside a FormField
 
 Wrap the input in `FormField` and it inherits the field `id`, the `aria-describedby` ids

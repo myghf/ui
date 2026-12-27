@@ -10,8 +10,9 @@ import { Button, Icon } from '@myghf/ui'
       <Button size="lg">Large</Button>
     </div>
     <div class="flex flex-wrap items-center gap-3">
-      <Button size="icon" aria-label="Search"><Icon name="search" /></Button>
       <Button size="icon-sm" aria-label="Search"><Icon name="search" /></Button>
+      <Button size="icon" aria-label="Search"><Icon name="search" /></Button>
+      <Button size="icon-lg" aria-label="Search"><Icon name="search" /></Button>
       <Button loading>Loading</Button>
       <Button disabled>Disabled</Button>
       <Button label="From the label prop" />

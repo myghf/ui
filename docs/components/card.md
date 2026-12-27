@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import CardBasic from '../.vitepress/theme/demos/card/basic.vue'
+</script>
+
 # Card
 
 The `Card` family provides AHC-style surfaces: a white `surface` panel with a hairline
@@ -30,6 +34,19 @@ import {
   </Card>
 </template>
 ```
+
+## Examples
+
+### Composed cards
+
+Stack `CardHeader` (title + description), `CardContent`, and `CardFooter` actions. The
+grid below shows two independent cards; each part accepts `class` for local overrides.
+
+<Demo>
+  <CardBasic />
+</Demo>
+
+<<< ../.vitepress/theme/demos/card/basic.vue
 
 ## Parts
 
