@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+// @ts-expect-error - the Tailwind preset is plain JS with no declaration file.
 import preset from '../tailwindPreset.js'
 
 const extend = (preset as { theme: { extend: Record<string, any> } }).theme.extend

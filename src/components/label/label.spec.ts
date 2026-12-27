@@ -20,10 +20,32 @@ describe('Label', () => {
 
   it('applies the shared label typography tokens', () => {
     const wrapper = mount(Label, { slots: { default: () => 'Email' } })
-    expect(wrapper.get('label').classes()).toContain('text-sm')
+    expect(wrapper.get('label').classes()).toContain('text-[0.8rem]')
     expect(wrapper.get('label').classes()).toContain('font-medium')
-    expect(wrapper.get('label').classes()).toContain('text-foreground')
-    expect(wrapper.get('label').classes()).toContain('text-start')
+    expect(wrapper.get('label').classes()).toContain('leading-none')
+  })
+
+  it('applies the AHC label recipe and merges class', () => {
+    const base = mount(Label, { slots: { default: () => 'Email' } }).get('label')
+    expect(base.classes()).toEqual(
+      expect.arrayContaining([
+        'flex',
+        'items-center',
+        'gap-2',
+        'text-[0.8rem]',
+        'font-medium',
+        'leading-none',
+        'text-foreground/85',
+      ]),
+    )
+
+    const wrapper = mount(Label, {
+      props: { class: 'text-error-600' },
+      slots: { default: () => 'Email' },
+    })
+    const label = wrapper.get('label')
+    expect(label.classes()).toContain('text-error-600')
+    expect(label.classes()).not.toContain('text-foreground/85')
   })
 
   it('uses the for prop', () => {

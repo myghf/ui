@@ -29,6 +29,8 @@ export type { MyGhfConfig, MyGhfLabels, CreateConfigOptions } from './lib/config
 export { default as ThemeToggle } from './components/theme-toggle/ThemeToggle.vue'
 export { default as Icon } from './components/icon/Icon.vue'
 export { default as Button } from './components/button/Button.vue'
+export { buttonVariants } from './components/button'
+export type { ButtonVariants } from './components/button'
 export { default as Input } from './components/input/Input.vue'
 export { default as InputNumber } from './components/input-number/InputNumber.vue'
 export { default as Textarea } from './components/textarea/Textarea.vue'

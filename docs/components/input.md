@@ -74,12 +74,14 @@ opt out per field.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `modelValue` | `string \| number \| null` | — | Bound value, used as the input's `value`. |
+| `defaultValue` | `string \| number` | — | Initial value when the input is used uncontrolled. |
 | `placeholder` | `string` | — | Placeholder text shown while empty. |
 | `disabled` | `boolean` | `false` | Disables the input and blocks interaction. |
 | `invalid` | `boolean` | `undefined` (→ FormField, else `false`) | Applies the error border and focus ring and sets `aria-invalid`. Falls back to the enclosing `FormField`. |
 | `leadingIcon` | `string` | — | Lucide icon name rendered before the text (decorative). |
 | `trailingIcon` | `string` | — | Lucide icon name rendered after the text (decorative). |
-| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Control height (`h-8` / `h-9` / `h-10`). |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Control height (`h-8` / `h-9.5` (38px) / `h-11`). |
+| `class` | `string` | — | Passed to the inner `<input>` and merged with `cn`, so it can override conflicting utilities (`<Input class="h-8" />`). |
 | `type` | `string` | `'text'` | Native input type (`email`, `password`, `search`, …). |
 | `id` | `string` | FormField id | Control id. Falls back to the enclosing `FormField` id; an explicit value wins. |
 | `name` | `string` | — | Native `name`, submitted with the form. |

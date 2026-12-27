@@ -1,33 +1,16 @@
 <script setup lang="ts">
 import { computed, useAttrs } from 'vue'
-import { tv, type VariantProps } from 'tailwind-variants'
+import { Primitive, type PrimitiveProps } from 'reka-ui'
+import { cn } from '../../lib/cn'
 import Icon from '../icon/Icon.vue'
+import { buttonVariants, type ButtonVariants } from './variants'
 
-const buttonVariants = tv({
-  base: 'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 data-[loading=true]:cursor-not-allowed',
-  variants: {
-    variant: {
-      default: 'bg-primary-700 text-white hover:bg-primary-800',
-      secondary: 'bg-secondary-500 text-white hover:bg-secondary-600',
-      destructive: 'bg-error-500 text-white hover:bg-error-600',
-      outline: 'border border-border bg-surface text-foreground hover:bg-surface-muted',
-      ghost: 'text-foreground hover:bg-surface-muted',
-    },
-    size: {
-      sm: 'h-8 px-3 text-xs',
-      default: 'h-9 px-4',
-      lg: 'h-10 px-6',
-      icon: 'size-9',
-      'icon-sm': 'size-8',
-    },
-  },
-  defaultVariants: { variant: 'default', size: 'default' },
-})
+defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(
   defineProps<{
-    variant?: VariantProps<typeof buttonVariants>['variant']
-    size?: VariantProps<typeof buttonVariants>['size']
+    variant?: ButtonVariants['variant']
+    size?: ButtonVariants['size']
     type?: 'button' | 'submit' | 'reset'
     disabled?: boolean
     loading?: boolean
@@ -39,6 +22,10 @@ const props = withDefaults(
     iconTrailing?: string
     /** Side the `icon` renders on. Defaults to `start`. */
     iconPos?: 'start' | 'end'
+    /** Element/component to render as. */
+    as?: PrimitiveProps['as']
+    /** Render as the single child element instead of wrapping it. */
+    asChild?: boolean
   }>(),
   {
     variant: 'default',
@@ -47,26 +34,54 @@ const props = withDefaults(
     disabled: false,
     loading: false,
     iconPos: 'start',
+    as: 'button',
+    asChild: false,
   },
 )
 
 const attrs = useAttrs()
 const isDisabled = computed(() => props.disabled || props.loading || Boolean(attrs.disabled))
+const isNativeButton = computed(
+  () => !props.asChild && (props.as === 'button' || props.as === undefined),
+)
+
+const passAttrs = computed(() => {
+  const { class: _class, ...rest } = attrs
+  return rest
+})
+
+const mergedClass = computed(() =>
+  cn(
+    buttonVariants({ variant: props.variant, size: props.size }),
+    attrs.class as string | undefined,
+  ),
+)
 </script>
 
 <template>
-  <button
-    :type="type"
-    :disabled="isDisabled"
-    :data-loading="loading || undefined"
-    :aria-busy="loading || undefined"
-    :class="buttonVariants({ variant, size })"
-    v-bind="attrs"
+  <Primitive
+    v-if="props.asChild"
+    :as-child="true"
+    :class="mergedClass"
+    v-bind="passAttrs"
+  >
+    <slot>{{ label }}</slot>
+  </Primitive>
+  <Primitive
+    v-else
+    :as="props.as"
+    :type="isNativeButton ? props.type : undefined"
+    :disabled="isNativeButton ? isDisabled : undefined"
+    :aria-disabled="!isNativeButton && isDisabled ? 'true' : undefined"
+    :data-loading="props.loading || undefined"
+    :aria-busy="props.loading || undefined"
+    :class="mergedClass"
+    v-bind="passAttrs"
   >
     <Icon v-if="loading" name="loader-circle" class="animate-spin" aria-hidden="true" />
     <Icon v-else-if="iconPos === 'start' && icon" :name="icon" aria-hidden="true" />
     <slot>{{ label }}</slot>
     <Icon v-if="iconTrailing" :name="iconTrailing" aria-hidden="true" />
     <Icon v-else-if="iconPos === 'end' && icon" :name="icon" aria-hidden="true" />
-  </button>
+  </Primitive>
 </template>

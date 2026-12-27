@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
+import { h } from 'vue'
 import Button from './Button.vue'
+import { buttonVariants } from './variants'
 
 /** The rendered lucide icon class, e.g. `lucide-plus` for `<Icon name="plus" />`. */
 const iconName = (icon: { classes: () => string[] }) =>
@@ -107,6 +109,48 @@ describe('Button', () => {
 
     expect(wrapper.attributes('aria-label')).toBe('Settings')
     expect(iconName(wrapper.get('[data-icon]'))).toBe('lucide-settings')
-    expect(wrapper.classes()).toContain('size-9')
+    expect(wrapper.classes()).toContain('size-9.5')
+  })
+
+  it('renders as a primitive with as-child child attributes', () => {
+    const wrapper = mount(Button, {
+      props: { asChild: true },
+      slots: { default: () => h('a', { href: '/next' }, 'Next') },
+    })
+
+    expect(wrapper.element.tagName).toBe('A')
+    expect(wrapper.attributes('href')).toBe('/next')
+  })
+
+  it('supports the AHC variants and sizes via buttonVariants', () => {
+    for (const variant of [
+      'default',
+      'destructive',
+      'success',
+      'warning',
+      'outline',
+      'secondary',
+      'ghost',
+      'link',
+      'soft',
+    ] as const) {
+      expect(buttonVariants({ variant })).toBeTruthy()
+    }
+    expect(buttonVariants({ variant: 'outline', size: 'default' })).toContain('h-9.5')
+    expect(buttonVariants({ variant: 'soft', size: 'icon-sm' })).toContain('size-8')
+  })
+
+  it('merges consumer class on the rendered control', () => {
+    const wrapper = mount(Button, { props: { class: 'w-full' }, slots: { default: () => 'Save' } })
+
+    expect(wrapper.classes()).toContain('w-full')
+    expect(wrapper.classes()).toContain('rounded-xl')
+  })
+
+  it('does not pair bg-primary-500 with white text on the default solid button', () => {
+    const cls = buttonVariants({ variant: 'default' })
+
+    expect(cls).toContain('bg-primary-700')
+    expect(cls).not.toContain('bg-primary-500')
   })
 })

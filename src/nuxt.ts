@@ -173,6 +173,7 @@ export const AUTO_IMPORT_COMPOSABLES = [
  */
 export const AUTO_IMPORT_UTILITIES = [
   'cn',
+  'buttonVariants',
   'toneClasses',
   'toPascalCase',
   'resolveIconName',

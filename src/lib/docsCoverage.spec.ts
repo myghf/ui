@@ -63,6 +63,7 @@ const MAP: Record<string, string> = {
 
   // Components — sub-components share their parent page.
   Button: 'components/button.md',
+  buttonVariants: 'components/button.md',
   Tag: 'components/tag.md',
   Alert: 'components/alert.md',
   Message: 'components/alert.md',

@@ -7,9 +7,10 @@ import ButtonRtl from '../.vitepress/theme/demos/button/rtl.vue'
 
 # Button
 
-`Button` is the primary action control. It renders a native `<button>` styled from the
-design tokens, with five visual variants, five sizes, optional leading/trailing icons, and
-built-in `loading` and `disabled` states.
+`Button` is the primary action control. It renders a Reka `Primitive` (`<button>` by default)
+styled from the design tokens, with nine AHC-aligned visual variants, six sizes, optional
+leading/trailing icons, `as`/`asChild` polymorphism, and built-in `loading` and `disabled`
+states. `buttonVariants` is exported for styling links or other elements with the same recipe.
 
 ```vue
 <script setup lang="ts">
@@ -27,9 +28,10 @@ import { Button } from '@myghf/ui'
 
 ### Variants
 
-Five variants cover the hierarchy of actions: `default` for the primary action,
-`secondary` for a supporting one, `destructive` for irreversible actions, and
-`outline`/`ghost` for lower-emphasis controls.
+Nine variants cover the hierarchy of actions: `default` for the primary action,
+`secondary` for a supporting one, `destructive` for irreversible actions, `success` and
+`warning` for feedback actions, `soft` for a primary-tinted low-emphasis action, and
+`outline`/`ghost`/`link` for lower-emphasis controls.
 
 <Demo>
   <ButtonVariants />
@@ -39,7 +41,7 @@ Five variants cover the hierarchy of actions: `default` for the primary action,
 
 ### Sizes and states
 
-`sm`, `default`, and `lg` set the control height; `icon` and `icon-sm` are square for
+`sm`, `default`, and `lg` set the control height; `icon`, `icon-sm`, and `icon-lg` are square for
 icon-only buttons. `loading` shows a leading spinner and disables the button while keeping
 the label visible, and `label` supplies the text without a slot.
 
@@ -68,8 +70,10 @@ accessible name.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'secondary' \| 'destructive' \| 'outline' \| 'ghost'` | `'default'` | Visual style. |
-| `size` | `'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-sm'` | `'default'` | Control height and padding. `icon` and `icon-sm` render a square button. |
+| `variant` | `'default' \| 'destructive' \| 'success' \| 'warning' \| 'outline' \| 'secondary' \| 'ghost' \| 'link' \| 'soft'` | `'default'` | Visual style. Solid primary uses `primary-700` with white text to meet WCAG AA; other accents use `primary-500`. |
+| `size` | `'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-sm' \| 'icon-lg'` | `'default'` | Control height and padding (`default` is 38px). Icon sizes render a square button. |
+| `as` | `PrimitiveProps['as']` | `'button'` | Element/component to render as (for example `'a'`). |
+| `asChild` | `boolean` | `false` | Render as the single slotted child element instead of wrapping it. |
 | `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | Native button type. Defaults to `button` so it never submits a form by accident. |
 | `disabled` | `boolean` | `false` | Disables the button and blocks pointer/keyboard interaction. |
 | `loading` | `boolean` | `false` | Shows a leading spinner, sets `aria-busy="true"` and `data-loading`, and disables the button while work is in flight. The label stays visible. |
