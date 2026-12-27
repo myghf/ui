@@ -11,8 +11,15 @@ describe('Skeleton', () => {
     expect(classes).toContain('bg-surface-muted')
   })
 
-  it('defaults to the medium rounded corner', () => {
-    expect(mount(Skeleton).classes()).toContain('rounded-md')
+  it('defaults to the extra-large rounded corner', () => {
+    expect(mount(Skeleton).classes()).toContain('rounded-xl')
+  })
+
+  it('merges consumer class with the skeleton recipe', () => {
+    const wrapper = mount(Skeleton, { props: { class: 'h-4 w-full' } })
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['animate-pulse', 'bg-surface-muted', 'rounded-xl', 'h-4', 'w-full']),
+    )
   })
 
   it('maps each rounded variant to its utility class', () => {
@@ -20,6 +27,7 @@ describe('Skeleton', () => {
       ['sm', 'rounded-sm'],
       ['md', 'rounded-md'],
       ['lg', 'rounded-lg'],
+      ['xl', 'rounded-xl'],
       ['full', 'rounded-full'],
     ] as const
 
@@ -31,7 +39,7 @@ describe('Skeleton', () => {
 
   it('leaves the corners square for rounded="none"', () => {
     const classes = mount(Skeleton, { props: { rounded: 'none' } }).classes()
-    for (const rounded of ['rounded-sm', 'rounded-md', 'rounded-lg', 'rounded-full']) {
+    for (const rounded of ['rounded-sm', 'rounded-md', 'rounded-lg', 'rounded-xl', 'rounded-full']) {
       expect(classes).not.toContain(rounded)
     }
   })

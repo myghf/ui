@@ -8,7 +8,7 @@ const EXPECTED = [
   'addDays', 'hijriParts', 'startOfHijriMonth', 'hijriMonthLength', 'hijriMonthLabel', 'formatHijriDate',
   'Button', 'buttonVariants', 'Input', 'InputNumber', 'Textarea', 'Password', 'FileUpload', 'Checkbox', 'Switch', 'RadioGroup', 'Combobox', 'Tag',
   'Label', 'FormField', 'FormDescription', 'FormMessage', 'FormErrors', 'useFormField', 'useFieldControl',
-  'Alert', 'Message', 'Spinner', 'Skeleton', 'Progress', 'Avatar',
+  'Alert', 'Message', 'Badge', 'Card', 'CardHeader', 'CardTitle', 'CardDescription', 'CardContent', 'CardFooter', 'Separator', 'Spinner', 'Skeleton', 'Progress', 'Avatar',
   'Tabs', 'TabsList', 'TabsTrigger', 'TabsContent',
   'Select', 'SelectButton', 'DatePicker', 'Dialog',
   'Drawer',

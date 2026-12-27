@@ -38,9 +38,10 @@ content inside the placeholder (for example a centred label).
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `rounded` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'full'` | `'md'` | Corner radius: `rounded-sm`, `rounded-md`, `rounded-lg`, or `rounded-full`. `none` leaves the corners square. |
+| `rounded` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl' \| 'full'` | `'xl'` | Corner radius: `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl` (default), or `rounded-full`. `none` leaves the corners square. |
 | `width` | `string` | `undefined` | Any CSS length, applied as an inline `width` (for example `'12rem'` or `'40%'`). |
 | `height` | `string` | `undefined` | Any CSS length, applied as an inline `height` (for example `'1rem'` or `'2.5rem'`). |
+| `class` | `string` | — | Merged onto the root `<div>` via `cn` so sizing/radius utilities can override defaults. |
 
 ## Events
 

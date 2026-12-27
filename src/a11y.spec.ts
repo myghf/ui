@@ -58,6 +58,33 @@ describe('a11y: actions & display', () => {
     )
   })
 
+  it('Badge', async () => {
+    await expectClean(mount(UI.Badge, { slots: { default: () => 'Stable' } }))
+  })
+
+  it('Card', async () => {
+    await expectClean(
+      mount(UI.Card, {
+        slots: {
+          default: () => [
+            h(UI.CardHeader as never, null, {
+              default: () => [
+                h(UI.CardTitle as never, null, { default: () => 'Referrals' }),
+                h(UI.CardDescription as never, null, { default: () => 'This quarter' }),
+              ],
+            }),
+            h(UI.CardContent as never, null, { default: () => 'Body' }),
+            h(UI.CardFooter as never, null, { default: () => 'Footer' }),
+          ],
+        },
+      }),
+    )
+  })
+
+  it('Separator', async () => {
+    await expectClean(mount(UI.Separator))
+  })
+
   it('Alert', async () => {
     await expectClean(
       mount(UI.Alert, {
