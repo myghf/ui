@@ -4,9 +4,31 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Helvetica Neue', 'Helvetica', 'Arial', 'sans-serif'],
+        sans: [
+          'Instrument Sans Variable',
+          'Instrument Sans',
+          'Helvetica Neue',
+          'Helvetica',
+          'Arial',
+          'sans-serif',
+        ],
+        mono: ['IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
         serif: ['Trajan Pro', 'Trajan', 'Times New Roman', 'serif'],
         ar: ['GE SS Two', 'Adobe Arabic', 'Segoe UI', 'Tahoma', 'sans-serif'],
+      },
+      borderRadius: {
+        sm: '0.25rem',
+        md: '0.375rem',
+        lg: '0.5rem',
+        xl: '0.625rem',
+        '2xl': '0.75rem',
+      },
+      spacing: {
+        '0.75': '0.1875rem',
+        '4.5': '1.125rem',
+        '5.5': '1.375rem',
+        '8.5': '2.125rem',
+        '9.5': '2.375rem',
       },
       colors: {
         primary: {
@@ -90,6 +112,10 @@ export default {
         grey: 'rgb(var(--myghf-muted) / <alpha-value>)',
       },
       boxShadow: {
+        xs: '0 1px 2px rgb(0 0 0 / 0.05)',
+        sm: '0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)',
+        md: '0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)',
+        lg: '0 20px 25px -5px rgb(0 0 0 / 0.2)',
         popover: '0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.06)',
         dialog: '0 20px 25px -5px rgb(0 0 0 / 0.25)',
       },
@@ -102,10 +128,35 @@ export default {
           from: { height: 'var(--reka-accordion-content-height)' },
           to: { height: '0' },
         },
+        'overlay-in': {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        'overlay-out': {
+          from: { opacity: '1' },
+          to: { opacity: '0' },
+        },
+        'pop-in': {
+          from: { opacity: '0', scale: '0.95' },
+          to: { opacity: '1', scale: '1' },
+        },
+        'pop-out': {
+          from: { opacity: '1', scale: '1' },
+          to: { opacity: '0', scale: '0.95' },
+        },
+        'progress-slide': {
+          '0%': { transform: 'translateX(-120%)' },
+          '100%': { transform: 'translateX(360%)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 200ms ease-out',
         'accordion-up': 'accordion-up 200ms ease-out',
+        'overlay-in': 'overlay-in 200ms ease-out',
+        'overlay-out': 'overlay-out 150ms ease-in forwards',
+        'pop-in': 'pop-in 200ms ease-out',
+        'pop-out': 'pop-out 150ms ease-in forwards',
+        'progress-slide': 'progress-slide 1.1s ease-in-out infinite',
       },
     },
   },
