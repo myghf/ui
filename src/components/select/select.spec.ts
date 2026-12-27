@@ -89,7 +89,7 @@ describe('Select', () => {
     expect(clear.attributes('aria-label')).toBe('Clear selection')
     expect(trigger.element.contains(clear.element)).toBe(false)
     expect(clear.element.parentElement).toBe(trigger.element.parentElement)
-    expect(clear.classes()).toContain('end-8')
+    expect(clear.classes()).toContain('end-2')
     await clear.trigger('click')
     expect(onUpdate).toHaveBeenCalledWith(null)
   })

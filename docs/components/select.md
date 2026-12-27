@@ -109,6 +109,6 @@ Wrap the `Select` in [`FormField`](/components/form-field) to inherit `id`,
 - Trigger, content, items, and check use semantic tokens (`bg-surface`, `border-border`,
   `text-foreground`, `text-muted`, `bg-surface-muted`, `text-primary-500`) so dark mode is
   automatic.
-- Layout is logical: trigger padding (`ps-3 pe-3`, `pe-12` when clearable), clear button
-  `end-8`, item `ps-2.5 pe-8`, and item indicator `end-2.5`, so the control mirrors under
+- Layout is logical: trigger padding (`ps-3 pe-3`, `pe-8` when clearable), clear button
+  `end-2`, item `ps-2.5 pe-8`, and item indicator `end-2.5`, so the control mirrors under
   RTL.

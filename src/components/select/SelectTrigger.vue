@@ -56,7 +56,7 @@ const canClear = computed(() => props.clearable && hasValue.value && !props.disa
 const triggerClass = computed(() =>
   cn(
     'flex h-9.5 w-full items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3 py-2 text-sm text-foreground shadow-xs outline-none transition-[color,box-shadow,border-color] placeholder:text-muted focus-visible:border-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-55 data-[placeholder]:text-muted [&>span]:truncate',
-    props.clearable && hasValue.value && 'pe-12',
+    canClear.value && 'pe-8',
     invalid.value ? 'border-error-500 focus-visible:ring-error-500/25' : '',
     props.class,
   ),
@@ -104,7 +104,7 @@ function clearSelection() {
       data-testid="select-clear"
       :aria-label="labels.clearSelection"
       :title="labels.clearSelection"
-      class="absolute end-8 top-1/2 inline-flex size-5 -translate-y-1/2 items-center justify-center rounded-md text-muted transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+      class="absolute end-2 top-1/2 inline-flex size-5 -translate-y-1/2 items-center justify-center rounded-md text-muted transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
       @pointerdown.stop.prevent
       @click.stop="clearSelection"
     >
