@@ -3,7 +3,7 @@ import { ref } from 'vue'
 import { Combobox } from '@myghf/ui'
 
 const unit = ref('cardio')
-const units = ref(['sepsis'])
+const units = ref(['neuro'])
 
 const options = [
   { label: 'Cardiology', value: 'cardio' },
