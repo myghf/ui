@@ -5,27 +5,44 @@ import DialogSizes from '../.vitepress/theme/demos/dialog/sizes.vue'
 
 # Dialog
 
-`Dialog` is a modal window built on reka-ui's dialog primitive. It is controlled through
-`v-model:visible`, renders an overlay and a focus-trapped panel, and ships with header,
-body, and footer regions.
+The `Dialog` family wraps Reka UI's dialog primitives with the AHC analytics visual
+language: a centered white panel with a 12px radius, a soft ink overlay, a hairline
+border, and layered `shadow-lg`. Compose dialogs from `Dialog`, `DialogTrigger`,
+`DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, and
+`DialogClose`.
 
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, Dialog } from '@myghf/ui'
+import {
+  Button,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@myghf/ui'
 
-const visible = ref(false)
+const open = ref(false)
 </script>
 
 <template>
-  <Dialog v-model:visible="visible" title="Publish changes" description="This updates the live site.">
-    <template #trigger>
+  <Dialog v-model:open="open">
+    <DialogTrigger as-child>
       <Button>Open dialog</Button>
-    </template>
-    <template #footer>
-      <Button variant="outline" @click="visible = false">Cancel</Button>
-      <Button @click="visible = false">Publish</Button>
-    </template>
+    </DialogTrigger>
+    <DialogContent>
+      <DialogHeader>
+        <DialogTitle>Publish changes</DialogTitle>
+        <DialogDescription>This updates the live site.</DialogDescription>
+      </DialogHeader>
+      <DialogFooter>
+        <Button variant="outline" @click="open = false">Cancel</Button>
+        <Button @click="open = false">Publish</Button>
+      </DialogFooter>
+    </DialogContent>
   </Dialog>
 </template>
 ```
@@ -34,9 +51,9 @@ const visible = ref(false)
 
 ### Basic dialog
 
-Pass `title` and `description` for the header, fill the default slot with body content,
-and use the `footer` slot for actions. The `trigger` slot is rendered `as-child`, so the
-element you provide becomes the dialog trigger.
+`DialogTrigger` renders its child `as-child`, so the element you provide becomes the
+trigger. `DialogContent` portals the overlay and panel to `document.body` and includes a
+close button (top-right) by default.
 
 <Demo>
   <DialogBasic />
@@ -44,10 +61,10 @@ element you provide becomes the dialog trigger.
 
 <<< ../.vitepress/theme/demos/dialog/basic.vue
 
-### Sizes
+### Widths and footer actions
 
-`size` sets the panel's maximum width. The panel is centred and capped at `85vh` tall;
-its body scrolls while the header and footer stay fixed.
+Pass a max-width utility through `DialogContent`'s `class` (for example `max-w-2xl`); the
+default panel is `max-w-lg` and scrolls its body when content exceeds `90vh`.
 
 <Demo>
   <DialogSizes />
@@ -55,61 +72,36 @@ its body scrolls while the header and footer stay fixed.
 
 <<< ../.vitepress/theme/demos/dialog/sizes.vue
 
-## Props
+## Parts
 
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `visible` | `boolean` | `false` | Whether the dialog is open. Bind it with `v-model:visible`. |
-| `title` | `string` | — | Header title. Can also be provided through the `header` slot. |
-| `description` | `string` | — | Supporting line under the title. Can also be provided through the `description` slot. |
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Panel max-width: `sm` → `max-w-sm`, `md` → `max-w-md`, `lg` → `max-w-2xl`, `xl` → `max-w-4xl`. |
-
-`Dialog` is fully controlled: keep `visible` in your own state and let the component
-report requested changes through `update:visible`.
-
-## Events
-
-| Event | Payload | Description |
-| --- | --- | --- |
-| `update:visible` | `boolean` | Emitted when the dialog requests to open or close (trigger click, overlay click, <kbd>Esc</kbd>, or the close button). |
-| `close` | — | Emitted once when the dialog closes. |
-
-## Slots
-
-| Slot | Description |
+| Component | Description |
 | --- | --- |
-| `trigger` | Element that opens the dialog. Rendered through reka's `as-child`, so it must be a single element that accepts attributes and a ref. |
-| `header` | Replaces the title text. Rendered inside the `<DialogTitle>`. |
-| `description` | Replaces the description text. Rendered inside the `<DialogDescription>`. |
-| `default` | Body content, in the scrollable region. |
-| `footer` | Actions row, shown only when the slot is present. |
-
-## Exposed methods
-
-None. `Dialog` does not call `defineExpose`. Open and close it by updating the bound
-`visible` value.
+| `Dialog` | Root (`v-model:open`, `default-open`, `modal`, etc. — Reka `DialogRoot` props/emits). |
+| `DialogTrigger` | Trigger element; renders `as-child` when requested. |
+| `DialogContent` | Portalled overlay (`bg-[#071817]/45 backdrop-blur-[2px]`) + centered panel (`rounded-2xl border border-border bg-surface p-6 shadow-lg`, `z-[60]`). Props: Reka `DialogContentProps` + `class` + `showClose` (default `true`). |
+| `DialogHeader` | `flex flex-col gap-1.5 text-start`. |
+| `DialogTitle` | `text-lg font-semibold leading-none tracking-tight text-foreground`. |
+| `DialogDescription` | `text-sm leading-relaxed text-muted`. |
+| `DialogFooter` | `flex flex-col-reverse gap-2 pt-1 sm:flex-row sm:justify-end`. |
+| `DialogClose` | Reka `DialogClose` wrapper for custom close controls. |
 
 ## Accessibility
 
-- reka-ui renders the panel with `role="dialog"` and `aria-modal="true"`, traps focus
-  inside it, and restores focus to the trigger on close.
-- The title and description are wired to the panel through `aria-labelledby` /
-  `aria-describedby`. **Provide at least a `title`**, or an accessible name via an
-  `aria-label`. Because `Dialog` only renders `<DialogTitle>` when `title` (or the
-  `header` slot) is present, a dialog with neither has no accessible name.
-- <kbd>Esc</kbd> closes the dialog and clicking the overlay dismisses it. `Dialog` does
-  **not** expose `closeOnEscape` / `closeOnOutside` props; if you need different dismissal
-  behaviour, use [Drawer](/components/drawer), which does.
-- The close button is a real `<button>` with `aria-label="Close"`.
-- Focus is trapped while the dialog is open, so packaging it inside a `<ClientOnly>` is
-  only about SSR hydration — it does not change the runtime behaviour.
+- Reka UI gives the panel `role="dialog"` and `aria-modal="true"`, traps focus, and
+  restores focus to the trigger on close.
+- Always include a `DialogTitle` (or `aria-label` on `DialogContent`). Use
+  `DialogDescription` for supporting copy; both wire `aria-labelledby` / `aria-describedby`.
+- The built-in close button is a real `<button>` with `aria-label="Close dialog"`.
+- Adding `persistent` to `DialogContent`'s class prevents Escape dismissal; overlay
+  dismissal follows the `pointer-down-outside`/`interact-outside` events you handle.
+- `Esc` closes the dialog and clicking the overlay dismisses it by default.
 
 ## Dark mode & RTL
 
-- The overlay uses `bg-black/50 dark:bg-black/70`, and the panel styles entirely from
-  semantic tokens (`bg-surface`, `border-border`, `text-foreground`, `text-muted`,
-  `shadow-dialog`), so both themes are covered.
-- The panel is centred with physical utilities (`left-1/2 -translate-x-1/2`) because it
-  is symmetric; no override is needed under RTL. Header and footer use flex with `gap`
-  and `justify-end`, and the header's close button sits at the end edge without physical
-  padding.
+- The overlay uses the ink tint `bg-[#071817]/45` with a 2px blur; the panel uses semantic
+  tokens (`bg-surface`, `border-border`, `text-foreground`, `text-muted`), so both themes
+  are covered.
+- The panel is centered with direction-neutral `left-1/2 -translate-x-1/2`; the close
+  button uses logical `end-4`, and headings/footers use logical alignment.
+- Overlay and panel animate with `overlay-in` / `overlay-out` / `pop-in` and respect
+  `motion-reduce:animate-none`.

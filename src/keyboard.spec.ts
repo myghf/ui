@@ -83,12 +83,25 @@ const selectOptions = [
 ]
 
 describe('Dialog keyboard', () => {
-  it('closes on Escape', async () => {
-    const onUpdate = vi.fn()
-    mount(UI.Dialog, {
-      props: { visible: true, title: 'Title', 'onUpdate:visible': onUpdate },
+  function mountOpenDialog(onUpdate: (open: boolean) => void = () => {}) {
+    return mount(UI.Dialog, {
+      props: { open: true, 'onUpdate:open': onUpdate },
+      slots: {
+        default: () =>
+          h(UI.DialogContent as never, null, {
+            default: () => [
+              h(UI.DialogTitle as never, null, { default: () => 'Title' }),
+              h('p', 'Body'),
+            ],
+          }),
+      },
       attachTo: document.body,
     })
+  }
+
+  it('closes on Escape', async () => {
+    const onUpdate = vi.fn()
+    mountOpenDialog(onUpdate)
     await nextTick()
     await flushTimeout()
 
@@ -99,10 +112,7 @@ describe('Dialog keyboard', () => {
   })
 
   it('moves focus into the dialog on open', async () => {
-    mount(UI.Dialog, {
-      props: { visible: true, title: 'Title' },
-      attachTo: document.body,
-    })
+    mountOpenDialog()
     await nextTick()
     await nextTick()
 

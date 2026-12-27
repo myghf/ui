@@ -658,8 +658,21 @@ describe('a11y: overlays (teleported, asserted on document.body)', () => {
 
   it('Dialog', async () => {
     mount(UI.Dialog, {
-      props: { visible: true, title: 'Confirm', description: 'This cannot be undone' },
-      slots: { default: () => 'Body' },
+      props: { open: true },
+      slots: {
+        default: () =>
+          h(
+            UI.DialogContent as never,
+            null,
+            {
+              default: () => [
+                h(UI.DialogTitle as never, null, { default: () => 'Confirm' }),
+                h(UI.DialogDescription as never, null, { default: () => 'This cannot be undone' }),
+                'Body',
+              ],
+            },
+          ),
+      },
       attachTo: document.body,
     })
     await expectBodyClean()

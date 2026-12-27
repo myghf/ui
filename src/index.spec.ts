@@ -10,7 +10,7 @@ const EXPECTED = [
   'Label', 'FormField', 'FormDescription', 'FormMessage', 'FormErrors', 'useFormField', 'useFieldControl',
   'Alert', 'Message', 'Badge', 'Card', 'CardHeader', 'CardTitle', 'CardDescription', 'CardContent', 'CardFooter', 'Separator', 'Spinner', 'Skeleton', 'Progress', 'Avatar',
   'Tabs', 'TabsList', 'TabsTrigger', 'TabsContent',
-  'Select', 'SelectButton', 'DatePicker', 'Dialog',
+  'Select', 'SelectButton', 'DatePicker', 'Dialog', 'DialogTrigger', 'DialogContent', 'DialogHeader', 'DialogTitle', 'DialogDescription', 'DialogFooter', 'DialogClose',
   'Drawer',
   'DropdownMenu', 'DropdownMenuTrigger', 'DropdownMenuContent', 'DropdownMenuItem',
   'DropdownMenuSeparator', 'DropdownMenuLabel', 'DropdownMenuGroup',
