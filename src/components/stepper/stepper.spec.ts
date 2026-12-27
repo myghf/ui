@@ -24,3 +24,17 @@ describe('Stepper', () => {
     expect(mount(Stepper, { props: { modelValue: 0, steps, label: 'Checkout' } }).get('ol').attributes('aria-label')).toBe('Checkout')
   })
 })
+
+describe('Stepper AHC styling', () => {
+  it('uses AA-safe complete and current markers', () => {
+    const wrapper = mount(Stepper, { props: { modelValue: 1, steps } })
+    const items = wrapper.findAll('li')
+    const complete = items[0].get('span')
+    expect(complete.classes()).toEqual(expect.arrayContaining(['bg-primary-700', 'text-white']))
+    const current = items[1].get('span')
+    expect(current.classes()).toEqual(
+      expect.arrayContaining(['border-primary-500', 'text-primary-600']),
+    )
+    expect(current.classes()).not.toContain('bg-primary-500')
+  })
+})

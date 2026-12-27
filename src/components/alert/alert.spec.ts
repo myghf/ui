@@ -80,3 +80,14 @@ describe('Alert', () => {
     expect(onClose).not.toHaveBeenCalled()
   })
 })
+
+describe('Alert AHC styling', () => {
+  it('uses the AHC notice radius and close button recipe', async () => {
+    const wrapper = mount(Alert, { props: { tone: 'info', title: 'Heads up', closable: true } })
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['rounded-xl', 'p-4', 'text-sm']))
+    const close = wrapper.get('button')
+    expect(close.classes()).toEqual(
+      expect.arrayContaining(['rounded-lg', 'focus-visible:ring-primary-500/40']),
+    )
+  })
+})

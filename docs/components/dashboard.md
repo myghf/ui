@@ -67,5 +67,7 @@ The default slot renders the current step's content; a `step` slot can override 
 ## Dark mode & RTL
 
 - All of them use semantic tokens (`bg-surface`, `border-border`, `text-muted`) and the tone map,
-  so they adapt to dark mode automatically.
+  so they adapt to dark mode automatically. `StatCard` uses the AHC card recipe (`rounded-2xl`,
+  `p-5`, `shadow-sm`) with mono uppercase labels and mono tabular-style values;
+  `StatusBadge` uses mono uppercase badge typography (`text-[0.68rem]`).
 - Layout is logical (`gap`, `text-start`, `ms`/`me`), so everything mirrors under `dir="rtl"`.

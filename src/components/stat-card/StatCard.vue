@@ -24,10 +24,10 @@ const up = computed(() => (props.trend ?? 0) >= 0)
 </script>
 
 <template>
-  <div class="rounded-lg border border-border bg-surface p-4">
-    <p class="text-sm text-muted">{{ label }}</p>
+  <div class="rounded-2xl border border-border bg-surface p-5 shadow-sm">
+    <p class="font-mono text-xs uppercase tracking-[0.08em] text-muted">{{ label }}</p>
     <div class="mt-1 flex items-baseline gap-2">
-      <span class="text-2xl font-semibold text-foreground"><slot name="value">{{ value }}</slot></span>
+      <span class="font-mono text-2xl font-semibold tracking-tight text-foreground"><slot name="value">{{ value }}</slot></span>
       <span
         v-if="trend !== undefined"
         :class="cn('inline-flex items-center gap-0.5 text-xs font-medium', toneClasses[trendTone].icon)"

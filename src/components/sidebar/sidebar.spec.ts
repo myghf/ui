@@ -28,3 +28,11 @@ describe('Sidebar', () => {
     expect(nav.classes().join(' ')).toContain('-translate-x-full')
   })
 })
+
+describe('Sidebar AHC styling', () => {
+  it('uses a logical end border and surface background', () => {
+    const nav = mount(Sidebar).get('nav')
+    expect(nav.classes()).toEqual(expect.arrayContaining(['border-e', 'border-border', 'bg-surface']))
+    expect(nav.classes()).not.toContain('border-r')
+  })
+})

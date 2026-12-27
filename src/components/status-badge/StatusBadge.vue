@@ -16,7 +16,7 @@ withDefaults(
 
 <template>
   <span
-    :class="cn('inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium', toneClasses[tone].soft)"
+    :class="cn('inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em]', toneClasses[tone].soft)"
   >
     <span :class="cn('relative flex size-1.5 shrink-0', toneClasses[tone].icon)">
       <span

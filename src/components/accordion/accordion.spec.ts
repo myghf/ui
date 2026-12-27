@@ -113,3 +113,18 @@ describe('Accordion', () => {
     expect(triggers[1].attributes('aria-expanded')).toBe('true')
   })
 })
+
+describe('Accordion AHC styling', () => {
+  it('uses the AHC surface, trigger and content recipes', () => {
+    const wrapper = mountAccordion({ modelValue: 'a' })
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['divide-y', 'divide-border', 'rounded-xl', 'border-border', 'bg-surface']),
+    )
+    const trigger = wrapper.get('button')
+    expect(trigger.classes()).toEqual(
+      expect.arrayContaining(['text-sm', 'font-medium', 'text-foreground', 'hover:bg-surface-muted/50']),
+    )
+    const content = wrapper.get('[role="region"]')
+    expect(content.classes()).toContain('text-muted')
+  })
+})

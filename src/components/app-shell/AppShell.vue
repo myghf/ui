@@ -45,7 +45,7 @@ onBeforeUnmount(() => {
       <div
         v-if="collapsible && open"
         data-app-shell-backdrop
-        class="fixed inset-0 z-30 bg-black/50 lg:hidden"
+        class="fixed inset-0 z-30 bg-[#071817]/45 backdrop-blur-[2px] lg:hidden"
         aria-hidden="true"
         @click="close"
       />

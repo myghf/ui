@@ -69,6 +69,6 @@ const open = ref('clinical')
 
 ## Dark mode & RTL
 
-- The frame uses semantic tokens (`border-border`, `bg-surface`, `text-muted`), so it adapts to
-  dark mode automatically. The header is a flex row with `text-start` and logical spacing, so it
-  mirrors correctly under `dir="rtl"`.
+- The frame uses semantic tokens (`rounded-xl`, `border-border`, `bg-surface`, `text-muted`),
+  so it adapts to dark mode automatically. The trigger has a `hover:bg-surface-muted/50` row
+  highlight with `text-start` and logical spacing, so it mirrors correctly under `dir="rtl"`.
