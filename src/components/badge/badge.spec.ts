@@ -21,6 +21,31 @@ describe('Badge', () => {
     expect(base.classes().join(' ')).toMatch(/dark:/)
   })
 
+  it('renders default and secondary as soft tinted badges', () => {
+    const primary = mount(Badge, { slots: { default: () => 'Default' } })
+    expect(primary.classes()).toEqual(
+      expect.arrayContaining([
+        'border-primary-500/15',
+        'bg-primary-500/10',
+        'text-primary-700',
+      ]),
+    )
+    expect(primary.classes().join(' ')).toMatch(/dark:/)
+
+    const secondary = mount(Badge, {
+      props: { variant: 'secondary' },
+      slots: { default: () => 'Secondary' },
+    })
+    expect(secondary.classes()).toEqual(
+      expect.arrayContaining([
+        'border-secondary-500/15',
+        'bg-secondary-500/10',
+        'text-secondary-700',
+      ]),
+    )
+    expect(secondary.classes().join(' ')).toMatch(/dark:/)
+  })
+
   it('merges consumer class', () => {
     const badge = mount(Badge, {
       props: { class: 'bg-error-500' },

@@ -24,8 +24,10 @@ const BASE =
   'inline-flex w-fit shrink-0 items-center justify-center gap-1 overflow-hidden whitespace-nowrap rounded-md border px-2.5 py-0.5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.08em] transition-colors [&>svg]:pointer-events-none [&>svg]:size-3'
 
 const VARIANTS: Record<BadgeVariant, string> = {
-  default: 'border-transparent bg-primary-700 text-white',
-  secondary: 'border-transparent bg-secondary-500 text-white',
+  default:
+    'border-primary-500/15 bg-primary-500/10 text-primary-700 dark:border-primary-500/20 dark:bg-primary-500/15 dark:text-primary-300',
+  secondary:
+    'border-secondary-500/15 bg-secondary-500/10 text-secondary-700 dark:border-secondary-500/20 dark:bg-secondary-500/15 dark:text-secondary-300',
   outline: 'border-border bg-surface text-foreground/80',
   success:
     'border-success-500/15 bg-success-500/10 text-success-700 dark:border-success-500/20 dark:bg-success-500/15 dark:text-success-300',

@@ -25,9 +25,10 @@ import { Badge } from '@myghf/ui'
 
 ### Variants
 
-The eight tonal variants cover solid status labels (`default`, `secondary`) and soft
-tinted metadata (`success`, `warning`, `info`, `destructive`, `accent`, `outline`). Every
-tinted variant has a paired `dark:` treatment.
+All eight tonal variants are soft tinted metadata labels: `default` and `secondary` use
+the two brand scales, while `success`, `warning`, `info`, `destructive`, `accent` and
+`outline` cover statuses and neutral metadata. Every variant pairs its light tint with a
+`dark:` treatment.
 
 <Demo>
   <BadgeVariants />
@@ -39,7 +40,7 @@ tinted variant has a paired `dark:` treatment.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'secondary' \| 'outline' \| 'success' \| 'warning' \| 'info' \| 'destructive' \| 'accent'` | `'default'` | Tonal style. Solid variants use the AA-safe `primary-700`/`secondary-500` fills; tinted variants pair light tints with `dark:` variants. |
+| `variant` | `'default' \| 'secondary' \| 'outline' \| 'success' \| 'warning' \| 'info' \| 'destructive' \| 'accent'` | `'default'` | Tonal style. Every variant is a soft tinted label with a paired `dark:` treatment; `default`/`secondary` use the primary and secondary brand scales. |
 | `class` | `string` | — | Merged onto the root `<span>` via `cn`, so utilities can be added or overridden. |
 
 ## Slots
@@ -52,7 +53,7 @@ tinted variant has a paired `dark:` treatment.
 
 - Badges are inline text, not interactive controls. Do not attach click handlers to a
   `Badge`; use a `Button` when the action is clickable.
-- Tinted variants carry explicit text colors in light and dark, and `dark:` variants for
+- Every variant carries explicit text colors in light and dark, and `dark:` variants for
   every brand tint (`darkCoverage` guard).
 
 ## Dark mode & RTL
