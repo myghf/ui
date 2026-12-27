@@ -496,7 +496,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
 <template>
   <div
     ref="scrollRef"
-    :class="maxHeight ? 'overflow-auto' : undefined"
+    :class="['relative w-full overflow-hidden rounded-2xl border border-border bg-surface shadow-sm', maxHeight ? 'overflow-auto' : '']"
     :style="maxHeight ? { maxHeight } : undefined"
     :aria-busy="loading || undefined"
     @scroll="onScroll"
@@ -577,7 +577,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
             <button
               v-if="sortable && header.column.getCanSort()"
               type="button"
-              class="inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="inline-flex items-center gap-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
               @click="header.column.toggleSorting()"
             >
               <FlexRender :header="header" />
@@ -643,7 +643,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
                   type="button"
                   :aria-expanded="row.getIsExpanded()"
                   :aria-label="`${expandRowLabel}: ${row.index + 1}`"
-                  class="rounded p-0.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  class="rounded-md p-0.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
                   @click.stop="toggleRow(row.id)"
                 >
                   <ChevronRight
