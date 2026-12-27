@@ -83,15 +83,15 @@ function moveAllSource() {
     :aria-describedby="describedBy"
     :class="[
       'flex flex-col gap-2 sm:flex-row sm:items-stretch',
-      invalid ? 'rounded-md ring-2 ring-error-500' : '',
+      invalid ? 'rounded-xl ring-2 ring-error-500' : '',
     ]"
   >
-    <div :class="['flex min-h-40 flex-1 flex-col rounded-md border border-border bg-surface', disabled && 'opacity-50']">
-      <div class="border-b border-border px-3 py-2 text-xs font-medium text-muted">
+    <div :class="['flex min-h-40 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-xs', disabled && 'opacity-50']">
+      <div class="border-b border-border px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
         <slot name="source-header">{{ sourceLabel }}</slot>
       </div>
       <ul class="max-h-64 flex-1 overflow-y-auto p-1">
-        <li v-for="o in left" :key="o.value" class="flex items-center gap-2 rounded px-2 py-1.5 text-start text-sm transition-colors hover:bg-surface-muted">
+        <li v-for="o in left" :key="o.value" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm text-foreground/90 transition-colors hover:bg-surface-muted/60">
           <Checkbox
             :aria-label="o.label"
             :model-value="sourceSel.has(o.value)"
@@ -101,7 +101,7 @@ function moveAllSource() {
           <button
             type="button"
             :disabled="disabled"
-            class="flex-1 truncate text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed"
+            class="flex-1 truncate text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 disabled:cursor-not-allowed"
             @click="toggle(sourceSel, o.value)"
           >
             <slot name="item" :option="o">
@@ -128,12 +128,12 @@ function moveAllSource() {
       </Button>
     </div>
 
-    <div :class="['flex min-h-40 flex-1 flex-col rounded-md border border-border bg-surface', disabled && 'opacity-50']">
-      <div class="border-b border-border px-3 py-2 text-xs font-medium text-muted">
+    <div :class="['flex min-h-40 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-xs', disabled && 'opacity-50']">
+      <div class="border-b border-border px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
         <slot name="target-header">{{ targetLabel }}</slot>
       </div>
       <ul class="max-h-64 flex-1 overflow-y-auto p-1">
-        <li v-for="o in right" :key="o.value" class="flex items-center gap-2 rounded px-2 py-1.5 text-start text-sm transition-colors hover:bg-surface-muted">
+        <li v-for="o in right" :key="o.value" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm text-foreground/90 transition-colors hover:bg-surface-muted/60">
           <Checkbox
             :aria-label="o.label"
             :model-value="targetSel.has(o.value)"
@@ -143,7 +143,7 @@ function moveAllSource() {
           <button
             type="button"
             :disabled="disabled"
-            class="flex-1 truncate text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed"
+            class="flex-1 truncate text-start transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 disabled:cursor-not-allowed"
             @click="toggle(targetSel, o.value)"
           >
             <slot name="item" :option="o">

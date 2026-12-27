@@ -234,3 +234,27 @@ describe('TimePicker form-field wiring', () => {
     expect(wrapper.get('[aria-haspopup="dialog"]').classes().join(' ')).toContain('border-error-500')
   })
 })
+
+describe('TimePicker AHC styling', () => {
+  it('uses the AHC trigger and panel recipes', async () => {
+    const wrapper = await open()
+    const trigger = wrapper.get('button[aria-haspopup="dialog"]')
+    expect(trigger.classes()).toEqual(
+      expect.arrayContaining([
+        'h-9.5',
+        'rounded-xl',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-visible:ring-primary-500/20',
+      ]),
+    )
+    const picker = panel(wrapper)
+    expect(picker.classes()).toEqual(
+      expect.arrayContaining(['z-[100]', 'rounded-xl', 'border-border', 'bg-surface', 'shadow-lg']),
+    )
+    expect(picker.get('[data-test="apply"]').classes()).toEqual(
+      expect.arrayContaining(['rounded-lg', 'bg-primary-700', 'text-white']),
+    )
+  })
+})

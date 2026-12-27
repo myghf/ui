@@ -116,10 +116,10 @@ function remove(value: unknown) {
     <ComboboxAnchor
       :class="
         cn(
-          'flex min-h-9 w-full flex-wrap items-center gap-1 rounded-md border border-border bg-surface px-3 py-1 text-sm text-foreground shadow-sm transition-colors focus-within:ring-2 focus-within:ring-primary-500',
+          'flex min-h-9.5 w-full flex-wrap items-center gap-1 rounded-xl border border-border bg-surface px-3 py-1.5 text-sm text-foreground shadow-xs transition-[color,box-shadow,border-color] focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/20',
           size === 'sm' ? 'min-h-8 text-xs' : '',
-          invalid ? 'border-error-500 focus-within:ring-error-500' : '',
-          disabled ? 'cursor-not-allowed opacity-50' : '',
+          invalid ? 'border-error-500 focus-within:ring-error-500/25' : '',
+          disabled ? 'cursor-not-allowed opacity-55' : '',
         )
       "
     >
@@ -147,7 +147,7 @@ function remove(value: unknown) {
         v-if="clearable && hasValue"
         type="button"
         :aria-label="labels.clearSelection"
-        class="shrink-0 rounded p-0.5 text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        class="shrink-0 rounded-md p-0.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
         @click.stop="clear"
       >
         <X class="size-3.5" />
@@ -155,7 +155,7 @@ function remove(value: unknown) {
 
       <ComboboxTrigger
         :aria-label="labels.showOptions"
-        class="shrink-0 rounded p-0.5 text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        class="shrink-0 rounded-md p-0.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
       >
         <ChevronDown class="size-4 opacity-70" />
       </ComboboxTrigger>
@@ -165,7 +165,7 @@ function remove(value: unknown) {
       <ComboboxContent
         position="popper"
         :side-offset="4"
-        class="z-50 min-w-[16rem] rounded-md border border-border bg-surface p-1 shadow-popover"
+        class="pointer-events-auto relative z-[100] min-w-[16rem] overflow-hidden rounded-xl border border-border bg-surface p-1.5 text-foreground shadow-lg data-[state=closed]:animate-pop-out data-[state=open]:animate-pop-in motion-reduce:animate-none"
       >
         <ComboboxViewport class="max-h-64 overflow-y-auto">
           <ComboboxEmpty class="px-2 py-3 text-center text-sm text-muted">
@@ -176,11 +176,11 @@ function remove(value: unknown) {
             :key="String(valueOf(option))"
             :value="valueOf(option)"
             :text-value="labelOf(option)"
-            class="relative flex cursor-pointer select-none items-center rounded px-2 py-1.5 pe-8 text-sm text-foreground outline-none transition-colors data-[highlighted]:bg-surface-muted data-[disabled]:opacity-50"
+            class="relative flex cursor-pointer select-none items-center rounded-lg px-2.5 py-2 pe-8 text-sm text-foreground/90 outline-none transition-colors data-[highlighted]:bg-surface-muted data-[highlighted]:text-foreground data-[disabled]:opacity-50"
           >
             {{ labelOf(option) }}
             <ComboboxItemIndicator
-              class="absolute end-2 flex items-center justify-center text-primary-600"
+              class="absolute end-2.5 flex items-center justify-center text-primary-500"
             >
               <Check class="size-4" />
             </ComboboxItemIndicator>

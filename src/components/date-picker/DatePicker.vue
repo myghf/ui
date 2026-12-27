@@ -379,9 +379,9 @@ const display = computed(() => {
         :disabled="disabled"
         :aria-describedby="describedBy"
         :class="[
-          'flex w-full items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-sm text-foreground shadow-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-primary-500',
-          size === 'sm' ? 'h-8 text-xs' : 'h-9',
-          invalid ? 'border-error-500' : '',
+          'flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3 text-sm text-foreground shadow-xs transition-[color,box-shadow,border-color] hover:bg-surface-muted/50 focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-55 data-[state=open]:border-primary-500',
+          size === 'sm' ? 'h-8 text-xs' : 'h-9.5',
+          invalid ? 'border-error-500 focus-visible:ring-error-500/25' : '',
         ]"
       >
         <span :class="['truncate', display ? 'text-foreground' : 'text-muted']">{{ display || labelFor('placeholder') }}</span>
@@ -391,13 +391,13 @@ const display = computed(() => {
     <PopoverPortal>
       <PopoverContent
         :side-offset="4"
-        class="z-50 rounded-md border border-border bg-surface p-3 shadow-popover"
+        class="pointer-events-auto relative z-[100] rounded-xl border border-border bg-surface p-3 text-foreground shadow-lg outline-none data-[state=closed]:animate-pop-out data-[state=open]:animate-pop-in motion-reduce:animate-none"
       >
         <div class="flex items-center justify-between">
           <button
             type="button"
             :aria-label="labelFor('previousMonth')"
-            class="rounded p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="rounded-lg p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             @click="shiftMonth(-1)"
           >
             <ChevronLeft class="size-4 rtl:rotate-180" />
@@ -406,7 +406,7 @@ const display = computed(() => {
           <button
             type="button"
             :aria-label="labelFor('nextMonth')"
-            class="rounded p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="rounded-lg p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             @click="shiftMonth(1)"
           >
             <ChevronRight class="size-4 rtl:rotate-180" />
@@ -414,7 +414,7 @@ const display = computed(() => {
         </div>
 
         <div data-test="weekdays" class="mt-2 grid grid-cols-7 gap-0.5 text-center text-xs">
-          <span v-for="(d, i) in weekdayLabels" :key="i" class="py-1 font-medium text-muted">
+          <span v-for="(d, i) in weekdayLabels" :key="i" class="py-1 font-mono text-[0.6rem] font-medium uppercase tracking-[0.1em] text-muted">
             {{ d }}
           </span>
           <template v-for="(cell, i) in grid" :key="i">
@@ -423,10 +423,10 @@ const display = computed(() => {
               v-else
               type="button"
               :class="[
-                'flex h-8 items-center justify-center rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
-                inRange(cell) ? 'bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-200' : 'hover:bg-surface-muted',
-                start && start.getTime() === cell.getTime() ? 'bg-primary-700 text-white' : '',
-                end && end.getTime() === cell.getTime() ? 'bg-primary-700 text-white' : '',
+                'flex h-8 items-center justify-center rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40',
+                inRange(cell) ? 'bg-primary-50 text-primary-800 hover:bg-primary-100 dark:bg-primary-900/40 dark:text-primary-200 dark:hover:bg-primary-900/60' : 'text-foreground/85 hover:bg-surface-muted hover:text-foreground',
+                start && start.getTime() === cell.getTime() ? 'bg-primary-700 text-white shadow-xs hover:bg-primary-800' : '',
+                end && end.getTime() === cell.getTime() ? 'bg-primary-700 text-white shadow-xs hover:bg-primary-800' : '',
               ]"
               @click="pick(cell)"
             >
@@ -442,7 +442,7 @@ const display = computed(() => {
               v-model.number="selectedHour"
               data-test="hours"
               :aria-label="labelFor('hour')"
-              class="rounded border border-border bg-surface px-1.5 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="h-8 rounded-lg border border-border bg-surface px-1.5 text-sm text-foreground shadow-xs focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20"
             >
               <option v-for="h in hourOptions" :key="h" :value="h">
                 {{ hourFormat === '12' ? h : pad(h) }}
@@ -453,7 +453,7 @@ const display = computed(() => {
               v-model.number="selectedMinute"
               data-test="minutes"
               :aria-label="labelFor('minute')"
-              class="rounded border border-border bg-surface px-1.5 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="h-8 rounded-lg border border-border bg-surface px-1.5 text-sm text-foreground shadow-xs focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20"
             >
               <option v-for="m in minuteOptions" :key="m" :value="m">{{ pad(m) }}</option>
             </select>
@@ -462,7 +462,7 @@ const display = computed(() => {
               v-model="selectedMeridiem"
               data-test="meridiem"
               :aria-label="labelFor('time')"
-              class="rounded border border-border bg-surface px-1.5 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="h-8 rounded-lg border border-border bg-surface px-1.5 text-sm text-foreground shadow-xs focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20"
             >
               <option value="am">{{ labelFor('am') }}</option>
               <option value="pm">{{ labelFor('pm') }}</option>
@@ -471,7 +471,7 @@ const display = computed(() => {
           <div class="flex items-center gap-2">
             <button
               type="button"
-              class="rounded px-3 py-1 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="rounded-lg px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
               @click="clear"
             >
               {{ labelFor('clear') }}
@@ -479,7 +479,7 @@ const display = computed(() => {
             <button
               type="button"
               :disabled="!start"
-              class="rounded bg-primary-700 px-3 py-1 text-sm text-white transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="rounded-lg bg-primary-700 px-3 py-1.5 text-sm text-white shadow-xs transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
               @click="commit(); open = false"
             >
               {{ labelFor('apply') }}
@@ -490,7 +490,7 @@ const display = computed(() => {
         <div v-else-if="hasValue()" class="mt-3 flex justify-end border-t border-border pt-3">
           <button
             type="button"
-            class="rounded px-3 py-1 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="rounded-lg px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             @click="clear"
           >
             {{ labelFor('clear') }}

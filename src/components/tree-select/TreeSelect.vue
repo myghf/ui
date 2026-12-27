@@ -84,9 +84,9 @@ function onUpdateItems(value: unknown) {
         :disabled="disabled"
         :aria-describedby="describedBy"
         :class="[
-          'flex w-full items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-start text-sm text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50',
-          size === 'sm' ? 'min-h-8 py-1 text-xs' : 'min-h-9 py-1.5',
-          invalid ? 'border-error-500' : '',
+          'flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3 text-start text-sm text-foreground shadow-xs transition-[color,box-shadow,border-color] focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-55',
+          size === 'sm' ? 'min-h-8 py-1 text-xs' : 'min-h-9.5 py-2',
+          invalid ? 'border-error-500 focus-visible:ring-error-500/25' : '',
         ]"
       >
         <span v-if="selectedItems.length === 0" class="truncate text-muted">{{ placeholder }}</span>
@@ -97,13 +97,13 @@ function onUpdateItems(value: unknown) {
       </button>
     </PopoverTrigger>
 
-    <PopoverContent :side-offset="4" class="z-50 w-72 rounded-md border border-border bg-surface p-2 shadow-popover">
+    <PopoverContent :side-offset="4" class="z-[100] w-72 rounded-xl border border-border bg-surface p-2 text-foreground shadow-lg data-[state=closed]:animate-pop-out data-[state=open]:animate-pop-in motion-reduce:animate-none">
       <div v-if="filterable" class="relative mb-2">
         <Search class="pointer-events-none absolute start-2 top-1/2 size-3.5 -translate-y-1/2 text-muted" />
         <input
           v-model="query"
           :placeholder="filterPlaceholder"
-          class="w-full rounded-md border border-border bg-surface py-1.5 pe-2 ps-7 text-sm placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          class="w-full rounded-lg border border-border bg-surface py-1.5 pe-2 ps-7 text-sm shadow-xs placeholder:text-muted focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20"
         />
       </div>
 
@@ -123,11 +123,11 @@ function onUpdateItems(value: unknown) {
           :value="row.node"
           :level="row.level"
           as="div"
-          class="flex items-center gap-2 rounded py-1.5 text-sm text-foreground data-[selected]:bg-surface-muted/50"
+          class="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-foreground data-[selected]:bg-surface-muted/50"
           :style="{ paddingInlineStart: `calc(0.5rem + ${(row.level - 1) * 1}rem)` }"
         >
           <span
-            class="flex size-4 shrink-0 items-center justify-center rounded border border-border"
+            class="flex size-4.5 shrink-0 items-center justify-center rounded-md border border-border"
             :class="stateOf(row.node) !== 'unchecked' && 'border-primary-700 bg-primary-700 text-white'"
             aria-hidden="true"
           >
@@ -141,7 +141,7 @@ function onUpdateItems(value: unknown) {
       <div v-if="modelValue.length" class="mt-2 flex justify-end border-t border-border pt-2">
         <button
           type="button"
-          class="inline-flex items-center gap-1 rounded px-2 py-1 text-xs text-muted hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+          class="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs text-muted hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
           @click="emit('update:modelValue', [])"
         >
           <X class="size-3" />{{ labels.clear }}

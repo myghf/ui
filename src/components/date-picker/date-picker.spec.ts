@@ -195,3 +195,30 @@ describe('DatePicker form-field wiring', () => {
     expect(wrapper.get('[aria-haspopup="dialog"]').classes().join(' ')).toContain('border-error-500')
   })
 })
+
+describe('DatePicker AHC styling', () => {
+  it('uses the AHC trigger and panel recipes with AA-safe selected days', async () => {
+    const wrapper = await open({ modelValue: new Date(2026, 11, 27) })
+    const trigger = wrapper.get('button[aria-haspopup="dialog"]')
+    expect(trigger.classes()).toEqual(
+      expect.arrayContaining([
+        'h-9.5',
+        'rounded-xl',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-visible:ring-primary-500/20',
+      ]),
+    )
+    const picker = panel(wrapper)
+    expect(picker.classes()).toEqual(
+      expect.arrayContaining(['z-[100]', 'rounded-xl', 'border-border', 'bg-surface', 'shadow-lg']),
+    )
+    const selected = picker.findAll('button').filter((b) => b.classes().includes('bg-primary-700'))
+    expect(selected.length).toBeGreaterThan(0)
+    for (const button of selected) {
+      expect(button.classes()).toContain('text-white')
+      expect(button.classes()).not.toContain('bg-primary-500')
+    }
+  })
+})

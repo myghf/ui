@@ -62,3 +62,18 @@ describe('TransferList form-field wiring', () => {
     expect(wrapper.get('[role="group"]').classes().join(' ')).toContain('ring-error-500')
   })
 })
+
+describe('TransferList AHC styling', () => {
+  it('uses the AHC panel and row recipes', () => {
+    const wrapper = mount(TransferList, { props: { options } })
+    const panels = wrapper
+      .findAll('div')
+      .filter((d) => d.classes().includes('min-h-40') && d.classes().includes('bg-surface'))
+    expect(panels.length).toBeGreaterThanOrEqual(2)
+    for (const panel of panels) {
+      expect(panel.classes()).toEqual(expect.arrayContaining(['rounded-xl', 'border-border', 'bg-surface']))
+    }
+    const row = wrapper.get('li')
+    expect(row.classes()).toEqual(expect.arrayContaining(['rounded-lg']))
+  })
+})
