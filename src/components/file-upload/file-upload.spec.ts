@@ -113,5 +113,7 @@ describe('FileUpload AHC styling', () => {
     )
     const row = wrapper.get('li')
     expect(row.classes()).toEqual(expect.arrayContaining(['rounded-lg', 'bg-surface-muted/50']))
+    const list = wrapper.get('ul')
+    expect(list.classes()).toEqual(expect.arrayContaining(['list-none', 'p-0', 'mt-3', 'mb-0']))
   })
 })

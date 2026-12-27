@@ -51,7 +51,7 @@ onMounted(() => {
       <Icon name="circle-alert" :class="['size-4 shrink-0', toneClasses.danger.icon]" />
       {{ resolvedTitle }}
     </p>
-    <ul class="mt-2 grid gap-1 ps-6">
+    <ul class="mt-2 mb-0 grid list-none gap-1 ps-6">
       <li v-for="error in errors" :key="error.id">
         <button
           type="button"

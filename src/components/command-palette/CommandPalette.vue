@@ -144,7 +144,7 @@ onMounted(() => {
           />
         </div>
 
-        <ul ref="listRef" class="max-h-80 overflow-y-auto p-1">
+        <ul ref="listRef" class="m-0 max-h-80 list-none overflow-y-auto p-1">
           <li v-if="filtered.length === 0" class="px-3 py-6 text-center text-sm text-muted">
             {{ emptyLabel }}
           </li>

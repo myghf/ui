@@ -517,7 +517,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
         class="max-w-xs"
         @update:model-value="emit('update:globalFilter', String($event))"
       />
-      <ul v-if="filterChips.length > 0" class="flex flex-wrap items-center gap-1">
+      <ul v-if="filterChips.length > 0" class="m-0 flex list-none flex-wrap items-center gap-1 p-0">
         <li v-for="chip in filterChips" :key="chip.id">
           <Tag
             tone="secondary"

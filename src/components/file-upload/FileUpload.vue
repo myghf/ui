@@ -131,7 +131,7 @@ function formatSize(bytes: number): string {
       <slot />
     </div>
 
-    <ul v-if="modelValue.length" class="mt-3 grid gap-2">
+    <ul v-if="modelValue.length" class="mt-3 mb-0 grid list-none gap-2 p-0">
       <li
         v-for="file in modelValue"
         :key="`${file.name}-${file.size}-${file.lastModified}`"

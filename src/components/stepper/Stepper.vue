@@ -26,7 +26,7 @@ function state(index: number): 'complete' | 'current' | 'upcoming' {
 
 <template>
   <div>
-    <ol :aria-label="label" class="flex flex-wrap items-center gap-x-2 gap-y-3">
+    <ol :aria-label="label" class="m-0 flex list-none flex-wrap items-center gap-x-2 gap-y-3 p-0">
       <li
         v-for="(step, index) in steps"
         :key="index"

@@ -90,7 +90,7 @@ function moveAllSource() {
       <div class="border-b border-border px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
         <slot name="source-header">{{ sourceLabel }}</slot>
       </div>
-      <ul class="max-h-64 flex-1 overflow-y-auto p-1">
+      <ul class="m-0 max-h-64 flex-1 list-none overflow-y-auto p-1">
         <li v-for="o in left" :key="o.value" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm text-foreground/90 transition-colors hover:bg-surface-muted/60">
           <Checkbox
             :aria-label="o.label"
@@ -132,7 +132,7 @@ function moveAllSource() {
       <div class="border-b border-border px-3 py-2 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">
         <slot name="target-header">{{ targetLabel }}</slot>
       </div>
-      <ul class="max-h-64 flex-1 overflow-y-auto p-1">
+      <ul class="m-0 max-h-64 flex-1 list-none overflow-y-auto p-1">
         <li v-for="o in right" :key="o.value" class="flex items-center gap-2 rounded-lg px-2 py-1.5 text-start text-sm text-foreground/90 transition-colors hover:bg-surface-muted/60">
           <Checkbox
             :aria-label="o.label"
