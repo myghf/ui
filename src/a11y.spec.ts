@@ -147,7 +147,27 @@ describe('a11y: form controls', () => {
   it('Select', async () => {
     await expectClean(
       mountWithLabel(() =>
-        h(UI.Select, { modelValue: null, options: [{ label: 'One', value: 1 }] }),
+        h(
+          UI.Select as never,
+          {},
+          {
+            default: () => [
+              h(
+                UI.SelectTrigger as never,
+                {},
+                { default: () => h(UI.SelectValue as never, { placeholder: 'One' }) },
+              ),
+              h(
+                UI.SelectContent as never,
+                { forceMount: true },
+                {
+                  default: () =>
+                    h(UI.SelectItem as never, { value: 1 }, { default: () => 'One' }),
+                },
+              ),
+            ],
+          },
+        ),
       ),
     )
   })

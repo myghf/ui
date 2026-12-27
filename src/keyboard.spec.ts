@@ -173,26 +173,47 @@ describe('DropdownMenu keyboard', () => {
 
 describe('Select keyboard', () => {
   function mountSelect(onUpdate: (value: unknown) => void) {
-    return mount(UI.Select, {
-      props: {
-        options: selectOptions,
-        optionLabel: 'label',
-        optionValue: 'value',
-        'onUpdate:modelValue': onUpdate,
-      },
-      attachTo: document.body,
+    const Host = defineComponent({
+      render: () =>
+        h(
+          UI.Select as never,
+          { modelValue: null, 'onUpdate:modelValue': onUpdate },
+          {
+            default: () => [
+              h(
+                UI.SelectTrigger as never,
+                { 'aria-label': 'Room' },
+                { default: () => h(UI.SelectValue as never, { placeholder: 'Choose' }) },
+              ),
+              h(
+                UI.SelectContent as never,
+                null,
+                {
+                  default: () => [
+                    h(UI.SelectItem as never, { value: 'a' }, { default: () => 'Room A' }),
+                    h(UI.SelectItem as never, { value: 'b' }, { default: () => 'Room B' }),
+                    h(UI.SelectItem as never, { value: 'c' }, { default: () => 'Room C' }),
+                  ],
+                },
+              ),
+            ],
+          },
+        ),
     })
+    return mount(Host, { attachTo: document.body })
   }
 
   it('opens on Enter and closes on Escape', async () => {
     const onUpdate = vi.fn()
     const wrapper = mountSelect(onUpdate)
 
-    await wrapper.get('button').trigger('keydown', { key: 'Enter' })
+    await wrapper.get('button[role="combobox"]').trigger('keydown', { key: 'Enter' })
+    await nextTick()
     expect(overlay('[role="listbox"]').textContent).toContain('Room A')
 
     key(window, 'Escape')
     await nextTick()
+    await flushTimeout()
     expect(document.body.querySelector('[role="listbox"]')).toBeNull()
   })
 
@@ -200,7 +221,7 @@ describe('Select keyboard', () => {
     const onUpdate = vi.fn()
     const wrapper = mountSelect(onUpdate)
 
-    await wrapper.get('button').trigger('keydown', { key: 'Enter' })
+    await wrapper.get('button[role="combobox"]').trigger('keydown', { key: 'Enter' })
     await nextTick()
     await flushTimeout()
 
