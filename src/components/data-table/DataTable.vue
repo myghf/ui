@@ -559,7 +559,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
             <Checkbox
               :model-value="table.getIsAllRowsSelected()"
               :aria-label="selectAllLabel"
-              @update:model-value="table.toggleAllRowsSelected($event)"
+              @update:model-value="table.toggleAllRowsSelected(Boolean($event))"
             />
           </TableHead>
           <TableHead v-if="showExpander" class="w-10">
@@ -635,7 +635,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
                 <Checkbox
                   :model-value="row.getIsSelected()"
                   :aria-label="`${selectRowLabel} ${row.index + 1}`"
-                  @update:model-value="row.toggleSelected($event)"
+                  @update:model-value="row.toggleSelected(Boolean($event))"
                 />
               </TableCell>
               <TableCell v-if="showExpander" class="w-10">

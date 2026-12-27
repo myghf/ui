@@ -47,7 +47,9 @@ an accessible name, or point a label at its `id`. `size="sm"` renders a smaller 
 | `disabled` | `boolean` | `false` | Disables the control and blocks interaction. |
 | `invalid` | `boolean` | `false` | Marks the control invalid. Falls through to the `FormField` context when omitted. |
 | `required` | `boolean` | `false` | Marks the control required. Falls through to the `FormField` context when omitted. |
-| `size` | `'sm' \| 'default'` | `'default'` | Track size. |
+| `size` | `'sm' \| 'default'` | `'default'` | Track size: `38×22px` (`h-5.5 w-9.5`) or `sm` (`w-7`). |
+| `class` | `string` | — | Merged onto the track via `cn`. |
+| `invalid` | `boolean` | FormField / `false` | Applies the error border and `aria-invalid`. |
 | `id` | `string` | — | Applied to the switch button so an external `<label for>` matches. |
 | `name` | `string` | — | Submitted with the owning form as a name/value pair. |
 

@@ -45,6 +45,8 @@ accessible name. `disabled` removes it from interaction and dims it.
 | `invalid` | `boolean` | `false` | Marks the control invalid. Falls through to the `FormField` context when omitted. |
 | `required` | `boolean` | `false` | Marks the control required. Falls through to the `FormField` context when omitted. |
 | `id` | `string` | — | Applied to the checkbox button so an external `<label for>` matches. |
+| `name` | `string` | — | Reka form-field name (renders the hidden form input for submissions). |
+| `class` | `string` | — | Merged onto the checkbox control via `cn`; other Reka `CheckboxRootProps` (e.g. `value`, `defaultValue`) are accepted. |
 
 ## Events
 

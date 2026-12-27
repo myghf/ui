@@ -46,7 +46,9 @@ sample image.
 | `alt` | `string` | `undefined` | Alternative text for the image; also used as the `aria-label` of the initials fallback. |
 | `name` | `string` | `undefined` | Full name used to derive initials when `initials` is not supplied. |
 | `initials` | `string` | `undefined` | Explicit initials for the fallback. Takes precedence over `name`. |
-| `size` | `'sm' \| 'default' \| 'lg' \| 'xl'` | `'default'` | Circle size: `size-6 text-xs`, `size-8 text-sm`, `size-10 text-base`, or `size-14 text-lg`. |
+| `size` | `'sm' \| 'default' \| 'lg' \| 'xl'` | `'default'` | Circle size: `size-6`, `size-9` (36px), `size-10`, or `size-14`. |
+| `fallbackClass` | `string` | — | Extra classes for the initials fallback, merged via `cn` (e.g. `text-xs`). |
+| `class` | `string` | — | Merged onto whichever branch renders (`img` or fallback `span`). |
 
 ## Events
 
@@ -78,9 +80,9 @@ None. `Avatar` does not call `defineExpose`.
 
 ## Dark mode & RTL
 
-- The fallback uses `toneClasses.info.soft`, which pairs `bg-primary-100` /
-  `text-primary-800` in light mode with `dark:bg-primary-900/40` /
-  `dark:text-primary-200` in dark mode. No extra dark-mode classes are needed.
+- The fallback uses the AHC accent tint, `bg-primary-50` / `text-primary-800` with a
+  `ring-primary-500/10` ring and mono initials, and pairs `dark:bg-primary-900/40` /
+  `dark:text-primary-200` in dark mode.
 - Layout uses logical, direction-neutral utilities (`inline-flex`, `items-center`,
   `justify-center`) and `object-cover`, so the component renders identically in LTR
   and RTL.

@@ -45,6 +45,13 @@ describe('Switch', () => {
   it('applies the size variant', () => {
     expect(mount(Switch, { props: { size: 'sm' } }).get('button').classes().join(' ')).toContain('w-7')
   })
+
+  it('uses the AHC 38x22 switch by default and merges class', () => {
+    const root = mount(Switch, { props: { modelValue: true, class: 'opacity-70' } }).get('[role="switch"]')
+    expect(root.classes()).toEqual(
+      expect.arrayContaining(['h-5.5', 'w-9.5', 'rounded-full', 'opacity-70']),
+    )
+  })
 })
 
 describe('Switch form-field wiring', () => {

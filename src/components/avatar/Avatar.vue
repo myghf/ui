@@ -1,7 +1,6 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, ref, useAttrs, watch } from 'vue'
 import { cn } from '../../lib/cn'
-import { toneClasses } from '../../lib/tones'
 
 defineOptions({ inheritAttrs: false })
 
@@ -12,15 +11,19 @@ const props = withDefaults(
     name?: string
     initials?: string
     size?: 'sm' | 'default' | 'lg' | 'xl'
+    fallbackClass?: string
+    class?: string
   }>(),
   { size: 'default' },
 )
 
+const attrs = useAttrs()
+
 const SIZE_CLASSES: Record<'sm' | 'default' | 'lg' | 'xl', string> = {
-  sm: 'size-6 text-xs',
-  default: 'size-8 text-sm',
-  lg: 'size-10 text-base',
-  xl: 'size-14 text-lg',
+  sm: 'size-6',
+  default: 'size-9',
+  lg: 'size-10',
+  xl: 'size-14',
 }
 
 function deriveInitials(name?: string): string {
@@ -45,6 +48,28 @@ const accessibleName = computed(() => {
   return label === '' ? undefined : label
 })
 
+const restAttrs = computed(() => {
+  const { class: _class, ...rest } = attrs
+  return rest
+})
+
+const consumerClass = computed(() =>
+  cn(props.class, typeof attrs.class === 'string' ? attrs.class : undefined),
+)
+
+const fallbackClasses = computed(() =>
+  cn(
+    sizeClass.value,
+    'inline-flex shrink-0 items-center justify-center rounded-full bg-primary-50 font-mono text-[0.7rem] font-medium tracking-tight text-primary-800 ring-1 ring-primary-500/10 dark:bg-primary-900/40 dark:text-primary-200',
+    props.fallbackClass,
+    consumerClass.value,
+  ),
+)
+
+const imageClasses = computed(() =>
+  cn(sizeClass.value, 'shrink-0 rounded-full object-cover', consumerClass.value),
+)
+
 const errored = ref(false)
 watch(
   () => props.src,
@@ -57,24 +82,18 @@ watch(
 <template>
   <img
     v-if="src && !errored"
-    v-bind="$attrs"
+    v-bind="restAttrs"
     :src="src"
     :alt="alt ?? name ?? ''"
-    :class="cn(sizeClass, 'shrink-0 rounded-full object-cover')"
+    :class="imageClasses"
     @error="errored = true"
   />
   <span
     v-else
-    v-bind="$attrs"
+    v-bind="restAttrs"
     :role="accessibleName ? 'img' : undefined"
     :aria-label="accessibleName"
-    :class="
-      cn(
-        sizeClass,
-        toneClasses.info.soft,
-        'inline-flex shrink-0 items-center justify-center rounded-full font-medium',
-      )
-    "
+    :class="fallbackClasses"
     >{{ initials }}</span
   >
 </template>
