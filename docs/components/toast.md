@@ -2,6 +2,7 @@
 import ToastUseToast from '../.vitepress/theme/demos/toast/use-toast.vue'
 import ToastSeverities from '../.vitepress/theme/demos/toast/severities.vue'
 import ToastPositions from '../.vitepress/theme/demos/toast/positions.vue'
+import ToastSonner from '../.vitepress/theme/demos/toast/sonner.vue'
 </script>
 
 # Toast
@@ -100,7 +101,16 @@ function save() {
 If your package manager does not expose transitive CSS, add `vue-sonner` as a direct
 dependency (`npm install vue-sonner`) — the same package the AHC frontend already uses.
 
+<Demo>
+  <ToastSonner />
+</Demo>
+
+<<< ../.vitepress/theme/demos/toast/sonner.vue
+
 ## Examples
+
+The examples below exercise the custom store path (`useToast()` and `createToastStore()`),
+so they render the local Reka toast stack rather than `vue-sonner`.
 
 ### Using `useToast()` in a descendant
 
