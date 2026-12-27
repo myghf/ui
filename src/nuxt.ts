@@ -111,6 +111,7 @@ export const AUTO_IMPORT_COMPONENTS = [
   'SelectItem',
   'SelectButton',
   'DatePicker',
+  'DateInput',
   'TimePicker',
   'Dialog',
   'DialogTrigger',

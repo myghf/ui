@@ -516,6 +516,10 @@ describe('a11y: controls inside FormField', () => {
     await expectClean(mountInField(field, () => h(UI.DatePicker)))
   })
 
+  it('DateInput', async () => {
+    await expectClean(mountInField(field, () => h(UI.DateInput)))
+  })
+
   it('TimePicker', async () => {
     await expectClean(mountInField(field, () => h(UI.TimePicker)))
   })

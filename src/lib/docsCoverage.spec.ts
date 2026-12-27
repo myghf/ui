@@ -108,6 +108,7 @@ const MAP: Record<string, string> = {
   SelectItem: 'components/select.md',
   SelectButton: 'components/select-button.md',
   DatePicker: 'components/date-picker.md',
+  DateInput: 'components/date-input.md',
   TimePicker: 'components/time-picker.md',
   Dialog: 'components/dialog.md',
   DialogTrigger: 'components/dialog.md',
