@@ -10,6 +10,7 @@ import {
 } from 'reka-ui'
 import Input from '../input/Input.vue'
 import { cn } from '../../lib/cn'
+import { useFieldControl } from '../../lib/formField'
 
 const props = withDefaults(
   defineProps<{
@@ -21,6 +22,7 @@ const props = withDefaults(
   }>(),
   {
     modelValue: null,
+    invalid: undefined,
     placeholder: 'YYYY-MM-DD',
   },
 )
@@ -77,7 +79,11 @@ const calendarDays = computed<Array<Date | null>>(() => {
 
 const selectedDate = computed(() => parseDate(props.modelValue ?? '', false))
 const hasValue = computed(() => Boolean(props.modelValue || draft.value.trim()))
-const inputInvalid = computed(() => props.invalid || textInvalid.value)
+const { id: fieldId, invalid: fieldInvalid, required, describedBy } = useFieldControl({
+  id: () => props.inputId,
+  invalid: () => props.invalid,
+})
+const inputInvalid = computed(() => fieldInvalid.value || textInvalid.value)
 
 watch(
   () => props.modelValue,
@@ -263,15 +269,17 @@ function isCurrentMonth(month: number): boolean {
     <PopoverAnchor as-child>
       <div class="relative w-full">
         <Input
-          :id="inputId"
+          :id="fieldId"
           :model-value="draft"
           :disabled="disabled"
           :placeholder="placeholder"
+          :invalid="inputInvalid"
+          :required="required || undefined"
+          :aria-describedby="describedBy"
           maxlength="10"
           inputmode="numeric"
           autocomplete="off"
           class="pe-10 tabular-nums"
-          :aria-invalid="inputInvalid"
           @update:model-value="onInput"
           @blur="commitDraft"
           @focus="open = true"

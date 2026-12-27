@@ -33,6 +33,18 @@ const { id, invalid, required, describedBy } = useFieldControl({
   required: () => props.required,
 })
 
+const triggerProps = computed(() => {
+  const {
+    class: _class,
+    clearable: _clearable,
+    invalid: _invalid,
+    required: _required,
+    id: _id,
+    ...rest
+  } = props
+  return rest
+})
+
 const hasValue = computed(() => {
   const value = select?.modelValue.value
   if (Array.isArray(value)) return value.length > 0
@@ -58,7 +70,21 @@ function clearSelection() {
 <template>
   <div class="relative w-full">
     <SelectTrigger
-      v-bind="$attrs"
+      v-if="props.asChild"
+      v-bind="{ ...triggerProps, ...$attrs }"
+      :id="id"
+      :disabled="props.disabled"
+      :required="required || undefined"
+      :aria-invalid="invalid || undefined"
+      :aria-required="required ? 'true' : undefined"
+      :aria-describedby="describedBy"
+      :class="triggerClass"
+    >
+      <slot />
+    </SelectTrigger>
+    <SelectTrigger
+      v-else
+      v-bind="{ ...triggerProps, ...$attrs }"
       :id="id"
       :disabled="props.disabled"
       :required="required || undefined"

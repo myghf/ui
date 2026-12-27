@@ -33,7 +33,7 @@ describe('Stepper AHC styling', () => {
     expect(complete.classes()).toEqual(expect.arrayContaining(['bg-primary-700', 'text-white']))
     const current = items[1].get('span')
     expect(current.classes()).toEqual(
-      expect.arrayContaining(['border-primary-500', 'text-primary-600']),
+      expect.arrayContaining(['border-primary-500', 'text-primary-700']),
     )
     expect(current.classes()).not.toContain('bg-primary-500')
   })

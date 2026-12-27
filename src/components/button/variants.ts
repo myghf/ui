@@ -14,7 +14,7 @@ export const buttonVariants = tv({
         'border border-border bg-surface text-foreground shadow-xs hover:bg-surface-muted',
       secondary: 'bg-secondary-500 text-white hover:bg-secondary-600',
       ghost: 'text-foreground hover:bg-surface-muted',
-      link: 'text-primary-600 underline-offset-4 hover:underline',
+      link: 'text-primary-700 underline-offset-4 hover:underline dark:text-primary-300',
       soft: 'bg-primary-50 text-primary-800 hover:bg-primary-100 dark:bg-primary-900/40 dark:text-primary-200 dark:hover:bg-primary-900/60',
     },
     size: {

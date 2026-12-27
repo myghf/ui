@@ -40,7 +40,7 @@ function state(index: number): 'complete' | 'current' | 'upcoming' {
               state(index) === 'complete'
                 ? 'bg-primary-700 text-white'
                 : state(index) === 'current'
-                  ? 'border-2 border-primary-500 text-primary-600 dark:text-primary-300'
+                  ? 'border-2 border-primary-500 text-primary-700 dark:text-primary-300'
                   : 'border border-border text-muted',
             )
           "

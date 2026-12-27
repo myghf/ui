@@ -140,3 +140,34 @@ describe('Select', () => {
     expect(wrapper.classes()).not.toContain('w-60')
   })
 })
+describe('SelectTrigger AHC/API parity', () => {
+  it('forwards asChild and opens from the slotted child', async () => {
+    const wrapper = mount(Select, {
+      slots: {
+        default: () => [
+          h(
+            SelectTrigger,
+            { asChild: true, 'aria-label': 'Unit' },
+            {
+              default: () =>
+                h(
+                  'a',
+                  { href: '/unit', onClick: (event: Event) => event.preventDefault() },
+                  'Choose a unit',
+                ),
+            },
+          ),
+          h(SelectContent, null, { default: () => option('Cardiology', 'cardio') }),
+        ],
+      },
+      attachTo: document.body,
+    })
+    const anchor = wrapper.get('a')
+    expect(anchor.attributes('href')).toBe('/unit')
+    expect(anchor.attributes('role')).toBe('combobox')
+    expect(wrapper.find('button[role="combobox"]').exists()).toBe(false)
+    await anchor.trigger('keydown', { key: 'Enter' })
+    await nextTick()
+    expect(document.body.querySelector('[role="listbox"]')).not.toBeNull()
+  })
+})

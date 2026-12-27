@@ -2,6 +2,8 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
+import { h } from 'vue'
+import FormField from '../form-field/FormField.vue'
 import DateInput from './DateInput.vue'
 
 enableAutoUnmount(afterEach)
@@ -72,5 +74,37 @@ describe('DateInput', () => {
     await nextTick()
     expect(document.body.querySelector('[data-testid="date-input-year-range"]')).not.toBeNull()
     expect(document.body.querySelector('[data-testid="date-input-year-2026"]')).not.toBeNull()
+  })
+})
+describe('DateInput invalid state and FormField wiring', () => {
+  it('applies the AHC error border and ring when invalid', () => {
+    const wrapper = mount(DateInput, { props: { invalid: true }, attachTo: document.body })
+    const input = wrapper.get('input')
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(input.classes()).toEqual(
+      expect.arrayContaining(['border-error-500', 'focus-visible:ring-error-500/25']),
+    )
+  })
+
+  it('wires id, describedby, invalid and required from FormField', () => {
+    const wrapper = mount(FormField, {
+      props: {
+        id: 'admission',
+        label: 'Admission date',
+        description: 'Help',
+        error: 'Required',
+        required: true,
+      },
+      slots: { default: () => h(DateInput) },
+      attachTo: document.body,
+    })
+    const input = wrapper.get('input')
+    expect(input.attributes('id')).toBe('admission')
+    expect(input.attributes('aria-describedby')).toBe('admission-description admission-error')
+    expect(input.attributes('aria-invalid')).toBe('true')
+    expect(input.attributes('required')).toBeDefined()
+    expect(input.classes()).toEqual(
+      expect.arrayContaining(['border-error-500', 'focus-visible:ring-error-500/25']),
+    )
   })
 })

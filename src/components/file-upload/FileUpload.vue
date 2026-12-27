@@ -126,7 +126,7 @@ function formatSize(bytes: number): string {
       />
       <Upload class="size-5 text-muted" aria-hidden="true" />
       <p class="text-sm text-foreground">
-        {{ prompt }} <span class="font-medium text-primary-600">{{ browseLabel }}</span>
+        {{ prompt }} <span class="font-medium text-primary-700 dark:text-primary-300">{{ browseLabel }}</span>
       </p>
       <slot />
     </div>

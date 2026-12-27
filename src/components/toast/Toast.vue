@@ -71,7 +71,7 @@ const defaultIcons: Record<Tone, string> = {
     <RekaToastAction
       v-if="item.action"
       :alt-text="item.action.label"
-      class="-my-1 shrink-0 rounded-lg px-2 py-1 font-medium text-primary-600 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+      class="-my-1 shrink-0 rounded-lg px-2 py-1 font-medium text-primary-700 transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 dark:text-primary-300"
       @click="item.action.onClick()"
     >
       {{ item.action.label }}
