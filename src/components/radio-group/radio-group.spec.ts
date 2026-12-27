@@ -87,3 +87,20 @@ describe('RadioGroup form-field wiring', () => {
     expect(group.attributes('aria-describedby')).toBeUndefined()
   })
 })
+
+describe('RadioGroup AHC styling', () => {
+  it('uses the AHC radio item and focus recipe', () => {
+    const wrapper = mount(RadioGroup, { props: { modelValue: 'low', options } })
+    const radio = wrapper.get('[role="radio"]')
+    expect(radio.classes()).toEqual(
+      expect.arrayContaining([
+        'size-4.5',
+        'rounded-full',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-visible:ring-primary-500/35',
+      ]),
+    )
+  })
+})

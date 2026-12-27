@@ -59,8 +59,8 @@ const strength = computed(() => {
         :aria-invalid="invalid || undefined"
         :aria-describedby="describedBy"
         :class="[
-          'flex h-9 w-full rounded-md border border-border bg-surface px-3 py-1 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50',
-          invalid ? 'border-error-500 focus-visible:ring-error-500' : '',
+          'flex h-9.5 w-full rounded-xl border border-border bg-surface px-3 py-1 text-sm text-foreground shadow-xs transition-[color,box-shadow,border-color] placeholder:text-muted focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-55',
+          invalid ? 'border-error-500 focus-visible:ring-error-500/25' : '',
           'pe-10',
         ]"
         v-bind="attrs"
@@ -70,7 +70,7 @@ const strength = computed(() => {
         type="button"
         :disabled="disabled"
         :aria-label="labels.togglePasswordVisibility"
-        class="absolute end-2 top-1/2 -translate-y-1/2 rounded p-1 text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        class="absolute end-2 top-1/2 -translate-y-1/2 rounded-lg p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
         @click="visible = !visible"
       >
         <EyeOff v-if="visible" class="size-4" />

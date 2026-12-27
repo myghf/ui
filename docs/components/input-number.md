@@ -104,8 +104,9 @@ None. `InputNumber` does not call `defineExpose`.
 
 ## Dark mode & RTL
 
-- The wrapper uses semantic tokens (`bg-surface`, `text-foreground`, `border-border`) and the
-  invalid state uses `error-500`, so both themes are covered without `dark:` overrides.
+- The wrapper uses the AHC control recipe (`h-9.5`, `rounded-xl`, `bg-surface`,
+  `text-foreground`, `border-border`, `shadow-xs` + blue focus ring) and the invalid state
+  uses `border-error-500` / `ring-error-500/25`, so both themes are covered.
 - `prefix` and `suffix` sit in a flex row and the stepper column uses logical margin (`ms-1`),
   so the layout mirrors under RTL. The prefix/suffix text is direction-neutral; numbers
   themselves are rendered left-to-right by `Intl` regardless of direction.

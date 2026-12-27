@@ -91,7 +91,7 @@ watch(() => props.options, scheduleMeasure, { deep: true })
     :aria-invalid="invalid || undefined"
     :aria-describedby="describedBy"
     :class="[
-      'relative inline-flex flex-wrap items-center gap-1 rounded-md border border-border bg-surface p-1',
+      'relative inline-flex flex-wrap items-center gap-1 rounded-xl border border-border/70 bg-surface-muted/70 p-1 text-muted',
       block ? 'w-full' : 'w-fit',
       invalid ? 'border-error-500' : '',
     ]"
@@ -100,7 +100,7 @@ watch(() => props.options, scheduleMeasure, { deep: true })
     <span
       v-show="indicator.ready"
       aria-hidden="true"
-      class="pointer-events-none absolute rounded bg-primary-700 transition-all duration-200 ease-out motion-reduce:transition-none"
+      class="pointer-events-none absolute rounded-lg bg-surface shadow-xs transition-all duration-200 ease-out motion-reduce:transition-none"
       :style="{
         left: `${indicator.left}px`,
         top: `${indicator.top}px`,
@@ -113,7 +113,7 @@ watch(() => props.options, scheduleMeasure, { deep: true })
       :key="String(valueOf(opt))"
       :value="valueOf(opt)"
       :disabled="disabled"
-      class="relative inline-flex items-center justify-center rounded px-3 py-1 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 data-[state=checked]:text-white data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
+      class="relative inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/35 data-[state=checked]:text-foreground data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50"
       :style="{ flex: block ? '1 1 0%' : '1 1 auto' }"
     >
       <RadioGroupIndicator class="hidden" />

@@ -78,3 +78,26 @@ describe('SelectButton form-field wiring', () => {
     expect(group.attributes('aria-describedby')).toBeUndefined()
   })
 })
+
+describe('SelectButton AHC styling', () => {
+  it('uses the AHC segmented track and active item recipe', () => {
+    const wrapper = mount(SelectButton, { props: { modelValue: 'a', options } })
+    const group = wrapper.get('[role="radiogroup"]')
+    expect(group.classes()).toEqual(
+      expect.arrayContaining([
+        'rounded-xl',
+        'border-border/70',
+        'bg-surface-muted/70',
+        'p-1',
+      ]),
+    )
+    const active = wrapper.get('[role="radio"][data-state="checked"]')
+    expect(active.classes()).toEqual(
+      expect.arrayContaining(['rounded-lg', 'data-[state=checked]:text-foreground']),
+    )
+    const indicator = wrapper.get('[aria-hidden="true"]')
+    expect(indicator.classes()).toEqual(
+      expect.arrayContaining(['rounded-lg', 'bg-surface', 'shadow-xs']),
+    )
+  })
+})

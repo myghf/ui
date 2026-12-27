@@ -45,7 +45,7 @@ onMounted(() => {
   <div
     v-if="errors.length > 0"
     role="alert"
-    :class="['rounded-lg p-4 text-sm', toneClasses.danger.soft]"
+    class="rounded-xl border border-error-500/15 bg-error-500/10 p-4 text-sm text-error-700 dark:border-error-500/20 dark:bg-error-500/15 dark:text-error-300"
   >
     <p class="flex items-center gap-2 font-medium">
       <Icon name="circle-alert" :class="['size-4 shrink-0', toneClasses.danger.icon]" />
