@@ -72,3 +72,20 @@ describe('CommandPalette', () => {
     expect(document.activeElement?.textContent).toContain('New patient')
   })
 })
+describe('CommandPalette AHC styling', () => {
+  it('uses the AHC panel, input and item recipes', async () => {
+    openPalette()
+    await nextTick()
+    const dialog = document.body.querySelector('[role="dialog"]') as HTMLElement
+    expect(dialog.className).toEqual(expect.stringContaining('rounded-2xl'))
+    expect(dialog.className).toEqual(expect.stringContaining('border-border'))
+    expect(dialog.className).toEqual(expect.stringContaining('bg-surface'))
+    expect(dialog.className).toEqual(expect.stringContaining('shadow-lg'))
+    const inputEl = input()
+    expect(inputEl.className).toEqual(expect.stringContaining('h-12'))
+    expect(inputEl.className).toEqual(expect.stringContaining('rounded-none'))
+    const item = firstResult()
+    expect(item.className).toEqual(expect.stringContaining('rounded-lg'))
+    expect(item.className).toEqual(expect.stringContaining('data-[highlighted]:bg-surface-muted'))
+  })
+})

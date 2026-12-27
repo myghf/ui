@@ -110,6 +110,28 @@ describe('Drawer', () => {
 
   it('renders a dimming overlay when backdrop is on', () => {
     const wrapper = mount(Drawer, { props: { open: true, backdrop: true } })
-    expect(wrapper.getComponent(DialogOverlay).classes()).toContain('bg-black/50')
+    expect(wrapper.getComponent(DialogOverlay).classes()).toContain('bg-[#071817]/45')
+  })
+})
+describe('Drawer AHC styling', () => {
+  it('uses the AHC overlay, panel and close recipes', async () => {
+    const wrapper = mount(Drawer, {
+      props: { open: true, title: 'Filters', showClose: true },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const overlay = wrapper.getComponent(DialogOverlay)
+    expect(overlay.classes()).toEqual(
+      expect.arrayContaining(['bg-[#071817]/45', 'backdrop-blur-[2px]']),
+    )
+    const panel = wrapper.getComponent(DialogContent)
+    expect(panel.classes()).toEqual(
+      expect.arrayContaining(['border-border', 'bg-surface', 'shadow-lg']),
+    )
+    const close = document.body.querySelector('[aria-label="Close"]') as HTMLElement | null
+    expect(close).not.toBeNull()
+    expect(close?.classList.contains('end-4')).toBe(true)
+    expect(close?.classList.contains('top-4')).toBe(true)
+    expect(close?.classList.contains('rounded-lg')).toBe(true)
   })
 })
