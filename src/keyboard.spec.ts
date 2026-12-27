@@ -11,6 +11,17 @@ if (typeof Element.prototype.scrollIntoView !== 'function') {
   Element.prototype.scrollIntoView = () => {}
 }
 
+// jsdom does not implement ResizeObserver, which reka's tooltip/presence
+// positioning uses when a portalled overlay opens.
+vi.stubGlobal(
+  'ResizeObserver',
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+)
+
 /**
  * The keyboard contracts of the interactive components.
  *

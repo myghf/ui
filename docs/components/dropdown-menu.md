@@ -103,9 +103,9 @@ selection.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Alignment of the content relative to the trigger. |
+| `align` | `'start' \| 'center' \| 'end'` | `'end'` | Alignment of the content relative to the trigger. |
 | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Side the content is placed on. |
-| `sideOffset` | `number` | `4` | Distance between the trigger and the content, in pixels. |
+| `sideOffset` | `number` | `8` | Distance between the trigger and the content, in pixels. |
 
 The content renders inside reka's portal, so it is appended to `<body>` rather than to the
 component's place in the DOM.

@@ -97,6 +97,7 @@ export { default as DropdownMenuSeparator } from './components/dropdown-menu/Dro
 export { default as DropdownMenuLabel } from './components/dropdown-menu/DropdownMenuLabel.vue'
 export { default as DropdownMenuGroup } from './components/dropdown-menu/DropdownMenuGroup.vue'
 export { default as Tooltip } from './components/tooltip/Tooltip.vue'
+export { default as TooltipHint } from './components/tooltip/TooltipHint.vue'
 export { default as Popover } from './components/popover/Popover.vue'
 export { default as Accordion } from './components/accordion/Accordion.vue'
 export { default as AccordionItem } from './components/accordion/AccordionItem.vue'

@@ -129,6 +129,7 @@ export const AUTO_IMPORT_COMPONENTS = [
   'DropdownMenuLabel',
   'DropdownMenuGroup',
   'Tooltip',
+  'TooltipHint',
   'Popover',
   'Accordion',
   'AccordionItem',

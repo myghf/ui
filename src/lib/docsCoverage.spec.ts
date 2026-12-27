@@ -126,6 +126,7 @@ const MAP: Record<string, string> = {
   DropdownMenuLabel: 'components/dropdown-menu.md',
   DropdownMenuGroup: 'components/dropdown-menu.md',
   Tooltip: 'components/tooltip.md',
+  TooltipHint: 'components/tooltip.md',
   Popover: 'components/popover.md',
   Accordion: 'components/accordion.md',
   AccordionItem: 'components/accordion.md',

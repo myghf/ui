@@ -1,12 +1,18 @@
 <script setup lang="ts">
-import { TabsRoot } from 'reka-ui'
+import {
+  TabsRoot,
+  useForwardPropsEmits,
+  type TabsRootEmits,
+  type TabsRootProps,
+} from 'reka-ui'
 
-withDefaults(defineProps<{ modelValue?: string }>(), {})
-const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
+const props = defineProps<TabsRootProps>()
+const emits = defineEmits<TabsRootEmits>()
+const forwarded = useForwardPropsEmits(props, emits)
 </script>
 
 <template>
-  <TabsRoot :model-value="modelValue" @update:model-value="emit('update:modelValue', $event as string)">
+  <TabsRoot v-bind="forwarded">
     <slot />
   </TabsRoot>
 </template>

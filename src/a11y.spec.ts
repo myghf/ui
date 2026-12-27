@@ -623,6 +623,15 @@ describe('a11y: tooltip & accordion', () => {
     )
   })
 
+  it('TooltipHint', async () => {
+    await expectClean(
+      mount(UI.TooltipHint, {
+        props: { text: 'Help' },
+        slots: { default: () => h('button', { type: 'button' }, 'Hover me') },
+      }),
+    )
+  })
+
   it('Accordion', async () => {
     const wrapper = mount(UI.Accordion, {
       props: { modelValue: 'a' },

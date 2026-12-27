@@ -1,5 +1,12 @@
 <script setup lang="ts">
-import { TooltipContent, TooltipPortal, TooltipProvider, TooltipRoot, TooltipTrigger } from 'reka-ui'
+import {
+  TooltipArrow,
+  TooltipContent,
+  TooltipPortal,
+  TooltipProvider,
+  TooltipRoot,
+  TooltipTrigger,
+} from 'reka-ui'
 
 withDefaults(
   defineProps<{
@@ -26,9 +33,10 @@ withDefaults(
           :side="side"
           :align="align"
           :side-offset="sideOffset"
-          class="z-50 max-w-xs rounded-md border border-border bg-surface px-2 py-1 text-xs text-foreground shadow-popover"
+          class="z-[110] max-w-xs rounded-lg bg-foreground px-2.5 py-1.5 text-xs font-medium text-background shadow-md animate-pop-in motion-reduce:animate-none"
         >
           <slot name="content">{{ text }}</slot>
+          <TooltipArrow class="fill-foreground" :width="9" :height="5" />
         </TooltipContent>
       </TooltipPortal>
     </TooltipRoot>

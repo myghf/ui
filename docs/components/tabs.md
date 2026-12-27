@@ -48,7 +48,7 @@ skipped during keyboard navigation and cannot be activated.
 
 The root is fully controlled: keep the active value in your own state and update it from
 anywhere, including controls outside the tab strip. `TabsContent` accepts
-`padding` (default `true`) — set it to `false` to manage spacing yourself.
+`padding` (default `false`) — set it to `true` to add `pt-4` above the panel.
 
 <Demo>
   <TabsControlled />
@@ -84,7 +84,7 @@ underlying element.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `string` | — (required) | The tab this panel belongs to. |
-| `padding` | `boolean` | `true` | Adds `pt-4` above the panel so content clears the strip. |
+| `padding` | `boolean` | `false` | Adds `pt-4` above the panel when set to `true`. |
 
 ## Events
 
@@ -128,7 +128,7 @@ Drive the component through the bound `modelValue`.
 ## Dark mode & RTL
 
 - The strip uses `bg-surface-muted` with `text-muted`, the active trigger lifts to
-  `bg-surface` / `text-foreground` with `shadow-sm`, the focus ring is `ring-primary-500`,
+  `bg-surface` / `text-foreground` with `shadow-xs`, the focus ring is `ring-primary-500`,
   and a disabled trigger is dimmed with `opacity-50`. All colours come from semantic tokens,
   so both themes adapt automatically.
 - The strip and triggers use only logical flow utilities (`inline-flex`, `gap`, `justify-start`),
