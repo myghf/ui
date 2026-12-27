@@ -1,8 +1,20 @@
 /* Library design tokens (`--myghf-*`) — must come before any other rules. */
 @import '../../../src/tokens.css';
 
-/* Tailwind, using the MYGHF preset from docs/tailwind.config.js. */
-@import 'tailwindcss';
+/*
+ * Tailwind, using the MYGHF preset from docs/tailwind.config.js.
+ *
+ * Import the Tailwind sub-sheets instead of `tailwindcss` so the utilities are
+ * emitted *unlayered*. VitePress injects its own base reset as unlayered CSS
+ * (`button { background-color: transparent; border: 0; padding: 0; ... }`);
+ * unlayered rules always beat rules inside `@layer utilities`, which stripped
+ * the styling from every component rendered in the docs. Unlayered utilities
+ * outrank VitePress's element resets by selector specificity while theme and
+ * preflight stay in low-priority layers.
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
 @import 'vue-sonner/style.css';
 @config '../../tailwind.config.js';
 
