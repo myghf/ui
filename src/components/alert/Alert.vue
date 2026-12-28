@@ -122,7 +122,7 @@ onBeforeUnmount(clearTimer)
     v-if="!dismissed"
     :role="toneClasses[tone].role"
     :class="[
-      'flex w-full items-start gap-3 rounded-lg p-4 text-sm',
+      'flex w-full items-start gap-3 rounded-xl p-4 text-sm',
       toneClasses[tone][variant],
     ]"
     @mouseenter="onEnter"
@@ -157,7 +157,7 @@ onBeforeUnmount(clearTimer)
       v-if="closable"
       type="button"
       :aria-label="closeLabel"
-      class="-me-1 -mt-1 ms-auto shrink-0 rounded-md p-1 transition-colors hover:bg-black/10 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+      class="-me-1 -mt-1 ms-auto shrink-0 rounded-lg p-1 transition-colors hover:bg-black/10 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
       @click="dismiss"
     >
       <slot name="close"><X class="size-4" /></slot>

@@ -186,7 +186,9 @@ adapt automatically; only tinted or edge-case components need explicit `dark:` v
 
 | Font | Weights | Tailwind | Use |
 | --- | --- | --- | --- |
-| **Helvetica Neue** | Light, Regular, Medium, Bold | `font-sans` (default) | All English body copy, UI, headings |
+| **Instrument Sans Variable** | Variable (400–700) | `font-sans` (default) | All English body copy, UI, headings (AHC-aligned UI typeface) |
+| **Helvetica Neue** | Light, Regular, Medium, Bold | `font-sans` fallback | Fallback when Instrument Sans is not loaded |
+| **IBM Plex Mono** | 400, 500, 600 | `font-mono` | Numerals, KPIs, table headers, eyebrows, timestamps, codes |
 | **Trajan Pro** | Regular, Bold | `font-serif` | Formal / ceremonial headlines, invitations, the wordmark |
 
 ### 4.2 Arabic
@@ -198,7 +200,9 @@ adapt automatically; only tinted or edge-case components need explicit `dark:` v
 
 ### 4.3 Type rules
 
-- Helvetica Neue is the default for everything unless the piece is formal (then Trajan Pro).
+- Instrument Sans is the default UI typeface (AHC Analytics-aligned, falling back to Helvetica
+  Neue when not loaded); IBM Plex Mono is the metadata/numeral face. Use Trajan Pro only for
+  formal pieces.
 - Do not substitute fonts silently. If a brand font is unavailable, use the fallback stack and tell
   the human which font is missing.
 - Wordmark letterforms are Trajan Pro — never re-render the wordmark in another font.
@@ -222,8 +226,9 @@ adapt automatically; only tinted or edge-case components need explicit `dark:` v
 3. **Logo handling.** The library ships no logo. Consumers must use an official asset, preserve
    aspect ratio, respect the 2 cm minimum width and `x` clear space, and only use the white version
    on the four approved backgrounds.
-4. **Typography.** Default to `font-sans` (Helvetica Neue); use `font-serif` (Trajan Pro) only for
-   formal pieces. Arabic uses `font-ar` (GE SS Two).
+4. **Typography.** Default to `font-sans` (Instrument Sans Variable → Helvetica Neue); use
+   `font-mono` (IBM Plex Mono) for numerals, KPIs, table headers, eyebrows, timestamps, and codes;
+   use `font-serif` (Trajan Pro) only for formal pieces. Arabic uses `font-ar` (GE SS Two).
 5. **Bilingual / RTL.** Support `dir="rtl"` and never mix scripts inside a lockup. Prefer
    **logical** utilities (`ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`, `text-start`,
    `text-end`) over physical ones (`pl-*`, `pr-*`, `ml-*`, `mr-*`, `left-*`, `right-*`).
@@ -236,6 +241,17 @@ adapt automatically; only tinted or edge-case components need explicit `dark:` v
    and expose accessible names.
 7. **Restraint.** White space is part of the brand. Do not fill the layout. Never add gradients,
    drop shadows, bevels, or decorative effects to the logo.
+8. **Component visual contract (AHC-aligned).** Controls are 38px (`h-9.5`) with `rounded-xl`
+   (10px), `border-border`, `bg-surface`, `shadow-xs`, and a blue `ring-2 ring-primary-500/20`
+   focus treatment (invalid: `border-error-500` + `ring-error-500/25`). Cards/dialogs use
+   `rounded-2xl` (12px) with `shadow-sm`/`shadow-lg`; overlays use the ink tint `#071817/45`
+   with a 2px blur; floating menus/popovers/drawers use `shadow-lg` at `z-[100]` (dialog `z-60`,
+   tooltip `z-110`). Export APIs mirror the AHC shadcn-vue layer: `buttonVariants` + Button
+   variants `default/destructive/success/warning/outline/secondary/ghost/link/soft`; compound
+   `Dialog*`, `Select*`, `DropdownMenu*`, `Tabs*`, `Table*`, plus `Card*`, `Badge`, `Separator`,
+   `TooltipHint`, `DateInput`. Solid primary buttons stay `primary-700` (§6); selected calendar
+   and picker cells also use `primary-700` so white text stays AA-safe. `Table` is borderless by
+   default (use `contained` or wrap in a card); `TabsContent` has no default padding.
 
 ---
 
@@ -260,8 +276,11 @@ manual:
   `text-muted` to short, non-essential text, or use `text-foreground` where the text matters;
   it is pinned as a known exception in `src/lib/contrast.spec.ts`.
 - **Typography.** The library previously shipped `DM Sans`; it is not a brand font and has been
-  replaced by the Helvetica Neue stack. Helvetica Neue / Trajan Pro / GE SS Two / Adobe Arabic are
-  not webfonts bundled here — consumers must supply them or rely on the fallbacks.
+  replaced by the AHC-aligned stack: Instrument Sans Variable (fallback Helvetica Neue) as
+  `font-sans`, IBM Plex Mono as `font-mono`, plus the Trajan Pro / GE SS Two / Adobe Arabic
+  families. These webfonts (Instrument Sans, IBM Plex Mono, Helvetica Neue, Trajan Pro, GE SS
+  Two, Adobe Arabic) are not bundled here — consumers load them (for example via `@fontsource`)
+  or rely on the fallbacks.
 - **Logo.** No logo asset or component is included in the package.
 - **Dark mode selector.** Tailwind `dark:` utilities require the `.dark` class. The
   `[data-theme="dark"]` selector drives the token block only, so applying `data-theme="dark"` by

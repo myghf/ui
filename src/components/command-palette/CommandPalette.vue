@@ -119,12 +119,12 @@ onMounted(() => {
     <DialogPortal>
       <DialogOverlay
         v-if="open"
-        class="fixed inset-0 z-50 bg-black/50 dark:bg-black/70"
+        class="fixed inset-0 z-50 bg-[#071817]/45 backdrop-blur-[2px] data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in motion-reduce:animate-none"
         @click="emit('update:open', false)"
       />
       <DialogContent
         v-if="open"
-        class="fixed inset-x-0 top-24 z-50 mx-auto w-[min(32rem,calc(100%-2rem))] overflow-hidden rounded-lg border border-border bg-surface shadow-dialog focus-visible:outline-none"
+        class="fixed inset-x-0 top-24 z-[60] mx-auto w-[min(32rem,calc(100%-2rem))] overflow-hidden rounded-2xl border border-border bg-surface p-0 shadow-lg focus-visible:outline-none"
         @open-auto-focus="(event: Event) => event.preventDefault()"
       >
         <VisuallyHidden>
@@ -132,9 +132,10 @@ onMounted(() => {
           <DialogDescription>{{ description }}</DialogDescription>
         </VisuallyHidden>
 
-        <div class="border-b border-border p-3">
+        <div class="border-b border-border p-2">
           <Input
             ref="inputRef"
+            class="h-12 rounded-none border-0 bg-transparent px-4 text-sm shadow-none focus-visible:ring-0"
             v-model="query"
             :placeholder="placeholder"
             :aria-label="searchLabel"
@@ -143,14 +144,15 @@ onMounted(() => {
           />
         </div>
 
-        <ul ref="listRef" class="max-h-80 overflow-y-auto p-1">
+        <ul ref="listRef" class="m-0 max-h-80 list-none overflow-y-auto p-1">
           <li v-if="filtered.length === 0" class="px-3 py-6 text-center text-sm text-muted">
             {{ emptyLabel }}
           </li>
           <li v-for="(item, index) in filtered" :key="item.id">
             <button
               type="button"
-              class="flex w-full items-center gap-2 rounded px-2 py-2 text-start text-sm transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none"
+              class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-start text-sm transition-colors hover:bg-surface-muted focus-visible:bg-surface-muted focus-visible:outline-none data-[highlighted]:bg-surface-muted"
+              :data-highlighted="activeIndex === index || undefined"
               @click="select(item)"
               @mouseenter="activeIndex = index"
             >
@@ -161,7 +163,7 @@ onMounted(() => {
                   {{ item.description }}
                 </span>
               </span>
-              <span v-if="item.group" class="shrink-0 text-xs text-muted">{{ item.group }}</span>
+              <span v-if="item.group" class="shrink-0 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">{{ item.group }}</span>
             </button>
           </li>
         </ul>

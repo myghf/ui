@@ -91,3 +91,20 @@ describe('InputNumber form-field wiring', () => {
     expect(input.attributes('aria-required')).toBeUndefined()
   })
 })
+
+describe('InputNumber AHC styling', () => {
+  it('uses the AHC control shell and focus recipe', () => {
+    const wrapper = mount(InputNumber, { props: { modelValue: 5 } })
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining([
+        'h-9.5',
+        'rounded-xl',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-within:border-primary-500',
+        'focus-within:ring-primary-500/20',
+      ]),
+    )
+  })
+})

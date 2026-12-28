@@ -157,5 +157,5 @@ export function useMyGhfConfig(): MyGhfConfig {
 
 /** The provided config's locale, or `undefined` when there is no provider. */
 export function useProvidedLocale(): string | undefined {
-  return inject(myghfConfigKey)?.locale
+  return inject(myghfConfigKey, null)?.locale
 }

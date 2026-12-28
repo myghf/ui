@@ -31,7 +31,7 @@ export type TagTone = Tone
       v-if="removable"
       type="button"
       :aria-label="removeLabel"
-      class="-me-0.5 ms-0.5 rounded-full p-0.5 transition-colors hover:bg-black/10 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+      class="-me-0.5 ms-0.5 rounded-full p-0.5 transition-colors hover:bg-black/10 dark:hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
       @click.stop="emit('remove')"
     >
       <X class="size-3" />

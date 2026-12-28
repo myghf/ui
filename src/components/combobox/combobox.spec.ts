@@ -83,3 +83,27 @@ describe('Combobox form-field wiring', () => {
     expect(input.attributes('aria-describedby')).toBeUndefined()
   })
 })
+
+describe('Combobox AHC styling', () => {
+  it('uses the AHC control shell and popup recipes', async () => {
+    const wrapper = mount(Combobox, { props: { options, defaultOpen: true }, attachTo: document.body })
+    await nextTick()
+    const shell = wrapper.get('.rounded-xl')
+    expect(shell.classes()).toEqual(
+      expect.arrayContaining([
+        'min-h-9.5',
+        'rounded-xl',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-within:ring-primary-500/20',
+      ]),
+    )
+    const popup = Array.from(document.body.querySelectorAll('div')).find((el) =>
+      el.classList.contains('z-[100]'),
+    )
+    expect(popup).toBeTruthy()
+    expect(popup?.className).toEqual(expect.stringContaining('rounded-xl'))
+    expect(popup?.className).toEqual(expect.stringContaining('shadow-lg'))
+  })
+})

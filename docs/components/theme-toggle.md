@@ -69,8 +69,8 @@ use `useTheme` (or `createTheme` for an independent controller); both are docume
 
 ## Dark mode & RTL
 
-- It uses semantic tokens only (`text-foreground`, `hover:bg-surface-muted`) plus the
-  shared focus-ring treatment with `dark:focus-visible:ring-offset-background`, so it
+- It renders an AHC ghost icon button (`size-9.5`, `rounded-xl`, `text-muted`,
+  `hover:bg-surface-muted hover:text-foreground`) with the shared focus-ring treatment
+  (`focus-visible:ring-primary-500/40`, `dark:focus-visible:ring-offset-background`), so it
   themes correctly with the rest of the library.
-- The control is direction-neutral: it uses `gap-2` and symmetric padding, with no
-  physical directional utilities.
+- The control is direction-neutral: square icon sizing with no physical directional utilities.

@@ -46,7 +46,7 @@ function goTo(index: number) {
       <select
         :value="pageSize"
         :aria-label="rowsPerPageLabel"
-        class="rounded-md border border-border bg-surface px-2 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+        class="h-8 rounded-lg border border-border bg-surface px-2.5 text-sm text-foreground shadow-xs focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20"
         @change="emit('update:pageSize', Number(($event.target as HTMLSelectElement).value))"
       >
         <option v-for="option in pageSizeOptions" :key="option" :value="option">{{ option }}</option>

@@ -95,8 +95,9 @@ None. `SelectButton` does not call `defineExpose`.
 
 ## Dark mode & RTL
 
-- The track uses `bg-surface` with a `border-border` outline and the highlight uses
-  `primary-700` with white text, so it adapts to dark mode through the shared tokens.
+- The track uses `border-border/70` with `bg-surface-muted/70` and a `p-1` segmented
+  layout; the sliding highlight uses `bg-surface` with `shadow-xs` and the active item text
+  is `text-foreground`, so it adapts to dark mode through the shared tokens.
 - The highlight is positioned from the checked item's physical `offsetLeft` / `offsetTop`,
   which stays correct when the flex row mirrors under RTL — the measured box matches the
   item's rendered position. Items use symmetric padding and no physical directional

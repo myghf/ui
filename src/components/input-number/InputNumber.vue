@@ -83,11 +83,11 @@ const valuetext = computed<string | undefined>(() => {
 
 <template>
   <div
-    class="relative flex w-full items-center rounded-md border border-border bg-surface px-3 text-sm text-foreground shadow-sm transition-colors focus-within:ring-2 focus-within:ring-primary-500"
+    class="relative flex w-full items-center rounded-xl border border-border bg-surface px-3 text-sm text-foreground shadow-xs transition-[color,box-shadow,border-color] focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/20"
     :class="[
-      size === 'sm' ? 'h-8 text-xs' : size === 'lg' ? 'h-10' : 'h-9',
-      invalid ? 'border-error-500 focus-within:ring-error-500' : '',
-      disabled ? 'cursor-not-allowed opacity-50' : '',
+      size === 'sm' ? 'h-8 text-xs' : size === 'lg' ? 'h-11' : 'h-9.5',
+      invalid ? 'border-error-500 focus-within:ring-error-500/25' : '',
+      disabled ? 'cursor-not-allowed opacity-55' : '',
     ]"
   >
     <NumberFieldRoot
@@ -121,12 +121,12 @@ const valuetext = computed<string | undefined>(() => {
 
       <div v-if="showButtons" class="ms-1 flex shrink-0 flex-col">
         <NumberFieldIncrement
-          class="flex size-4 items-center justify-center rounded text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40"
+          class="flex size-4 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Icon name="chevron-up" :size="12" />
         </NumberFieldIncrement>
         <NumberFieldDecrement
-          class="flex size-4 items-center justify-center rounded text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-40"
+          class="flex size-4 items-center justify-center rounded-md text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Icon name="chevron-down" :size="12" />
         </NumberFieldDecrement>

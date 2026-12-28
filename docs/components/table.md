@@ -50,8 +50,17 @@ const rows = [
 ### Rows, cells, and zones
 
 Compose `<thead>`/`<tbody>` through `TableHeader`/`TableBody`, and rows/cells through
-`TableRow`/`TableHead`/`TableCell`. `striped` shades every even body row, `size` switches
-to compact text, `contained` (default) draws the rounded border, and `clickable` adds a
+`TableRow`/`TableHead`/`TableCell`. By default the table is **borderless** (AHC parity); wrap
+it in a card or pass `contained` to draw its own rounded border and surface:
+
+```vue
+<Table contained striped>
+  <!-- TableHeader / TableBody -->
+</Table>
+```
+
+`striped` shades every even body row, `size` switches
+to compact text, `contained` (off by default) draws the rounded border, and `clickable` adds a
 hover/pointer affordance to a row. Column alignment uses logical `start`/`end`.
 
 <Demo>
@@ -90,7 +99,7 @@ only needs the `total` count — slice your data yourself. `pageIndex` is **0-ba
 | --- | --- | --- | --- |
 | `striped` | `boolean` | `false` | Shades every even body row with `bg-surface-muted/40`. |
 | `size` | `'sm' \| 'default'` | `'default'` | `sm` renders `text-xs`, `default` renders `text-sm`. |
-| `contained` | `boolean` | `true` | Wraps the table in a rounded border with a surface background. |
+| `contained` | `boolean` | `false` | Opt-in rounded border + surface wrapper around the scroll container (AHC tables are borderless so a parent card can own the boundary). |
 
 ### TableHeader / TableBody
 

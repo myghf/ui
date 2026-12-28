@@ -100,10 +100,10 @@ function formatSize(bytes: number): string {
     <div
       :class="
         cn(
-          'relative flex flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-border bg-surface px-4 py-6 text-center transition-colors focus-within:ring-2 focus-within:ring-primary-500',
+          'relative flex flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-surface p-4 text-center transition-colors hover:border-primary-500/50 focus-within:ring-2 focus-within:ring-primary-500/20',
           dragging ? 'border-primary-500 bg-primary-50 dark:bg-primary-900/20' : '',
-          invalid ? 'border-error-500 focus-within:ring-error-500' : '',
-          disabled ? 'cursor-not-allowed opacity-50' : '',
+          invalid ? 'border-error-500 focus-within:ring-error-500/25' : '',
+          disabled ? 'cursor-not-allowed opacity-55' : '',
         )
       "
       @dragenter.prevent="onDragOver"
@@ -126,16 +126,16 @@ function formatSize(bytes: number): string {
       />
       <Upload class="size-5 text-muted" aria-hidden="true" />
       <p class="text-sm text-foreground">
-        {{ prompt }} <span class="font-medium text-primary-600">{{ browseLabel }}</span>
+        {{ prompt }} <span class="font-medium text-primary-700 dark:text-primary-300">{{ browseLabel }}</span>
       </p>
       <slot />
     </div>
 
-    <ul v-if="modelValue.length" class="mt-3 grid gap-2">
+    <ul v-if="modelValue.length" class="mt-3 mb-0 grid list-none gap-2 p-0">
       <li
         v-for="file in modelValue"
         :key="`${file.name}-${file.size}-${file.lastModified}`"
-        class="rounded-md border border-border bg-surface p-2"
+        class="rounded-lg border border-border bg-surface-muted/50 p-2"
       >
         <div class="flex items-center gap-2">
           <span class="min-w-0 flex-1 truncate text-sm text-foreground">{{ file.name }}</span>
@@ -143,7 +143,7 @@ function formatSize(bytes: number): string {
           <button
             type="button"
             :aria-label="`${removeLabel}: ${file.name}`"
-            class="shrink-0 rounded p-0.5 text-muted transition-colors hover:text-error-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="shrink-0 rounded-md p-0.5 text-muted transition-colors hover:bg-surface-muted hover:text-error-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             @click="remove(file)"
           >
             <X class="size-3.5" />

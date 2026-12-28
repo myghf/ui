@@ -11,6 +11,17 @@ if (typeof Element.prototype.scrollIntoView !== 'function') {
   Element.prototype.scrollIntoView = () => {}
 }
 
+// jsdom does not implement ResizeObserver, which reka's tooltip/presence
+// positioning uses when a portalled overlay opens.
+vi.stubGlobal(
+  'ResizeObserver',
+  class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  },
+)
+
 /**
  * The keyboard contracts of the interactive components.
  *
@@ -83,12 +94,25 @@ const selectOptions = [
 ]
 
 describe('Dialog keyboard', () => {
-  it('closes on Escape', async () => {
-    const onUpdate = vi.fn()
-    mount(UI.Dialog, {
-      props: { visible: true, title: 'Title', 'onUpdate:visible': onUpdate },
+  function mountOpenDialog(onUpdate: (open: boolean) => void = () => {}) {
+    return mount(UI.Dialog, {
+      props: { open: true, 'onUpdate:open': onUpdate },
+      slots: {
+        default: () =>
+          h(UI.DialogContent as never, null, {
+            default: () => [
+              h(UI.DialogTitle as never, null, { default: () => 'Title' }),
+              h('p', 'Body'),
+            ],
+          }),
+      },
       attachTo: document.body,
     })
+  }
+
+  it('closes on Escape', async () => {
+    const onUpdate = vi.fn()
+    mountOpenDialog(onUpdate)
     await nextTick()
     await flushTimeout()
 
@@ -99,10 +123,7 @@ describe('Dialog keyboard', () => {
   })
 
   it('moves focus into the dialog on open', async () => {
-    mount(UI.Dialog, {
-      props: { visible: true, title: 'Title' },
-      attachTo: document.body,
-    })
+    mountOpenDialog()
     await nextTick()
     await nextTick()
 
@@ -163,26 +184,47 @@ describe('DropdownMenu keyboard', () => {
 
 describe('Select keyboard', () => {
   function mountSelect(onUpdate: (value: unknown) => void) {
-    return mount(UI.Select, {
-      props: {
-        options: selectOptions,
-        optionLabel: 'label',
-        optionValue: 'value',
-        'onUpdate:modelValue': onUpdate,
-      },
-      attachTo: document.body,
+    const Host = defineComponent({
+      render: () =>
+        h(
+          UI.Select as never,
+          { modelValue: null, 'onUpdate:modelValue': onUpdate },
+          {
+            default: () => [
+              h(
+                UI.SelectTrigger as never,
+                { 'aria-label': 'Room' },
+                { default: () => h(UI.SelectValue as never, { placeholder: 'Choose' }) },
+              ),
+              h(
+                UI.SelectContent as never,
+                null,
+                {
+                  default: () => [
+                    h(UI.SelectItem as never, { value: 'a' }, { default: () => 'Room A' }),
+                    h(UI.SelectItem as never, { value: 'b' }, { default: () => 'Room B' }),
+                    h(UI.SelectItem as never, { value: 'c' }, { default: () => 'Room C' }),
+                  ],
+                },
+              ),
+            ],
+          },
+        ),
     })
+    return mount(Host, { attachTo: document.body })
   }
 
   it('opens on Enter and closes on Escape', async () => {
     const onUpdate = vi.fn()
     const wrapper = mountSelect(onUpdate)
 
-    await wrapper.get('button').trigger('keydown', { key: 'Enter' })
+    await wrapper.get('button[role="combobox"]').trigger('keydown', { key: 'Enter' })
+    await nextTick()
     expect(overlay('[role="listbox"]').textContent).toContain('Room A')
 
     key(window, 'Escape')
     await nextTick()
+    await flushTimeout()
     expect(document.body.querySelector('[role="listbox"]')).toBeNull()
   })
 
@@ -190,7 +232,7 @@ describe('Select keyboard', () => {
     const onUpdate = vi.fn()
     const wrapper = mountSelect(onUpdate)
 
-    await wrapper.get('button').trigger('keydown', { key: 'Enter' })
+    await wrapper.get('button[role="combobox"]').trigger('keydown', { key: 'Enter' })
     await nextTick()
     await flushTimeout()
 

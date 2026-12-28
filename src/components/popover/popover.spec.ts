@@ -17,7 +17,7 @@ describe('Popover', () => {
     expect(wrapper.text()).not.toContain('Body')
   })
 
-  it('renders the content in a portal when open', async () => {
+  it('renders the content in a portal when open with the AHC popover recipe', async () => {
     mount(Popover, {
       props: { open: true },
       slots: { trigger: () => h('button', 'Open'), default: () => h('p', 'Body') },
@@ -25,6 +25,13 @@ describe('Popover', () => {
     })
     await nextTick()
     expect(document.body.textContent).toContain('Body')
+    const content = Array.from(document.body.querySelectorAll('div')).find((el) =>
+      el.classList.contains('z-[100]'),
+    )
+    expect(content).toBeTruthy()
+    expect(content?.className).toEqual(expect.stringContaining('rounded-xl'))
+    expect(content?.className).toEqual(expect.stringContaining('shadow-lg'))
+    expect(content?.className).toEqual(expect.stringContaining('w-72'))
   })
 
   it('emits update:open when the open state changes', async () => {

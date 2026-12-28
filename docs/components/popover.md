@@ -58,6 +58,6 @@ import { Button, Popover } from '@myghf/ui'
 
 ## Dark mode & RTL
 
-- The panel uses semantic tokens (`bg-surface`, `border-border`, `shadow-popover`), so it adapts
+- The panel uses semantic tokens (`bg-surface`, `border-border`, `shadow-lg`), so it adapts
   to dark mode automatically. Positioning comes from reka's popper, which honours the document
   direction, so it mirrors correctly under `dir="rtl"`.

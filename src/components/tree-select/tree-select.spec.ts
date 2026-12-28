@@ -49,3 +49,23 @@ describe('TreeSelect form-field wiring', () => {
     expect(wrapper.get('button').classes().join(' ')).toContain('border-error-500')
   })
 })
+
+describe('TreeSelect AHC styling', () => {
+  it('uses the AHC trigger recipe', () => {
+    const wrapper = mount(TreeSelect, {
+      props: { nodes, placeholder: 'Pick a unit' },
+      attrs: { 'aria-label': 'Unit' },
+    })
+    const trigger = wrapper.get('button')
+    expect(trigger.classes()).toEqual(
+      expect.arrayContaining([
+        'min-h-9.5',
+        'rounded-xl',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-visible:ring-primary-500/20',
+      ]),
+    )
+  })
+})

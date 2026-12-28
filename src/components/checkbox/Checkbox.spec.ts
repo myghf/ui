@@ -58,6 +58,17 @@ describe('Checkbox', () => {
 
     expect(wrapper.get('button').attributes('aria-label')).toBe('Email')
   })
+
+  it('applies AHC checkbox classes and forwards consumer class + reka props', () => {
+    const wrapper = mount(Checkbox, {
+      props: { modelValue: true, class: 'size-5', name: 'terms' },
+    })
+    const root = wrapper.get('[role="checkbox"]')
+    expect(root.classes()).toEqual(
+      expect.arrayContaining(['size-5', 'rounded-md', 'border-border', 'bg-surface', 'shadow-xs']),
+    )
+    expect(wrapper.find('input[name="terms"]').exists()).toBe(true)
+  })
 })
 
 describe('Checkbox form-field wiring', () => {

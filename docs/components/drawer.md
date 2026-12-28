@@ -126,8 +126,8 @@ None. `Drawer` does not call `defineExpose`. Control it through the bound `open`
 
 ## Dark mode & RTL
 
-- The overlay uses `bg-black/50 dark:bg-black/70`; the panel uses semantic tokens
-  (`bg-surface`, `border-border`, `shadow-dialog`), so both themes are covered.
+- The overlay uses `bg-[#071817]/45 backdrop-blur-[2px]`; the panel uses semantic tokens
+  (`bg-surface`, `border-border`, `shadow-lg`), so both themes are covered.
 - `start` / `end` are logical (`start-0` / `end-0`) and their slide transforms are mirrored
   with `rtl:` variants, so the panel enters from the correct edge in each direction. The
   physical `left` / `right` positions stay put and do not flip.

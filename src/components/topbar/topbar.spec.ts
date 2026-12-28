@@ -28,3 +28,13 @@ describe('Topbar', () => {
     expect(wrapper.get('button').attributes('aria-expanded')).toBe('true')
   })
 })
+
+describe('Topbar AHC styling', () => {
+  it('uses the AHC topbar height, blur and logical borders', () => {
+    const header = mount(Topbar).get('header')
+    expect(header.classes()).toEqual(
+      expect.arrayContaining(['h-16', 'border-b', 'border-border', 'bg-background/85', 'backdrop-blur-xl']),
+    )
+    expect(header.classes()).not.toContain('border-l')
+  })
+})

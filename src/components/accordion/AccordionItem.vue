@@ -30,7 +30,7 @@ const headingTag = computed(() => `h${props.headingLevel}`)
   <RekaAccordionItem :value="value" class="px-4">
     <AccordionHeader :as="headingTag">
       <AccordionTrigger
-        class="group flex w-full items-center justify-between gap-2 py-3 text-start text-sm font-medium text-foreground transition-colors hover:text-primary-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 data-[state=open]:text-primary-600"
+        class="group flex w-full items-center justify-between gap-2 rounded-lg py-3 text-start text-sm font-medium text-foreground transition-colors hover:bg-surface-muted/50 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40 data-[state=open]:text-foreground"
       >
         <slot name="title">{{ title }}</slot>
         <ChevronDown

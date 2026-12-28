@@ -1,9 +1,11 @@
 <script setup lang="ts">
-import { DropdownMenuTrigger as RekaTrigger } from 'reka-ui'
+import { DropdownMenuTrigger, type DropdownMenuTriggerProps } from 'reka-ui'
+
+const props = withDefaults(defineProps<DropdownMenuTriggerProps>(), { asChild: true })
 </script>
 
 <template>
-  <RekaTrigger as-child focus-on-select>
+  <DropdownMenuTrigger v-bind="props">
     <slot />
-  </RekaTrigger>
+  </DropdownMenuTrigger>
 </template>

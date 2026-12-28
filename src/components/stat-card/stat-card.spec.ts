@@ -25,3 +25,19 @@ describe('StatCard', () => {
     expect(wrapper.get('strong').text()).toBe('42')
   })
 })
+
+describe('StatCard AHC styling', () => {
+  it('uses the AHC card, label and value recipes', () => {
+    const wrapper = mount(StatCard, { props: { label: 'Admissions', value: 128, hint: 'This month' } })
+    expect(wrapper.classes()).toEqual(
+      expect.arrayContaining(['rounded-2xl', 'border-border', 'bg-surface', 'shadow-sm']),
+    )
+    const label = wrapper.findAll('p')[0]
+    expect(label.classes()).toEqual(
+      expect.arrayContaining(['font-mono', 'uppercase', 'tracking-[0.08em]', 'text-muted']),
+    )
+    expect(wrapper.get('span').classes()).toEqual(
+      expect.arrayContaining(['font-mono', 'text-2xl', 'font-semibold', 'tracking-tight']),
+    )
+  })
+})

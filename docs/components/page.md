@@ -56,8 +56,9 @@ The `item` slot receives `{ item, index, isCurrent }` to render a custom link (e
 | `title` | `string` | — | Heading text, rendered as an `<h1>`. |
 | `description` | `string` | — | Supporting text under the heading. |
 
-Slots: `breadcrumbs`, `title`, `description`, `actions`. The heading renders only when a title
-or the `title` slot is present.
+Slots: `breadcrumbs`, `eyebrow`, `title`, `description`, `actions`. The heading renders only
+when a title or the `title` slot is present. The eyebrow is a mono uppercase label above the
+title; the AHC title recipe is `text-[1.65rem] sm:text-[1.85rem]` with `-0.025em` tracking.
 
 ## PageContent
 

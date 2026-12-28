@@ -89,28 +89,40 @@ describe('Avatar', () => {
     expect(span.text()).toBe('')
   })
 
+  it('defaults to the 36px AHC avatar and merges class/fallbackClass', () => {
+    const wrapper = mount(Avatar, {
+      props: { name: 'Amina Farouk', class: 'size-12', fallbackClass: 'text-xs' },
+    })
+    const span = wrapper.get('span')
+    expect(span.classes()).toContain('size-12')
+    expect(span.classes()).not.toContain('size-9')
+    expect(span.classes()).toEqual(
+      expect.arrayContaining(['font-mono', 'rounded-full', 'ring-primary-500/10']),
+    )
+    expect(span.classes()).toContain('text-xs')
+  })
+
   it('maps each size to its utility classes', () => {
     const cases = [
-      ['sm', 'size-6 text-xs'],
-      ['default', 'size-8 text-sm'],
-      ['lg', 'size-10 text-base'],
-      ['xl', 'size-14 text-lg'],
+      ['sm', 'size-6'],
+      ['default', 'size-9'],
+      ['lg', 'size-10'],
+      ['xl', 'size-14'],
     ] as const
 
     for (const [size, expected] of cases) {
       const wrapper = mount(Avatar, { props: { size } })
       const classes = wrapper.find('span').classes()
-      for (const cls of expected.split(' ')) {
-        expect(classes, `size="${size}"`).toContain(cls)
-      }
+      expect(classes, `size="${size}"`).toContain(expected)
     }
 
-    expect(mount(Avatar).find('span').classes()).toContain('size-8')
+    expect(mount(Avatar).find('span').classes()).toContain('size-9')
   })
 
-  it('uses the token-based info tint for the fallback', () => {
+  it('uses the AHC accent tint for the fallback', () => {
     const classes = mount(Avatar, { props: { name: 'Magdi' } }).find('span').classes()
-    expect(classes).toContain('bg-primary-100')
+    expect(classes).toContain('bg-primary-50')
     expect(classes).toContain('text-primary-800')
+    expect(classes.join(' ')).toMatch(/dark:/)
   })
 })

@@ -2,6 +2,7 @@
 import ToastUseToast from '../.vitepress/theme/demos/toast/use-toast.vue'
 import ToastSeverities from '../.vitepress/theme/demos/toast/severities.vue'
 import ToastPositions from '../.vitepress/theme/demos/toast/positions.vue'
+import ToastSonner from '../.vitepress/theme/demos/toast/sonner.vue'
 </script>
 
 # Toast
@@ -11,6 +12,15 @@ viewports that display toasts and owns a reactive store. Render `<Toaster>` so i
 is an ancestor of) the components that call `useToast()`, and the injected store is
 available from any descendant. `createToastStore()` builds a store directly when you need
 to share or pre-seed one.
+
+**AHC drop-in bridge:** mounted `bare` (`<Toaster />` with no `store` prop and no default
+slot), `Toaster` renders a `vue-sonner` `<Toaster>` configured to AHC's defaults
+(`top-right`, `richColors`, close button, 4200ms, theme from `useTheme`, font/border radius
+options), so existing `toast.success()` / `toast.error()` calls display without changing
+call sites. Import `vue-sonner/style.css` in the consumer app (as AHC does in its
+`main.css`). When a `store` prop or default slot is present, the custom Reka toast store
+renders with the AHC white card (`rounded-xl border border-border bg-surface shadow-lg`,
+status icon, mono/muted metadata).
 
 The normal pattern is to call `useToast()` in a component that lives inside `<Toaster>`:
 
@@ -61,7 +71,46 @@ const toast = createToastStore({ position: 'top-end', max: 4 })
 </template>
 ```
 
+## AHC drop-in with `vue-sonner`
+
+When `<Toaster />` is mounted **bare** (no `store` prop and no default slot), it renders a
+styled `vue-sonner` toaster configured to AHC's defaults, so existing `toast.*()` calls keep
+working after swapping the import. `vue-sonner` ships with `@myghf/ui`; import its stylesheet
+once in your app entry CSS (the same import AHC already uses):
+
+```css
+@import 'vue-sonner/style.css';
+```
+
+```vue
+<script setup lang="ts">
+import { Toaster } from '@myghf/ui'
+import { toast } from 'vue-sonner'
+
+function save() {
+  toast.success('Saved', { description: 'Your changes were saved.' })
+}
+</script>
+
+<template>
+  <Toaster />
+  <button type="button" @click="save">Save</button>
+</template>
+```
+
+If your package manager does not expose transitive CSS, add `vue-sonner` as a direct
+dependency (`npm install vue-sonner`) — the same package the AHC frontend already uses.
+
+<Demo>
+  <ToastSonner />
+</Demo>
+
+<<< ../.vitepress/theme/demos/toast/sonner.vue
+
 ## Examples
+
+The examples below exercise the custom store path (`useToast()` and `createToastStore()`),
+so they render the local Reka toast stack rather than `vue-sonner`.
 
 ### Using `useToast()` in a descendant
 
@@ -106,7 +155,7 @@ default `max` of `2` in this demo, extra toasts queue and appear as slots free u
 | --- | --- | --- | --- |
 | `position` | `ToastPosition` | `'top-end'` | Default viewport corner for toasts that do not set their own `position`. |
 | `max` | `number` | `4` | Maximum toasts shown at once. Extras stay queued. Values below 1 are clamped to 1. |
-| `duration` | `number` | `5000` | Default auto-dismiss delay in ms. `0` means persistent. |
+| `duration` | `number` | `4200` (AHC default) | Default auto-dismiss delay in ms. `0` means persistent. |
 | `gap` | `string` | `'0.5rem'` | CSS gap between stacked toasts in a viewport. |
 | `label` | `string` | `'Notifications'` | Accessible label for the toast viewport region. |
 | `store` | `ToastStore` | — | Use an existing store instead of the one `<Toaster>` creates. Pass the same store you send toasts to. |
@@ -210,9 +259,10 @@ store yourself (for tests or a custom shell) rather than through `<Toaster>`.
 
 ## Dark mode & RTL
 
-- Toasts use the shared `toneClasses` soft treatment, which includes dark variants
-  (`dark:bg-*-900/40`, `dark:text-*-200`) and semantic surface tokens, so both themes are
-  covered.
+- The custom store path renders an AHC white card (`rounded-xl border border-border
+  bg-surface p-4 shadow-lg`) with a severity icon coloured by `toneClasses`; the bare
+  `vue-sonner` bridge inherits the active `useTheme()` light/dark theme and its rounded
+  toast options. Both paths adapt to dark mode through semantic tokens.
 - Viewports are placed with logical utilities (`start-0` / `end-0`), and `top-center` /
   `bottom-center` use `inset-x-0 mx-auto`. Under RTL the `start` and `end` viewports swap
   edges automatically; the centre positions stay centred.

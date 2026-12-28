@@ -9,18 +9,20 @@ const props = withDefaults(
     /** Progress value. `null` (or non-finite) renders an indeterminate bar. */
     modelValue?: number | null
     max?: number
+    indeterminate?: boolean
     size?: 'sm' | 'default' | 'lg'
     tone?: Tone
     /** Accessible name for the progress bar. */
     label?: string
+    class?: string
   }>(),
-  { modelValue: null, max: 100, size: 'default', tone: 'info' },
+  { modelValue: null, max: 100, indeterminate: undefined, size: 'default', tone: 'info' },
 )
 
 const SIZE_CLASSES: Record<'sm' | 'default' | 'lg', string> = {
   sm: 'h-1.5',
-  default: 'h-2.5',
-  lg: 'h-4',
+  default: 'h-0.75',
+  lg: 'h-2.5',
 }
 
 const BAR_CLASSES: Record<Tone, string> = {
@@ -33,32 +35,44 @@ const BAR_CLASSES: Record<Tone, string> = {
 
 /** reka needs a positive `max`; fall back to 100 rather than dividing by zero. */
 const resolvedMax = computed(() => (Number.isFinite(props.max) && props.max > 0 ? props.max : 100))
-const indeterminate = computed(
-  () => props.modelValue == null || !Number.isFinite(props.modelValue as number),
+const effectiveIndeterminate = computed(() =>
+  props.indeterminate !== undefined
+    ? props.indeterminate
+    : props.modelValue == null || !Number.isFinite(props.modelValue),
 )
 const percentage = computed(() => {
-  if (indeterminate.value) return 0
+  if (effectiveIndeterminate.value) return 0
   const raw = (Number(props.modelValue) / resolvedMax.value) * 100
   return Math.min(100, Math.max(0, raw))
 })
+
+const rootClasses = computed(() =>
+  cn(
+    'relative w-full overflow-hidden rounded-full bg-surface-muted',
+    SIZE_CLASSES[props.size],
+    props.class,
+  ),
+)
+
+const indicatorClasses = computed(() =>
+  cn(
+    'h-full rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none',
+    BAR_CLASSES[props.tone],
+    effectiveIndeterminate.value ? 'w-1/3 animate-progress-slide motion-reduce:animate-none' : '',
+  ),
+)
 </script>
 
 <template>
   <ProgressRoot
-    :model-value="modelValue"
+    :model-value="effectiveIndeterminate ? undefined : (props.modelValue ?? 0)"
     :max="resolvedMax"
     :aria-label="label"
-    :class="cn('relative w-full overflow-hidden rounded-full bg-surface-muted', SIZE_CLASSES[size])"
+    :class="rootClasses"
   >
     <ProgressIndicator
-      :class="
-        cn(
-          'h-full rounded-full transition-[width] duration-300 ease-out motion-reduce:transition-none',
-          BAR_CLASSES[tone],
-          indeterminate ? 'w-2/5 animate-pulse' : '',
-        )
-      "
-      :style="indeterminate ? undefined : { width: `${percentage}%` }"
+      :class="indicatorClasses"
+      :style="effectiveIndeterminate ? undefined : { width: `${percentage}%` }"
     />
   </ProgressRoot>
 </template>

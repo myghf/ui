@@ -95,3 +95,25 @@ describe('FileUpload form-field wiring', () => {
     expect(input.attributes('aria-describedby')).toBeUndefined()
   })
 })
+
+describe('FileUpload AHC styling', () => {
+  it('uses the AHC drop zone and file row recipes', () => {
+    const file = makeFile()
+    const wrapper = mount(FileUpload, { props: { modelValue: [file] } })
+    const zone = wrapper.get('.border-dashed')
+    expect(zone.classes()).toEqual(
+      expect.arrayContaining([
+        'rounded-xl',
+        'border-dashed',
+        'border-border',
+        'bg-surface',
+        'hover:border-primary-500/50',
+        'focus-within:ring-primary-500/20',
+      ]),
+    )
+    const row = wrapper.get('li')
+    expect(row.classes()).toEqual(expect.arrayContaining(['rounded-lg', 'bg-surface-muted/50']))
+    const list = wrapper.get('ul')
+    expect(list.classes()).toEqual(expect.arrayContaining(['list-none', 'p-0', 'mt-3', 'mb-0']))
+  })
+})

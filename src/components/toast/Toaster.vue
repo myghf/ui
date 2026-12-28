@@ -1,6 +1,8 @@
 <script setup lang="ts">
-import { provide } from 'vue'
+import { computed, provide, useSlots } from 'vue'
 import { ToastProvider, ToastViewport } from 'reka-ui'
+import { Toaster as SonnerToaster } from 'vue-sonner'
+import { useTheme } from '../../lib/theme'
 import { createToastStore, toastKey, type ToastPosition, type ToastStore } from './useToast'
 import Toast from './Toast.vue'
 
@@ -16,11 +18,15 @@ const props = withDefaults(
   {
     position: 'top-end',
     max: 4,
-    duration: 5000,
+    duration: 4200,
     gap: '0.5rem',
     label: 'Notifications',
   },
 )
+
+const slots = useSlots()
+const { isDark } = useTheme()
+const isSonner = computed(() => !props.store && !slots.default)
 
 const toastStore = props.store ?? createToastStore({
   max: props.max,
@@ -50,7 +56,21 @@ function itemsFor(position: ToastPosition) {
 </script>
 
 <template>
-  <ToastProvider :label="label" :duration="duration">
+  <SonnerToaster
+    v-if="isSonner"
+    :theme="isDark ? 'dark' : 'light'"
+    position="top-right"
+    :rich-colors="true"
+    :close-button="true"
+    :duration="4200"
+    :toast-options="{
+      style: {
+        fontFamily: 'var(--font-sans)',
+        borderRadius: '0.75rem',
+      },
+    }"
+  />
+  <ToastProvider v-else :label="label" :duration="duration">
     <slot />
     <template v-for="pos in POSITIONS" :key="pos">
       <ToastViewport

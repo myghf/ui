@@ -44,7 +44,27 @@ describe('Progress', () => {
 
   it('applies the tone and size classes', () => {
     const wrapper = mount(Progress, { props: { modelValue: 10, tone: 'danger', size: 'lg', label: 'x' } })
-    expect(wrapper.get('[role="progressbar"]').classes().join(' ')).toContain('h-4')
+    expect(wrapper.get('[role="progressbar"]').classes().join(' ')).toContain('h-2.5')
     expect(wrapper.get('[role="progressbar"]').get('div').classes().join(' ')).toContain('bg-error-500')
+  })
+
+  it('is determinate when modelValue is supplied without indeterminate flag', () => {
+    const root = mount(Progress, { props: { modelValue: 40, label: 'Upload' } })
+    expect(root.get('[role="progressbar"]').attributes('data-state')).not.toBe('indeterminate')
+    expect(root.get('[role="progressbar"]').get('div').attributes('style')).toContain('40%')
+  })
+
+  it('stays indeterminate for bare Progress and honors explicit indeterminate=false', () => {
+    expect(mount(Progress).get('[role="progressbar"]').attributes('data-state')).toBe('indeterminate')
+    const explicit = mount(Progress, { props: { indeterminate: false, modelValue: 25 } })
+    expect(explicit.get('[role="progressbar"]').get('div').attributes('style')).toContain('25%')
+  })
+
+  it('uses the AHC progress recipe', () => {
+    const root = mount(Progress, { props: { modelValue: 10 } })
+    expect(root.get('[role="progressbar"]').classes()).toEqual(
+      expect.arrayContaining(['h-0.75', 'bg-surface-muted', 'rounded-full']),
+    )
+    expect(root.get('[role="progressbar"]').get('div').classes()).toContain('bg-primary-500')
   })
 })

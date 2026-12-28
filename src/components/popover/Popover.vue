@@ -25,7 +25,7 @@ const emit = defineEmits<{ 'update:open': [value: boolean] }>()
         :side="side"
         :align="align"
         :side-offset="sideOffset"
-        class="z-50 w-72 rounded-md border border-border bg-surface p-3 text-sm text-foreground shadow-popover"
+        class="z-[100] w-72 rounded-xl border border-border bg-surface p-3 text-sm text-foreground shadow-lg data-[state=closed]:animate-pop-out data-[state=open]:animate-pop-in motion-reduce:animate-none"
       >
         <slot />
       </PopoverContent>

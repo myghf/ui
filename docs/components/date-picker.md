@@ -6,8 +6,10 @@ import DatePickerModes from '../.vitepress/theme/demos/date-picker/modes.vue'
 # DatePicker
 
 `DatePicker` is a calendar field with three modes — a single `date`, a `range`, or a
-`datetime` — built on reka-ui's popover. It localizes its month, weekday, and time labels
-through `Intl`, and each text label can be overridden per instance.
+`datetime` — built on reka-ui's popover. Its trigger uses the AHC `CalendarDays` icon, and
+the Gregorian calendar header opens month and year-range grids (matching AHC's date picker).
+It localizes its month, weekday, and time labels through `Intl`, and each text label can be
+overridden per instance.
 
 ```vue
 <script setup lang="ts">
@@ -26,8 +28,10 @@ const date = ref<Date | null>(null)
 
 ### Single date
 
-The trigger shows the localized date, or the placeholder while empty. Selecting a day
-commits it and closes the popover; a Clear action appears once a value exists.
+The trigger shows the localized date, or the placeholder while empty. Opening the picker
+lands on the selected month; click the month or year in the header to jump through
+localized month and 12-year grids. Selecting a day commits it and closes the popover; a
+Clear action appears once a value exists.
 
 <Demo>
   <DatePickerDate />
@@ -58,6 +62,7 @@ a Gregorian `Date`. Gregorian is the default.
 ```
 
 The [hijri utilities](/utilities/hijri) expose the same conversion if you need it elsewhere.
+Hijri calendars keep month-by-month paging rather than the Gregorian month/year grids.
 
 ## Props
 
@@ -80,10 +85,11 @@ The [hijri utilities](/utilities/hijri) expose the same conversion if you need i
 
 ### `labels` keys
 
-`labels` accepts any subset of: `placeholder`, `previousMonth`, `nextMonth`, `clear`,
-`apply`, `today`, `time`, `hour`, `minute`, `am`, `pm`. Built-in translations ship for
-`en`, `fr`, `es`, `de`, and `ar`; other locales fall back to English. `today` is part of
-the type for parity but is not currently rendered by the component.
+`labels` accepts any subset of: `placeholder`, `previousMonth`, `nextMonth`,
+`previousYear`, `nextYear`, `previousYearRange`, `nextYearRange`, `chooseMonth`,
+`chooseYear`, `clear`, `apply`, `today`, `time`, `hour`, `minute`, `am`, `pm`. Built-in
+translations ship for `en`, `fr`, `es`, `de`, and `ar`; other locales fall back to English.
+`today` is part of the type for parity but is not currently rendered by the component.
 
 ## Events
 
@@ -101,6 +107,10 @@ both `labels` and the locale default:
 | `label-placeholder` | Trigger text while empty. |
 | `label-previousMonth` | Accessible name of the previous-month button. |
 | `label-nextMonth` | Accessible name of the next-month button. |
+| `label-chooseMonth` | Accessible name of the month heading button (opens months). |
+| `label-chooseYear` | Accessible name of the year heading button (opens years). |
+| `label-previousYear` / `label-nextYear` | Accessible names of the year-stepping buttons in the months view. |
+| `label-previousYearRange` / `label-nextYearRange` | Accessible names of the 12-year range-stepping buttons in the years view. |
 | `label-clear` | Clear action text. |
 | `label-apply` | Apply action text (`datetime` mode). |
 | `label-today` | Reserved; not currently rendered. |
@@ -117,8 +127,12 @@ None. `DatePicker` does not call `defineExpose`.
 
 - The trigger is a real `<button>` with popup semantics from reka-ui (`aria-haspopup`,
   `aria-expanded`); the popover manages focus and closes on <kbd>Esc</kbd>.
-- Previous/next month buttons carry `aria-label`s from `previousMonth` / `nextMonth`, and the
-  time selects are labelled from `time` / `hour` / `minute`.
+- Previous/next month buttons carry `aria-label`s from `previousMonth` / `nextMonth`; the
+  Gregorian month/year heading buttons use `chooseMonth` / `chooseYear`, the year-stepping
+  buttons use `previousYear` / `nextYear`, and the year-range buttons use
+  `previousYearRange` / `nextYearRange`. Month and year options expose the localized month
+  name or year with `aria-pressed`. The time selects are labelled from `time` / `hour` /
+  `minute`.
 - **Day cells are announced as bare numbers.** Each day is a button whose text is just the
   day of the month, with no full-date `aria-label`, so a screen reader reads "27" rather than
   "27 September 2026". This is a known gap — supply surrounding context or an external
@@ -131,8 +145,9 @@ None. `DatePicker` does not call `defineExpose`.
 ## Dark mode & RTL
 
 - The popover and trigger use semantic tokens (`bg-surface`, `text-foreground`,
-  `border-border`, `shadow-popover`). The in-range days use `primary-100` /
-  `primary-800` with explicit `dark:bg-primary-900/40 dark:text-primary-200` variants, and the
-  selected endpoints use `primary-700` with white text, so both themes stay legible.
-- The navigation chevrons use `rtl:rotate-180`, so "previous" and "next" point the correct way
-  under RTL. The calendar grid and time controls are direction-neutral.
+  `border-border`, `shadow-lg`, `z-[100]`). In-range days use `primary-50` / `primary-800`
+  with explicit `dark:bg-primary-900/40 dark:text-primary-200` variants, and selected
+  days/months/years use `primary-700` with white text, so both themes stay legible.
+- The navigation chevrons (month, year, and year-range) use `rtl:rotate-180`, so "previous"
+  and "next" point the correct way under RTL. The calendar, month, and year grids and time
+  controls are direction-neutral.

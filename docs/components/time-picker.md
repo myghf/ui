@@ -111,6 +111,6 @@ both `labels` and the locale default:
 ## Dark mode & RTL
 
 - The popover and trigger use semantic tokens (`bg-surface`, `text-foreground`,
-  `border-border`, `shadow-popover`), so both themes stay legible.
+  `border-border`, `shadow-lg`, `z-[100]`), so both themes stay legible.
 - The selects and buttons are direction-neutral, so the control works under RTL without
   adjustment.

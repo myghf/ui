@@ -75,6 +75,6 @@ interface CommandItem {
 
 ## Dark mode & RTL
 
-- The panel uses semantic tokens (`bg-surface`, `border-border`, `shadow-dialog`), so it adapts
-  to dark mode automatically. Layout is logical (`text-start`, `gap`), so it mirrors correctly
-  under `dir="rtl"`.
+- The panel uses semantic tokens (`bg-surface`, `border-border`, `shadow-lg`) and the ink
+  overlay (`bg-[#071817]/45 backdrop-blur-[2px]`), so it adapts to dark mode automatically.
+  Layout is logical (`text-start`, `gap`, `end-4`), so it mirrors correctly under `dir="rtl"`.

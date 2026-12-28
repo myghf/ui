@@ -155,3 +155,22 @@ describe('token contrast', () => {
     expect(offenders, `white on primary-500 found:\n${offenders.join('\n')}`).toEqual([])
   })
 })
+describe('text-primary-600 contrast guard', () => {
+  it('never uses primary-600 for normal-size text (fails AA for white and muted surfaces)', () => {
+    const files = readdirSync(componentsDir).flatMap((entry) => {
+      const full = join(componentsDir, entry)
+      if (statSync(full).isDirectory()) {
+        return readdirSync(full)
+          .filter((f) => (f.endsWith('.vue') || (f.endsWith('.ts') && !f.endsWith('.spec.ts'))))
+          .map((f) => join(full, f))
+      }
+      return full.endsWith('.vue') || (full.endsWith('.ts') && !full.endsWith('.spec.ts')) ? [full] : []
+    })
+    const offenders = files.flatMap((file) =>
+      [...readFileSync(file, 'utf8').matchAll(/\btext-primary-600\b/g)].map(
+        () => file.replace(`${componentsDir}/`, ''),
+      ),
+    )
+    expect(offenders, `text-primary-600 used in:\n${offenders.join('\n')}`).toEqual([])
+  })
+})

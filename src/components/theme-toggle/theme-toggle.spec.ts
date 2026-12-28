@@ -21,3 +21,19 @@ describe('ThemeToggle', () => {
     expect(mount(ThemeToggle, { props: { size: 'lg' } }).get('button').classes()).toContain('[&_svg]:size-5')
   })
 })
+
+describe('ThemeToggle AHC styling', () => {
+  it('uses the AHC ghost icon button recipe', () => {
+    const button = mount(ThemeToggle).get('button')
+    expect(button.classes()).toEqual(
+      expect.arrayContaining([
+        'size-9.5',
+        'rounded-xl',
+        'text-muted',
+        'hover:bg-surface-muted',
+        'hover:text-foreground',
+        'focus-visible:ring-primary-500/40',
+      ]),
+    )
+  })
+})

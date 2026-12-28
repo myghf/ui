@@ -35,9 +35,9 @@ const flat = computed(() => flattenVisible(props.nodes, props.expanded))
 </script>
 
 <template>
-  <div class="overflow-hidden rounded-md border border-border bg-surface">
+  <div class="overflow-hidden rounded-xl border border-border bg-surface shadow-xs">
     <div
-      class="grid border-b border-border bg-surface-muted/60 text-xs font-medium text-muted"
+      class="grid border-b border-border bg-surface-muted/60 font-mono text-[0.68rem] font-medium uppercase tracking-[0.1em] text-muted"
       :style="{ gridTemplateColumns: gridTemplate }"
     >
       <div class="px-3 py-2">
@@ -67,7 +67,7 @@ const flat = computed(() => flattenVisible(props.nodes, props.expanded))
         :value="row.node"
         :level="row.level"
         as="div"
-        class="grid items-center border-b border-border/60 text-sm last:border-b-0 data-[selected]:bg-surface-muted/30"
+        class="grid items-center border-b border-border/60 text-sm last:border-b-0 transition-colors hover:bg-surface-muted/45 data-[selected]:bg-surface-muted/30"
         :style="{ gridTemplateColumns: gridTemplate }"
       >
         <div class="flex items-center gap-1 px-3 py-2" :style="{ paddingInlineStart: `calc(0.75rem + ${(row.level - 1) * 1.25}rem)` }">
@@ -75,7 +75,7 @@ const flat = computed(() => flattenVisible(props.nodes, props.expanded))
             v-if="row.hasChildren"
             type="button"
             :aria-label="rowLabel(row.node)"
-            class="rounded p-0.5 text-muted transition-transform hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="rounded-md p-0.5 text-muted transition-transform hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             :class="isExpanded && 'rotate-90'"
             @click.stop="handleToggle"
           >

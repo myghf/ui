@@ -84,3 +84,23 @@ describe('Password', () => {
     expect(input.attributes('aria-describedby')).toBe('external-help')
   })
 })
+
+describe('Password AHC styling', () => {
+  it('aligns the input and visibility toggle with the AHC control recipe', () => {
+    const wrapper = mount(Password, { props: { modelValue: 'secret' } })
+    const input = wrapper.get('input')
+    expect(input.classes()).toEqual(
+      expect.arrayContaining([
+        'h-9.5',
+        'rounded-xl',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-visible:ring-primary-500/20',
+      ]),
+    )
+    expect(input.classes()).not.toContain('rounded-md')
+    const toggle = wrapper.get('button')
+    expect(toggle.classes()).toEqual(expect.arrayContaining(['rounded-lg']))
+  })
+})

@@ -103,9 +103,9 @@ selection.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `align` | `'start' \| 'center' \| 'end'` | `'start'` | Alignment of the content relative to the trigger. |
+| `align` | `'start' \| 'center' \| 'end'` | `'end'` | Alignment of the content relative to the trigger. |
 | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Side the content is placed on. |
-| `sideOffset` | `number` | `4` | Distance between the trigger and the content, in pixels. |
+| `sideOffset` | `number` | `8` | Distance between the trigger and the content, in pixels. |
 
 The content renders inside reka's portal, so it is appended to `<body>` rather than to the
 component's place in the DOM.
@@ -186,7 +186,7 @@ react to `select` on the items.
 ## Dark mode & RTL
 
 - The content uses semantic tokens (`bg-surface`, `border-border`, `text-foreground`,
-  `shadow-popover`); highlighted and disabled items use `surface-muted` and opacity, so
+  `shadow-lg`, `z-[100]`); highlighted and disabled items use `surface-muted` and opacity, so
   both themes are covered.
 - Item layout is logical: an inline-flex row with `gap-2` and symmetric padding, so it
   needs no RTL override. `DropdownMenuContent`'s `align` and `side` are resolved by

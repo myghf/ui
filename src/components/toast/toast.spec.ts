@@ -90,3 +90,24 @@ describe('Toaster', () => {
     expect(wrapper.text()).toContain('Saved from descendant')
   })
 })
+describe('Toaster bridge and AHC styling', () => {
+  it('renders a vue-sonner toaster when mounted bare (AHC drop-in path)', async () => {
+    const wrapper = mount(Toaster, { attachTo: document.body })
+    await nextTick()
+    expect(document.body.querySelector('[data-sonner-toaster]')).not.toBeNull()
+    wrapper.unmount()
+  })
+
+  it('keeps the custom store path when a store is provided', async () => {
+    const store = createToastStore()
+    mount(Toaster, { props: { store }, attachTo: document.body })
+    store.success('Saved', 'All good')
+    await nextTick()
+    const toast = document.body.querySelector('[data-toast-root]') as HTMLElement | null
+    expect(toast).not.toBeNull()
+    expect(toast?.className).toEqual(expect.stringContaining('rounded-xl'))
+    expect(toast?.className).toEqual(expect.stringContaining('border-border'))
+    expect(toast?.className).toEqual(expect.stringContaining('bg-surface'))
+    expect(toast?.className).toEqual(expect.stringContaining('shadow-lg'))
+  })
+})

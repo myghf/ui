@@ -63,3 +63,20 @@ describe('FormErrors', () => {
     expect(true).toBe(true)
   })
 })
+
+describe('FormErrors AHC styling', () => {
+  it('uses the AHC error panel recipe', () => {
+    const wrapper = mount(FormErrors, { props: { errors } })
+    const panel = wrapper.get('[role="alert"]')
+    expect(panel.classes()).toEqual(
+      expect.arrayContaining([
+        'rounded-xl',
+        'border',
+        'border-error-500/15',
+        'bg-error-500/10',
+        'text-error-700',
+      ]),
+    )
+    expect(panel.classes().join(' ')).toMatch(/dark:/)
+  })
+})

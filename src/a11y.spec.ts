@@ -58,6 +58,33 @@ describe('a11y: actions & display', () => {
     )
   })
 
+  it('Badge', async () => {
+    await expectClean(mount(UI.Badge, { slots: { default: () => 'Stable' } }))
+  })
+
+  it('Card', async () => {
+    await expectClean(
+      mount(UI.Card, {
+        slots: {
+          default: () => [
+            h(UI.CardHeader as never, null, {
+              default: () => [
+                h(UI.CardTitle as never, null, { default: () => 'Referrals' }),
+                h(UI.CardDescription as never, null, { default: () => 'This quarter' }),
+              ],
+            }),
+            h(UI.CardContent as never, null, { default: () => 'Body' }),
+            h(UI.CardFooter as never, null, { default: () => 'Footer' }),
+          ],
+        },
+      }),
+    )
+  })
+
+  it('Separator', async () => {
+    await expectClean(mount(UI.Separator))
+  })
+
   it('Alert', async () => {
     await expectClean(
       mount(UI.Alert, {
@@ -120,7 +147,27 @@ describe('a11y: form controls', () => {
   it('Select', async () => {
     await expectClean(
       mountWithLabel(() =>
-        h(UI.Select, { modelValue: null, options: [{ label: 'One', value: 1 }] }),
+        h(
+          UI.Select as never,
+          {},
+          {
+            default: () => [
+              h(
+                UI.SelectTrigger as never,
+                {},
+                { default: () => h(UI.SelectValue as never, { placeholder: 'One' }) },
+              ),
+              h(
+                UI.SelectContent as never,
+                { forceMount: true },
+                {
+                  default: () =>
+                    h(UI.SelectItem as never, { value: 1 }, { default: () => 'One' }),
+                },
+              ),
+            ],
+          },
+        ),
       ),
     )
   })
@@ -469,6 +516,10 @@ describe('a11y: controls inside FormField', () => {
     await expectClean(mountInField(field, () => h(UI.DatePicker)))
   })
 
+  it('DateInput', async () => {
+    await expectClean(mountInField(field, () => h(UI.DateInput)))
+  })
+
   it('TimePicker', async () => {
     await expectClean(mountInField(field, () => h(UI.TimePicker)))
   })
@@ -576,6 +627,15 @@ describe('a11y: tooltip & accordion', () => {
     )
   })
 
+  it('TooltipHint', async () => {
+    await expectClean(
+      mount(UI.TooltipHint, {
+        props: { text: 'Help' },
+        slots: { default: () => h('button', { type: 'button' }, 'Hover me') },
+      }),
+    )
+  })
+
   it('Accordion', async () => {
     const wrapper = mount(UI.Accordion, {
       props: { modelValue: 'a' },
@@ -631,8 +691,21 @@ describe('a11y: overlays (teleported, asserted on document.body)', () => {
 
   it('Dialog', async () => {
     mount(UI.Dialog, {
-      props: { visible: true, title: 'Confirm', description: 'This cannot be undone' },
-      slots: { default: () => 'Body' },
+      props: { open: true },
+      slots: {
+        default: () =>
+          h(
+            UI.DialogContent as never,
+            null,
+            {
+              default: () => [
+                h(UI.DialogTitle as never, null, { default: () => 'Confirm' }),
+                h(UI.DialogDescription as never, null, { default: () => 'This cannot be undone' }),
+                'Body',
+              ],
+            },
+          ),
+      },
       attachTo: document.body,
     })
     await expectBodyClean()

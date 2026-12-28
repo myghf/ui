@@ -36,9 +36,11 @@ and fill colour.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `modelValue` | `number \| null` | `null` | Progress value. `null` (or a non-finite number) renders an indeterminate bar. |
+| `modelValue` | `number \| null` | `null` | Progress value. `null` (or a non-finite number) renders an indeterminate bar unless `indeterminate` is explicitly set. |
 | `max` | `number` | `100` | Maximum value. A non-positive value falls back to `100`. |
-| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Track height. |
+| `indeterminate` | `boolean` | `undefined` | Forces indeterminate (`true`) or determinate (`false`) mode. Unset resolves to indeterminate when there is no numeric `modelValue`. |
+| `size` | `'sm' \| 'default' \| 'lg'` | `'default'` | Track height: `h-1.5`, `h-0.75` (3px), or `h-2.5`. |
+| `class` | `string` | — | Merged onto the progress root via `cn`. |
 | `tone` | `'info' \| 'success' \| 'warning' \| 'danger' \| 'secondary'` | `'info'` | Fill colour. |
 | `label` | `string` | — | Accessible name for the bar. **Recommended** — a `progressbar` should have one. |
 

@@ -197,3 +197,16 @@ describe('FormMessage', () => {
     expect(wrapper.text()).toBe('Bad')
   })
 })
+describe('FormField copy AHC styling', () => {
+  it('renders description and error message with AHC typography', () => {
+    const wrapper = mount(FormField, {
+      props: { label: 'Email', description: 'Helpful copy', error: 'Required' },
+    })
+    const description = wrapper.get('[id$="-description"]')
+    expect(description.classes()).toEqual(expect.arrayContaining(['text-xs', 'text-muted']))
+    const error = wrapper.get('[id$="-error"]')
+    expect(error.classes()).toEqual(
+      expect.arrayContaining(['text-xs', 'font-medium', 'text-error-600']),
+    )
+  })
+})

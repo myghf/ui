@@ -496,7 +496,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
 <template>
   <div
     ref="scrollRef"
-    :class="maxHeight ? 'overflow-auto' : undefined"
+    :class="['relative w-full overflow-hidden rounded-2xl border border-border bg-surface shadow-sm', maxHeight ? 'overflow-auto' : '']"
     :style="maxHeight ? { maxHeight } : undefined"
     :aria-busy="loading || undefined"
     @scroll="onScroll"
@@ -517,7 +517,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
         class="max-w-xs"
         @update:model-value="emit('update:globalFilter', String($event))"
       />
-      <ul v-if="filterChips.length > 0" class="flex flex-wrap items-center gap-1">
+      <ul v-if="filterChips.length > 0" class="m-0 flex list-none flex-wrap items-center gap-1 p-0">
         <li v-for="chip in filterChips" :key="chip.id">
           <Tag
             tone="secondary"
@@ -559,7 +559,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
             <Checkbox
               :model-value="table.getIsAllRowsSelected()"
               :aria-label="selectAllLabel"
-              @update:model-value="table.toggleAllRowsSelected($event)"
+              @update:model-value="table.toggleAllRowsSelected(Boolean($event))"
             />
           </TableHead>
           <TableHead v-if="showExpander" class="w-10">
@@ -577,7 +577,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
             <button
               v-if="sortable && header.column.getCanSort()"
               type="button"
-              class="inline-flex items-center gap-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="inline-flex items-center gap-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
               @click="header.column.toggleSorting()"
             >
               <FlexRender :header="header" />
@@ -635,7 +635,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
                 <Checkbox
                   :model-value="row.getIsSelected()"
                   :aria-label="`${selectRowLabel} ${row.index + 1}`"
-                  @update:model-value="row.toggleSelected($event)"
+                  @update:model-value="row.toggleSelected(Boolean($event))"
                 />
               </TableCell>
               <TableCell v-if="showExpander" class="w-10">
@@ -643,7 +643,7 @@ function onRowClick(event: MouseEvent, rowId: string) {
                   type="button"
                   :aria-expanded="row.getIsExpanded()"
                   :aria-label="`${expandRowLabel}: ${row.index + 1}`"
-                  class="rounded p-0.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+                  class="rounded-md p-0.5 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
                   @click.stop="toggleRow(row.id)"
                 >
                   <ChevronRight

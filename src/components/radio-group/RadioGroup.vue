@@ -79,7 +79,7 @@ function isOptionDisabled(option: unknown): boolean {
         :value="valueOf(option)"
         :disabled="disabled || isOptionDisabled(option)"
         :class="[
-          'mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-border bg-surface shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-background data-[state=checked]:border-primary-500 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+          'mt-0.5 flex size-4.5 shrink-0 items-center justify-center rounded-full border border-border bg-surface shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/35 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-background data-[state=checked]:border-primary-500 data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
           invalid ? 'border-error-500' : '',
         ]"
       >
@@ -89,7 +89,7 @@ function isOptionDisabled(option: unknown): boolean {
       </RadioGroupItem>
       <label
         :for="optionId(index)"
-        class="select-none text-sm text-foreground"
+        class="select-none text-[0.8rem] font-medium leading-none text-foreground/85"
         :class="disabled || isOptionDisabled(option) ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'"
       >
         <slot name="option" :option="option" :label="labelOf(option)">{{ labelOf(option) }}</slot>

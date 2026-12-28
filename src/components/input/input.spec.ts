@@ -104,4 +104,27 @@ describe('Input', () => {
     }).get('input')
     expect(input.attributes('aria-describedby')).toBeUndefined()
   })
+
+  it('supports defaultValue when uncontrolled', () => {
+    const input = mount(Input, { props: { defaultValue: 'Amina' } }).get('input')
+    expect((input.element as HTMLInputElement).value).toBe('Amina')
+  })
+
+  it('lands consumer class on the input, not the wrapper', () => {
+    const wrapper = mount(Input, {
+      props: { leadingIcon: 'search' },
+      attrs: { class: 'h-8 w-60' },
+    })
+    const input = wrapper.get('input')
+    expect(input.classes()).toContain('h-8')
+    expect(input.classes()).toContain('w-60')
+    expect(input.classes()).toContain('rounded-xl')
+    expect(wrapper.classes()).not.toContain('w-60')
+  })
+
+  it('merges class overrides with conflicting utilities', () => {
+    const input = mount(Input, { attrs: { class: 'h-8' } }).get('input')
+    expect(input.classes()).toContain('h-8')
+    expect(input.classes()).not.toContain('h-9.5')
+  })
 })

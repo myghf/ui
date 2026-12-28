@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useSlots, watch, type VNode } from 'vue'
 import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui'
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, Clock } from '@lucide/vue'
+import { CalendarDays, ChevronLeft, ChevronRight, Clock } from '@lucide/vue'
 import { useProvidedLocale } from '../../lib/config'
 import { useFieldControl } from '../../lib/formField'
 import {
@@ -35,6 +35,12 @@ export interface DatePickerLabels {
   placeholder: string
   previousMonth: string
   nextMonth: string
+  previousYear: string
+  nextYear: string
+  previousYearRange: string
+  nextYearRange: string
+  chooseMonth: string
+  chooseYear: string
   clear: string
   apply: string
   today: string
@@ -50,6 +56,12 @@ const LABELS: Record<string, DatePickerLabels> = {
     placeholder: 'Select date',
     previousMonth: 'Previous month',
     nextMonth: 'Next month',
+    previousYear: 'Previous year',
+    nextYear: 'Next year',
+    previousYearRange: 'Previous year range',
+    nextYearRange: 'Next year range',
+    chooseMonth: 'Choose month',
+    chooseYear: 'Choose year',
     clear: 'Clear',
     apply: 'Apply',
     today: 'Today',
@@ -63,6 +75,12 @@ const LABELS: Record<string, DatePickerLabels> = {
     placeholder: 'Choisir une date',
     previousMonth: 'Mois précédent',
     nextMonth: 'Mois suivant',
+    previousYear: 'Année précédente',
+    nextYear: 'Année suivante',
+    previousYearRange: 'Plage d’années précédente',
+    nextYearRange: 'Plage d’années suivante',
+    chooseMonth: 'Choisir le mois',
+    chooseYear: 'Choisir l’année',
     clear: 'Effacer',
     apply: 'Appliquer',
     today: "Aujourd'hui",
@@ -76,6 +94,12 @@ const LABELS: Record<string, DatePickerLabels> = {
     placeholder: 'Seleccionar fecha',
     previousMonth: 'Mes anterior',
     nextMonth: 'Mes siguiente',
+    previousYear: 'Año anterior',
+    nextYear: 'Año siguiente',
+    previousYearRange: 'Rango de años anterior',
+    nextYearRange: 'Rango de años siguiente',
+    chooseMonth: 'Elegir mes',
+    chooseYear: 'Elegir año',
     clear: 'Borrar',
     apply: 'Aplicar',
     today: 'Hoy',
@@ -89,6 +113,12 @@ const LABELS: Record<string, DatePickerLabels> = {
     placeholder: 'Datum wählen',
     previousMonth: 'Vorheriger Monat',
     nextMonth: 'Nächster Monat',
+    previousYear: 'Vorheriges Jahr',
+    nextYear: 'Nächstes Jahr',
+    previousYearRange: 'Vorheriger Jahresbereich',
+    nextYearRange: 'Nächster Jahresbereich',
+    chooseMonth: 'Monat wählen',
+    chooseYear: 'Jahr wählen',
     clear: 'Löschen',
     apply: 'Übernehmen',
     today: 'Heute',
@@ -102,6 +132,12 @@ const LABELS: Record<string, DatePickerLabels> = {
     placeholder: 'اختر التاريخ',
     previousMonth: 'الشهر السابق',
     nextMonth: 'الشهر التالي',
+    previousYear: 'العام السابق',
+    nextYear: 'العام التالي',
+    previousYearRange: 'نطاق الأعوام السابق',
+    nextYearRange: 'نطاق الأعوام التالي',
+    chooseMonth: 'اختر الشهر',
+    chooseYear: 'اختر السنة',
     clear: 'مسح',
     apply: 'تطبيق',
     today: 'اليوم',
@@ -169,6 +205,11 @@ const viewDate = ref(new Date())
 const start = ref<Date | null>(null)
 const end = ref<Date | null>(null)
 const time = ref('09:00')
+const pickerView = ref<'calendar' | 'months' | 'years'>('calendar')
+
+watch(open, () => {
+  pickerView.value = 'calendar'
+})
 
 const effectiveLocale = computed(() => props.locale || 'en')
 
@@ -208,19 +249,45 @@ const monthLabel = computed(() =>
     ? hijriMonthLabel(viewDate.value, effectiveLocale.value)
     : getMonthLabel(viewDate.value, effectiveLocale.value),
 )
+const monthName = computed(() =>
+  new Intl.DateTimeFormat(effectiveLocale.value, { month: 'long' }).format(viewDate.value),
+)
+const monthOptions = computed(() =>
+  Array.from({ length: 12 }, (_, index) => {
+    const date = new Date(2026, index, 1)
+    return {
+      short: new Intl.DateTimeFormat(effectiveLocale.value, { month: 'short' }).format(date),
+      long: new Intl.DateTimeFormat(effectiveLocale.value, { month: 'long' }).format(date),
+    }
+  }),
+)
+const yearRangeStart = computed(() => Math.floor(viewDate.value.getFullYear() / 12) * 12)
+const yearRangeEnd = computed(() => yearRangeStart.value + 11)
+const yearOptions = computed(() =>
+  Array.from({ length: 12 }, (_, index) => yearRangeStart.value + index),
+)
 
 watch(
   () => props.modelValue,
   (v) => {
+    let base: Date | null = null
     if (Array.isArray(v)) {
       start.value = v[0] ?? null
       end.value = v[1] ?? null
+      base = start.value
     } else if (v instanceof Date) {
       start.value = v
       end.value = null
+      base = v
     } else {
       start.value = null
       end.value = null
+    }
+    // Like AHC's date input, open on the selected month rather than today.
+    if (base) {
+      viewDate.value = isHijri.value
+        ? startOfHijriMonth(base, effectiveLocale.value)
+        : new Date(base.getFullYear(), base.getMonth(), 1)
     }
   },
   { immediate: true },
@@ -265,6 +332,38 @@ function shiftMonth(n: number) {
     return
   }
   viewDate.value = new Date(viewDate.value.getFullYear(), viewDate.value.getMonth() + n, 1)
+}
+
+function openPickerView(view: 'months' | 'years') {
+  if (isHijri.value) return
+  pickerView.value = view
+}
+
+function moveYear(delta: number) {
+  viewDate.value = new Date(viewDate.value.getFullYear() + delta, viewDate.value.getMonth(), 1)
+}
+
+function moveYearRange(delta: number) {
+  viewDate.value = new Date(
+    viewDate.value.getFullYear() + delta * 12,
+    viewDate.value.getMonth(),
+    1,
+  )
+}
+
+function selectMonth(month: number) {
+  viewDate.value = new Date(viewDate.value.getFullYear(), month, 1)
+  pickerView.value = 'calendar'
+}
+
+function selectYear(year: number) {
+  viewDate.value = new Date(year, viewDate.value.getMonth(), 1)
+  pickerView.value = 'calendar'
+}
+
+function isCurrentMonth(month: number): boolean {
+  const now = new Date()
+  return viewDate.value.getFullYear() === now.getFullYear() && month === now.getMonth()
 }
 
 function hasValue(): boolean {
@@ -379,42 +478,179 @@ const display = computed(() => {
         :disabled="disabled"
         :aria-describedby="describedBy"
         :class="[
-          'flex w-full items-center justify-between gap-2 rounded-md border border-border bg-surface px-3 text-sm text-foreground shadow-sm transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 data-[state=open]:border-primary-500',
-          size === 'sm' ? 'h-8 text-xs' : 'h-9',
-          invalid ? 'border-error-500' : '',
+          'flex w-full items-center justify-between gap-2 rounded-xl border border-border bg-surface px-3 text-sm text-foreground shadow-xs transition-[color,box-shadow,border-color] hover:bg-surface-muted/50 focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20 disabled:cursor-not-allowed disabled:opacity-55 data-[state=open]:border-primary-500',
+          size === 'sm' ? 'h-8 text-xs' : 'h-9.5',
+          invalid ? 'border-error-500 focus-visible:ring-error-500/25' : '',
         ]"
       >
         <span :class="['truncate', display ? 'text-foreground' : 'text-muted']">{{ display || labelFor('placeholder') }}</span>
-        <CalendarIcon class="size-4 shrink-0 text-muted" />
+        <CalendarDays class="size-4 shrink-0 text-muted" />
       </button>
     </PopoverTrigger>
     <PopoverPortal>
       <PopoverContent
         :side-offset="4"
-        class="z-50 rounded-md border border-border bg-surface p-3 shadow-popover"
+        :class="[
+          'pointer-events-auto relative z-[100] rounded-xl border border-border bg-surface p-3 text-foreground shadow-lg outline-none data-[state=closed]:animate-pop-out data-[state=open]:animate-pop-in motion-reduce:animate-none',
+          mode === 'datetime' && pickerView === 'calendar' && !isHijri ? '' : 'w-72',
+        ]"
       >
+        <template v-if="pickerView === 'months' && !isHijri">
+          <div class="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              :aria-label="labelFor('previousYear')"
+              data-test="previous-year"
+              class="inline-flex size-7 items-center justify-center rounded-lg text-muted transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+              @click="moveYear(-1)"
+            >
+              <ChevronLeft class="size-4 rtl:rotate-180" />
+            </button>
+            <button
+              type="button"
+              :aria-label="labelFor('chooseYear')"
+              data-test="months-year-trigger"
+              class="rounded-md px-2 py-1 text-sm font-semibold tracking-tight tabular-nums transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+              @click="openPickerView('years')"
+            >
+              {{ viewDate.getFullYear() }}
+            </button>
+            <button
+              type="button"
+              :aria-label="labelFor('nextYear')"
+              data-test="next-year"
+              class="inline-flex size-7 items-center justify-center rounded-lg text-muted transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+              @click="moveYear(1)"
+            >
+              <ChevronRight class="size-4 rtl:rotate-180" />
+            </button>
+          </div>
+          <div class="mt-2 grid grid-cols-3 gap-0.5">
+            <button
+              v-for="(month, index) in monthOptions"
+              :key="index"
+              type="button"
+              :aria-label="month.long"
+              :aria-pressed="index === viewDate.getMonth()"
+              :data-test="`month-option-${index + 1}`"
+              :class="[
+                'inline-flex h-8 items-center justify-center rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40',
+                index === viewDate.getMonth()
+                  ? 'bg-primary-700 text-white shadow-xs hover:bg-primary-800'
+                  : isCurrentMonth(index)
+                    ? 'bg-primary-50 text-primary-800 hover:bg-primary-100 dark:bg-primary-900/40 dark:text-primary-200 dark:hover:bg-primary-900/60'
+                    : 'text-foreground/85 hover:bg-surface-muted hover:text-foreground',
+              ]"
+              @click="selectMonth(index)"
+            >
+              {{ month.short }}
+            </button>
+          </div>
+        </template>
+
+        <template v-else-if="pickerView === 'years' && !isHijri">
+          <div class="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              :aria-label="labelFor('previousYearRange')"
+              data-test="previous-year-range"
+              class="inline-flex size-7 items-center justify-center rounded-lg text-muted transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+              @click="moveYearRange(-1)"
+            >
+              <ChevronLeft class="size-4 rtl:rotate-180" />
+            </button>
+            <div
+              data-test="year-range"
+              class="text-sm font-semibold tracking-tight tabular-nums"
+            >
+              {{ yearRangeStart }} – {{ yearRangeEnd }}
+            </div>
+            <button
+              type="button"
+              :aria-label="labelFor('nextYearRange')"
+              data-test="next-year-range"
+              class="inline-flex size-7 items-center justify-center rounded-lg text-muted transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+              @click="moveYearRange(1)"
+            >
+              <ChevronRight class="size-4 rtl:rotate-180" />
+            </button>
+          </div>
+          <div class="mt-2 grid grid-cols-3 gap-0.5">
+            <button
+              v-for="year in yearOptions"
+              :key="year"
+              type="button"
+              :aria-label="String(year)"
+              :aria-pressed="year === viewDate.getFullYear()"
+              :data-test="`year-option-${year}`"
+              :class="[
+                'inline-flex h-8 items-center justify-center rounded-lg text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40',
+                year === viewDate.getFullYear()
+                  ? 'bg-primary-700 text-white shadow-xs hover:bg-primary-800'
+                  : year === new Date().getFullYear()
+                    ? 'bg-primary-50 text-primary-800 hover:bg-primary-100 dark:bg-primary-900/40 dark:text-primary-200 dark:hover:bg-primary-900/60'
+                    : 'text-foreground/85 hover:bg-surface-muted hover:text-foreground',
+              ]"
+              @click="selectYear(year)"
+            >
+              {{ year }}
+            </button>
+          </div>
+        </template>
+
+        <template v-else>
         <div class="flex items-center justify-between">
           <button
             type="button"
             :aria-label="labelFor('previousMonth')"
-            class="rounded p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="inline-flex size-7 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             @click="shiftMonth(-1)"
           >
             <ChevronLeft class="size-4 rtl:rotate-180" />
           </button>
-          <span data-test="month-label" class="text-sm font-medium">{{ monthLabel }}</span>
+          <div
+            v-if="isHijri"
+            data-test="month-label"
+            class="text-sm font-medium"
+          >
+            {{ monthLabel }}
+          </div>
+          <div
+            v-else
+            data-test="month-label"
+            class="flex items-center gap-1 text-sm font-semibold tracking-tight"
+          >
+            <button
+              type="button"
+              :aria-label="labelFor('chooseMonth')"
+              data-test="month-trigger"
+              class="-mx-1 rounded-md px-1.5 py-0.5 transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+              @click="openPickerView('months')"
+            >
+              {{ monthName }}
+            </button>
+            <button
+              type="button"
+              :aria-label="labelFor('chooseYear')"
+              data-test="year-trigger"
+              class="-mx-0.5 rounded-md px-1.5 py-0.5 tabular-nums transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
+              @click="openPickerView('years')"
+            >
+              {{ viewDate.getFullYear() }}
+            </button>
+          </div>
           <button
             type="button"
             :aria-label="labelFor('nextMonth')"
-            class="rounded p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="inline-flex size-7 items-center justify-center rounded-lg text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             @click="shiftMonth(1)"
           >
             <ChevronRight class="size-4 rtl:rotate-180" />
           </button>
         </div>
 
-        <div data-test="weekdays" class="mt-2 grid grid-cols-7 gap-0.5 text-center text-xs">
-          <span v-for="(d, i) in weekdayLabels" :key="i" class="py-1 font-medium text-muted">
+        <div data-test="weekdays" class="mt-2 grid grid-cols-7 justify-items-center gap-1 text-center text-xs">
+          <span v-for="(d, i) in weekdayLabels" :key="i" class="py-1 font-mono text-[0.6rem] font-medium uppercase tracking-[0.1em] text-muted">
             {{ d }}
           </span>
           <template v-for="(cell, i) in grid" :key="i">
@@ -423,10 +659,10 @@ const display = computed(() => {
               v-else
               type="button"
               :class="[
-                'flex h-8 items-center justify-center rounded-md text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500',
-                inRange(cell) ? 'bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-200' : 'hover:bg-surface-muted',
-                start && start.getTime() === cell.getTime() ? 'bg-primary-700 text-white' : '',
-                end && end.getTime() === cell.getTime() ? 'bg-primary-700 text-white' : '',
+                'inline-flex size-8 items-center justify-center rounded-lg text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40',
+                inRange(cell) ? 'bg-primary-50 text-primary-800 hover:bg-primary-100 dark:bg-primary-900/40 dark:text-primary-200 dark:hover:bg-primary-900/60' : 'text-foreground/85 hover:bg-surface-muted hover:text-foreground',
+                start && start.getTime() === cell.getTime() ? 'bg-primary-700 text-white shadow-xs hover:bg-primary-800' : '',
+                end && end.getTime() === cell.getTime() ? 'bg-primary-700 text-white shadow-xs hover:bg-primary-800' : '',
               ]"
               @click="pick(cell)"
             >
@@ -442,7 +678,7 @@ const display = computed(() => {
               v-model.number="selectedHour"
               data-test="hours"
               :aria-label="labelFor('hour')"
-              class="rounded border border-border bg-surface px-1.5 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="h-8 rounded-lg border border-border bg-surface px-1.5 text-sm text-foreground shadow-xs focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20"
             >
               <option v-for="h in hourOptions" :key="h" :value="h">
                 {{ hourFormat === '12' ? h : pad(h) }}
@@ -453,7 +689,7 @@ const display = computed(() => {
               v-model.number="selectedMinute"
               data-test="minutes"
               :aria-label="labelFor('minute')"
-              class="rounded border border-border bg-surface px-1.5 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="h-8 rounded-lg border border-border bg-surface px-1.5 text-sm text-foreground shadow-xs focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20"
             >
               <option v-for="m in minuteOptions" :key="m" :value="m">{{ pad(m) }}</option>
             </select>
@@ -462,7 +698,7 @@ const display = computed(() => {
               v-model="selectedMeridiem"
               data-test="meridiem"
               :aria-label="labelFor('time')"
-              class="rounded border border-border bg-surface px-1.5 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="h-8 rounded-lg border border-border bg-surface px-1.5 text-sm text-foreground shadow-xs focus-visible:border-primary-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/20"
             >
               <option value="am">{{ labelFor('am') }}</option>
               <option value="pm">{{ labelFor('pm') }}</option>
@@ -471,7 +707,7 @@ const display = computed(() => {
           <div class="flex items-center gap-2">
             <button
               type="button"
-              class="rounded px-3 py-1 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="rounded-lg px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
               @click="clear"
             >
               {{ labelFor('clear') }}
@@ -479,7 +715,7 @@ const display = computed(() => {
             <button
               type="button"
               :disabled="!start"
-              class="rounded bg-primary-700 px-3 py-1 text-sm text-white transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+              class="rounded-lg bg-primary-700 px-3 py-1.5 text-sm text-white shadow-xs transition-colors hover:bg-primary-800 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
               @click="commit(); open = false"
             >
               {{ labelFor('apply') }}
@@ -490,12 +726,13 @@ const display = computed(() => {
         <div v-else-if="hasValue()" class="mt-3 flex justify-end border-t border-border pt-3">
           <button
             type="button"
-            class="rounded px-3 py-1 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="rounded-lg px-3 py-1.5 text-sm text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             @click="clear"
           >
             {{ labelFor('clear') }}
           </button>
         </div>
+        </template>
       </PopoverContent>
     </PopoverPortal>
   </PopoverRoot>

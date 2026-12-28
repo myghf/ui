@@ -33,7 +33,7 @@ const emit = defineEmits<{ 'update:modelValue': [value: string | string[]] }>()
     :collapsible="collapsible"
     :disabled="disabled"
     :model-value="modelValue"
-    class="divide-y divide-border overflow-hidden rounded-md border border-border bg-surface"
+    class="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface"
     @update:model-value="emit('update:modelValue', $event as string | string[])"
   >
     <slot />

@@ -47,3 +47,16 @@ describe('Timeline', () => {
     }
   })
 })
+
+describe('Timeline AHC styling', () => {
+  it('uses a ringed primary bullet and mono time', () => {
+    const wrapper = mount(Timeline, {
+      slots: { default: () => h(TimelineItem, { title: 'Admitted', time: '09:15' }) },
+    })
+    const bullet = wrapper.get('[aria-hidden="true"]')
+    expect(bullet.classes()).toEqual(
+      expect.arrayContaining(['size-2.5', 'rounded-full', 'bg-primary-500', 'ring-primary-500/10']),
+    )
+    expect(wrapper.get('time').classes()).toEqual(expect.arrayContaining(['font-mono', 'text-xs', 'text-muted']))
+  })
+})

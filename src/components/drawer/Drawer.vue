@@ -121,11 +121,11 @@ const sizeClass = computed(() => (isVertical.value ? verticalSizes[props.size] :
     <DialogPortal :force-mount="open">
       <DialogOverlay
         v-if="backdrop || preventScroll"
-        :class="['fixed inset-0 z-50', backdrop ? 'bg-black/50 dark:bg-black/70' : 'bg-transparent']"
+        :class="['fixed inset-0 z-50', backdrop ? 'bg-[#071817]/45 backdrop-blur-[2px] data-[state=closed]:animate-overlay-out data-[state=open]:animate-overlay-in motion-reduce:animate-none' : 'bg-transparent']"
       />
       <DialogContent
         :class="[
-          'fixed z-50 flex flex-col overflow-hidden border-border bg-surface shadow-dialog transition-transform duration-200 focus-visible:outline-none',
+          'fixed z-[60] flex flex-col overflow-hidden border border-border bg-surface text-foreground shadow-lg transition-transform duration-200 focus-visible:outline-none',
           positionClasses[position],
           sizeClass,
         ]"
@@ -139,7 +139,7 @@ const sizeClass = computed(() => (isVertical.value ? verticalSizes[props.size] :
 
         <header
           v-if="title || $slots.header || description || $slots.description || showClose"
-          class="flex shrink-0 items-start justify-between gap-4 border-b border-border p-5 pb-4"
+          :class="['flex shrink-0 items-start justify-between gap-4 border-b border-border p-5 pb-4', showClose && 'pe-12']"
         >
           <div class="min-w-0">
             <DialogTitle
@@ -150,25 +150,25 @@ const sizeClass = computed(() => (isVertical.value ? verticalSizes[props.size] :
             </DialogTitle>
             <DialogDescription
               v-if="description || $slots.description"
-              class="mt-1 text-sm text-muted"
+              class="mt-1 text-sm leading-relaxed text-muted"
             >
               <slot name="description">{{ description }}</slot>
             </DialogDescription>
           </div>
           <DialogClose
             v-if="showClose"
-            class="ms-auto shrink-0 rounded-md p-1 text-muted transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500"
+            class="absolute end-4 top-4 shrink-0 rounded-lg p-1.5 text-muted opacity-80 transition hover:bg-surface-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/40"
             :aria-label="labels.close"
           >
             <slot name="close"><X class="size-4" /></slot>
           </DialogClose>
         </header>
 
-        <div class="flex-1 overflow-y-auto p-5">
+        <div class="min-h-0 flex-1 overflow-y-auto p-5">
           <slot />
         </div>
 
-        <footer v-if="$slots.footer" class="shrink-0 border-t border-border bg-surface-muted p-4">
+        <footer v-if="$slots.footer" class="shrink-0 border-t border-border bg-surface-muted p-4 text-sm">
           <slot name="footer" />
         </footer>
       </DialogContent>

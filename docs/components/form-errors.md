@@ -76,7 +76,8 @@ None. `FormErrors` does not call `defineExpose`.
 
 ## Dark mode & RTL
 
-- The box uses the `danger` tone (`bg-error-100`/`text-error-800` in light mode, the
-  `error-900/40` tint with `error-200` text in dark mode), so it adapts automatically.
+- The box uses the AHC error panel recipe (`rounded-xl border border-error-500/15
+  bg-error-500/10 text-error-700`, with `dark:border-error-500/20 dark:bg-error-500/15
+  dark:text-error-300`), so it adapts to dark mode automatically.
 - The list is indented with logical `ps-6` and entries use `text-start`, so it mirrors under
   `dir="rtl"`.

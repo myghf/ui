@@ -74,7 +74,9 @@ Renders the header bar. When it is inside a collapsible `AppShell` it shows a me
 ## Dark mode & RTL
 
 - The shell, topbar, and sidebar use semantic tokens (`bg-background`, `bg-surface`,
-  `border-border`), so they adapt to dark mode automatically.
+  `border-border`), so they adapt to dark mode automatically. The topbar is 64px (`h-16`)
+  with `bg-background/85 backdrop-blur-xl` and a bottom hairline; the sidebar uses a logical
+  `border-e` and AHC ink backdrop (`bg-[#071817]/45 backdrop-blur-[2px]`) on mobile.
 - The panel is anchored with logical `start-0` and `border-e`, and its off-canvas offset is
   `-translate-x-full` in LTR with an `rtl:translate-x-full` counterpart, so it slides from the
   correct edge under `dir="rtl"`.

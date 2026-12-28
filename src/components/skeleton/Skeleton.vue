@@ -1,34 +1,33 @@
 <script setup lang="ts">
-import { tv, type VariantProps } from 'tailwind-variants'
+import { computed } from 'vue'
+import { cn } from '../../lib/cn'
 
 defineOptions({ inheritAttrs: false })
 
-const skeleton = tv({
-  base: 'animate-pulse bg-surface-muted',
-  variants: {
-    rounded: {
-      none: '',
-      sm: 'rounded-sm',
-      md: 'rounded-md',
-      lg: 'rounded-lg',
-      full: 'rounded-full',
-    },
-  },
-  defaultVariants: { rounded: 'md' },
-})
+const ROUNDED: Record<string, string> = {
+  none: '',
+  sm: 'rounded-sm',
+  md: 'rounded-md',
+  lg: 'rounded-lg',
+  xl: 'rounded-xl',
+  full: 'rounded-full',
+}
 
-withDefaults(
+const props = withDefaults(
   defineProps<{
-    rounded?: VariantProps<typeof skeleton>['rounded']
+    rounded?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | 'full'
     width?: string
     height?: string
+    class?: string
   }>(),
-  { rounded: 'md' },
+  { rounded: 'xl' },
 )
+
+const classes = computed(() => cn('animate-pulse bg-surface-muted', ROUNDED[props.rounded], props.class))
 </script>
 
 <template>
-  <div :class="skeleton({ rounded })" :style="{ width, height }" v-bind="$attrs">
+  <div :class="classes" :style="{ width, height }" v-bind="$attrs">
     <slot />
   </div>
 </template>

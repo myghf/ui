@@ -1,124 +1,145 @@
 // @vitest-environment jsdom
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import Dialog from './Dialog.vue'
+import DialogClose from './DialogClose.vue'
+import DialogContent from './DialogContent.vue'
+import DialogDescription from './DialogDescription.vue'
+import DialogFooter from './DialogFooter.vue'
+import DialogHeader from './DialogHeader.vue'
+import DialogTitle from './DialogTitle.vue'
+import DialogTrigger from './DialogTrigger.vue'
 
-// The dialog content is portalled into `document.body`, outside the wrapper, so
-// unmounting is what keeps one test's dialog out of the next test's queries.
 enableAutoUnmount(afterEach)
 
-/** Captures `console.warn` output — reka-ui's a11y warnings go through it. */
-function captureWarnings() {
-  const seen: string[] = []
-  const spy = vi.spyOn(console, 'warn').mockImplementation((...args: unknown[]) => {
-    seen.push(args.map(String).join(' '))
+function openDialog(props: Record<string, unknown> = {}, contentProps: Record<string, unknown> = {}) {
+  return mount(Dialog, {
+    props: { open: true, ...props },
+    slots: {
+      default: () => h(DialogContent, contentProps, { default: () => 'Body' }),
+    },
+    attachTo: document.body,
   })
-  return { seen, restore: () => spy.mockRestore() }
-}
-
-/**
- * jsdom performs no layout, so this file can only lock in the structure that
- * makes scrolling possible — the behaviour itself needs a real engine:
- *
- *   `overflow-hidden` clips the body, and the body only scrolls if it is
- *   height-constrained. That requires the content to be a flex column with the
- *   body as the flexible child; otherwise the body simply grows to its content
- *   height, `scrollHeight === clientHeight`, `overflow-y-auto` never engages,
- *   and the overflow is clipped rather than scrolled.
- */
-async function open(slots?: Record<string, () => string>) {
-  const wrapper = mount(Dialog, { props: { visible: true, title: 'Title' }, slots })
-  await nextTick()
-  return wrapper
-}
-
-/** The content is portalled into `document.body`. */
-function content(): HTMLElement {
-  const el = document.body.querySelector('[role="dialog"]')
-  if (!el) throw new Error('dialog content not found')
-  return el as HTMLElement
 }
 
 describe('Dialog', () => {
-  it('lays the content out as a flex column', async () => {
-    await open({ default: () => 'Body' })
-    expect(content().className).toContain('flex-col')
-  })
-
-  it('makes the body the flexible scroll region', async () => {
-    await open({ default: () => 'Body' })
-    const body = content().querySelector('.overflow-y-auto')
-
-    expect(body).not.toBeNull()
-    expect((body as HTMLElement).className).toContain('flex-1')
-  })
-
-  it('keeps the header and footer from shrinking', async () => {
-    await open({ default: () => 'Body', footer: () => 'OK' })
-    const el = content()
-
-    expect((el.firstElementChild as HTMLElement).className).toContain('shrink-0')
-    expect((el.lastElementChild as HTMLElement).className).toContain('shrink-0')
-  })
-})
-
-/**
- * reka-ui generates a title and a description id for every dialog and always
- * points `aria-labelledby` / `aria-describedby` at them. The attributes only
- * resolve if the matching `DialogTitle` / `DialogDescription` actually renders,
- * so an optional one that is skipped leaves a dangling reference — reka warns,
- * and screen readers get an id that resolves to nothing.
- *
- * A dialog must always be *named*, so a missing title gets a visually hidden
- * one. A description is genuinely optional, so the reference is dropped rather
- * than pointing at something that does not exist.
- */
-describe('Dialog accessibility references', () => {
-  it('resolves aria-labelledby when no title is given', async () => {
-    const warn = captureWarnings()
-    mount(Dialog, { props: { visible: true }, slots: { default: () => 'Body' } })
+  it('opens from DialogTrigger and exposes title/description', async () => {
+    const wrapper = mount({
+      components: {
+        Dialog,
+        DialogTrigger,
+        DialogContent,
+        DialogHeader,
+        DialogTitle,
+        DialogDescription,
+      },
+      template: `
+        <Dialog>
+          <DialogTrigger as-child><button>Open</button></DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Publish changes</DialogTitle>
+              <DialogDescription>Updates the live site.</DialogDescription>
+            </DialogHeader>
+            <p>Body</p>
+          </DialogContent>
+        </Dialog>`,
+    })
+    expect(document.body.querySelector('[role="dialog"]')).toBeNull()
+    await wrapper.get('button').trigger('click')
     await nextTick()
-
-    expect(warn.seen.filter((w) => w.includes('requires a `DialogTitle`'))).toEqual([])
-    expect(document.getElementById(content().getAttribute('aria-labelledby') ?? '')).not.toBeNull()
-    warn.restore()
+    const dialog = document.body.querySelector('[role="dialog"]') as HTMLElement
+    expect(dialog).not.toBeNull()
+    expect(dialog.textContent).toContain('Publish changes')
+    expect(
+      document.getElementById(dialog.getAttribute('aria-labelledby') ?? '')?.textContent,
+    ).toBe('Publish changes')
+    expect(
+      document.getElementById(dialog.getAttribute('aria-describedby') ?? '')?.textContent,
+    ).toBe('Updates the live site.')
   })
 
-  it('resolves aria-labelledby from the title prop', async () => {
-    mount(Dialog, { props: { visible: true, title: 'Title' } })
+  it('closes when the close button is clicked and emits update:open', async () => {
+    const onUpdate = vi.fn()
+    openDialog({ 'onUpdate:open': onUpdate })
     await nextTick()
-
-    expect(document.getElementById(content().getAttribute('aria-labelledby') ?? '')).not.toBeNull()
-  })
-
-  it('drops aria-describedby when no description is given', async () => {
-    const warn = captureWarnings()
-    mount(Dialog, { props: { visible: true, title: 'Title' }, slots: { default: () => 'Body' } })
+    ;(document.body.querySelector('button[aria-label="Close dialog"]') as HTMLButtonElement).click()
     await nextTick()
-
-    expect(warn.seen.filter((w) => w.includes('Missing `Description`'))).toEqual([])
-    expect(content().getAttribute('aria-describedby')).toBeNull()
+    expect(onUpdate).toHaveBeenCalledWith(false)
   })
 
-  it('resolves aria-describedby from the description prop', async () => {
-    const warn = captureWarnings()
-    mount(Dialog, { props: { visible: true, title: 'Title', description: 'Help' } })
+  it('hides the close button when showClose is false', async () => {
+    openDialog({}, { showClose: false })
     await nextTick()
-
-    expect(warn.seen).toEqual([])
-    expect(document.getElementById(content().getAttribute('aria-describedby') ?? '')).not.toBeNull()
+    expect(document.body.querySelector('button[aria-label="Close dialog"]')).toBeNull()
   })
 
-  it('resolves aria-describedby from the description slot', async () => {
+  it('supports uncontrolled defaultOpen', async () => {
     mount(Dialog, {
-      props: { visible: true, title: 'Title' },
-      slots: { default: () => 'Body', description: () => 'Slotted help' },
+      props: { defaultOpen: true },
+      slots: { default: () => h(DialogContent, null, { default: () => 'Body' }) },
+      attachTo: document.body,
     })
     await nextTick()
+    expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+  })
 
-    const describedBy = content().getAttribute('aria-describedby')
-    expect(describedBy).not.toBeNull()
-    expect(document.getElementById(describedBy ?? '')?.textContent).toBe('Slotted help')
+  it('applies AHC dialog shell classes and merges consumer class', async () => {
+    openDialog({}, { class: 'max-w-2xl' })
+    await nextTick()
+    const dialog = document.body.querySelector('[role="dialog"]') as HTMLElement
+    expect(dialog.className).toEqual(expect.stringContaining('rounded-2xl'))
+    expect(dialog.className).toContain('max-w-2xl')
+    expect(dialog.className).not.toContain('max-w-lg')
+  })
+
+  it('prevents Escape dismissal when class contains persistent', async () => {
+    const onUpdate = vi.fn()
+    openDialog({ 'onUpdate:open': onUpdate }, { class: 'persistent' })
+    await nextTick()
+    const dialog = document.body.querySelector('[role="dialog"]') as HTMLElement
+    await dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }))
+    await nextTick()
+    expect(onUpdate).not.toHaveBeenCalledWith(false)
+    expect(document.body.querySelector('[role="dialog"]')).not.toBeNull()
+  })
+
+  it('renders header, title, description, footer and close wrappers with AHC recipes', async () => {
+    const wrapper = mount(Dialog, {
+      props: { open: true },
+      slots: {
+        default: () => [
+          h(DialogContent, null, {
+            default: () => [
+              h(DialogHeader, null, { default: () => 'Header' }),
+              h(DialogTitle, null, { default: () => 'Title' }),
+              h(DialogDescription, null, { default: () => 'Description' }),
+              h(DialogFooter, null, { default: () => 'Footer' }),
+              h(DialogClose, null, { default: () => 'Close' }),
+            ],
+          }),
+        ],
+      },
+      attachTo: document.body,
+    })
+    await nextTick()
+    const header = wrapper.findComponent(DialogHeader)
+    const title = wrapper.findComponent(DialogTitle)
+    const description = wrapper.findComponent(DialogDescription)
+    const footer = wrapper.findComponent(DialogFooter)
+    expect(header.classes()).toEqual(
+      expect.arrayContaining(['flex', 'flex-col', 'gap-1.5', 'text-start']),
+    )
+    expect(title.classes()).toEqual(
+      expect.arrayContaining(['text-lg', 'font-semibold', 'leading-none', 'tracking-tight']),
+    )
+    expect(description.classes()).toEqual(
+      expect.arrayContaining(['text-sm', 'leading-relaxed', 'text-muted']),
+    )
+    expect(footer.classes()).toEqual(
+      expect.arrayContaining(['flex', 'flex-col-reverse', 'gap-2', 'pt-1', 'sm:flex-row', 'sm:justify-end']),
+    )
+    expect(wrapper.findComponent(DialogClose).exists()).toBe(true)
   })
 })

@@ -172,3 +172,27 @@ describe('Textarea', () => {
     expect(el.attributes('aria-describedby')).toBeUndefined()
   })
 })
+
+describe('Textarea AHC styling', () => {
+  it('uses the AHC textarea recipe', () => {
+    const el = mount(Textarea).get('textarea')
+    expect(el.classes()).toEqual(
+      expect.arrayContaining([
+        'rounded-xl',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-visible:border-primary-500',
+        'focus-visible:ring-primary-500/20',
+      ]),
+    )
+    expect(el.classes()).not.toContain('rounded-md')
+  })
+
+  it('uses the error border and ring when invalid', () => {
+    const el = mount(Textarea, { props: { invalid: true } }).get('textarea')
+    expect(el.classes()).toEqual(
+      expect.arrayContaining(['border-error-500', 'focus-visible:ring-error-500/25']),
+    )
+  })
+})

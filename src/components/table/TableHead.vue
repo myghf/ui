@@ -22,7 +22,7 @@ const ariaSort = computed(() =>
     :aria-sort="ariaSort"
     :style="width ? { width } : undefined"
     :class="cn(
-      'px-3 py-2 font-medium',
+      'h-10 whitespace-nowrap px-3 text-start align-middle font-mono text-[0.68rem] font-medium uppercase tracking-[0.1em] text-muted [&:has([role=checkbox])]:pe-0',
       align === 'center' && 'text-center',
       align === 'end' && 'text-end',
     )"

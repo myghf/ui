@@ -47,7 +47,9 @@ an accessible name, or point a label at its `id`. `size="sm"` renders a smaller 
 | `disabled` | `boolean` | `false` | Disables the control and blocks interaction. |
 | `invalid` | `boolean` | `false` | Marks the control invalid. Falls through to the `FormField` context when omitted. |
 | `required` | `boolean` | `false` | Marks the control required. Falls through to the `FormField` context when omitted. |
-| `size` | `'sm' \| 'default'` | `'default'` | Track size. |
+| `size` | `'sm' \| 'default'` | `'default'` | Track size: `38×22px` (`h-5.5 w-9.5`) or `sm` (`w-7`). |
+| `class` | `string` | — | Merged onto the track via `cn`. |
+| `invalid` | `boolean` | FormField / `false` | Applies the error border and `aria-invalid`. |
 | `id` | `string` | — | Applied to the switch button so an external `<label for>` matches. |
 | `name` | `string` | — | Submitted with the owning form as a name/value pair. |
 
@@ -79,8 +81,9 @@ None. `Switch` does not call `defineExpose`.
 ## Dark mode & RTL
 
 - The track styles from semantic tokens (`bg-surface-muted` off, `bg-primary-500` on) and the
-  thumb is `bg-surface`, so it adapts to dark mode automatically. The focus ring uses
-  `dark:focus-visible:ring-offset-background` so it stays visible on dark surfaces.
+  thumb is `bg-white`, with `focus-visible:ring-2 focus-visible:ring-primary-500/35` and
+  `focus-visible:ring-offset-2`, so it adapts to dark mode automatically. Invalid switches use
+  `border-error-500` and `aria-invalid`.
 - The thumb animates with logical translation: `data-[state=checked]:translate-x-*` in LTR
   and `rtl:data-[state=checked]:-translate-x-*` in RTL, so the knob moves toward the trailing
   edge in both directions.

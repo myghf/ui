@@ -6,7 +6,7 @@ defineProps<{
 </script>
 
 <template>
-  <p v-if="$slots.default" :id="id" role="alert" class="text-sm text-error-600">
+  <p v-if="$slots.default" :id="id" role="alert" class="text-xs font-medium text-error-600">
     <slot />
   </p>
 </template>

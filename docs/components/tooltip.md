@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TooltipBasic from '../.vitepress/theme/demos/tooltip/basic.vue'
+import TooltipHintDemo from '../.vitepress/theme/demos/tooltip/hint.vue'
 </script>
 
 # Tooltip
@@ -52,6 +53,36 @@ import { Button, Tooltip } from '@myghf/ui'
 
 ## Dark mode & RTL
 
-- The content uses semantic tokens (`bg-surface`, `border-border`, `text-foreground`), so it
-  adapts to dark mode automatically; positioning comes from reka's popper, which resolves the
-  document direction, so it mirrors correctly under `dir="rtl"`.
+- Both `Tooltip` and `TooltipHint` use the AHC dark recipe: `bg-foreground`,
+  `text-background`, `rounded-lg`, `max-w-xs`, `px-2.5 py-1.5`, `text-xs font-medium`,
+  `shadow-md`, `z-[110]`, with a `fill-foreground` arrow and `animate-pop-in` motion
+  (reduced-motion safe). Positioning comes from Reka's popper, which resolves the document
+  direction and mirrors under `dir="rtl"`.
+
+## TooltipHint (AHC drop-in)
+
+`TooltipHint` mirrors the AHC Analytics tooltip helper: pass `text`, an optional `side`, and
+a `delay` in milliseconds (default `250`), and put the single focusable trigger in the
+default slot. Use the `content` slot to override the tooltip body.
+
+```vue
+<script setup lang="ts">
+import { Button, TooltipHint } from '@myghf/ui'
+</script>
+
+<template>
+  <TooltipHint text="Saves and closes" side="top" :delay="250">
+    <Button>Save</Button>
+  </TooltipHint>
+</template>
+```
+
+Both `Tooltip` and `TooltipHint` render on the AHC dark tooltip surface: `bg-foreground`,
+`text-background`, `rounded-lg`, `max-w-xs`, `px-2.5 py-1.5`, `text-xs font-medium`,
+`shadow-md`, `z-[110]`, with a 9×5 arrow and `animate-pop-in` motion (reduced-motion safe).
+
+<Demo>
+  <TooltipHintDemo />
+</Demo>
+
+<<< ../.vitepress/theme/demos/tooltip/hint.vue

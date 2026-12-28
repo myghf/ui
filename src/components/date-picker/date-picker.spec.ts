@@ -96,6 +96,48 @@ describe('DatePicker', () => {
     expect(picker.get('[data-test="weekdays"]').text()).toMatch(/^Sun/i)
   })
 
+  it('opens localized month and year selector views from the header', async () => {
+    const wrapper = await open({
+      mode: 'date',
+      locale: 'en-US',
+      modelValue: new Date(2026, 8, 27),
+    })
+    const picker = panel(wrapper)
+    expect(picker.get('[data-test="month-label"]').text()).toContain('September')
+    await picker.get('[data-test="month-trigger"]').trigger('click')
+    const monthOptions = picker.findAll('[data-test^="month-option-"]')
+    expect(monthOptions).toHaveLength(12)
+    expect(monthOptions[0].text()).toBe('Jan')
+    await picker.get('[data-test="month-option-1"]').trigger('click')
+    expect(picker.get('[data-test="month-label"]').text()).toContain('January')
+    expect(picker.findAll('[data-test="weekdays"] button').length).toBeGreaterThan(0)
+
+    await picker.get('[data-test="year-trigger"]').trigger('click')
+    expect(picker.get('[data-test="year-range"]').text()).toContain('2016')
+    expect(picker.get('[data-test="year-range"]').text()).toContain('2027')
+    await picker.get('[data-test="year-option-2024"]').trigger('click')
+    expect(picker.get('[data-test="month-label"]').text()).toContain('2024')
+  })
+
+  it('pages by year ranges and years in the selector views', async () => {
+    const picker = panel(
+      await open({ mode: 'date', locale: 'en-US', modelValue: new Date(2026, 8, 27) }),
+    )
+    await picker.get('[data-test="year-trigger"]').trigger('click')
+    await picker.get('[data-test="previous-year-range"]').trigger('click')
+    expect(picker.get('[data-test="year-range"]').text()).toContain('2004')
+    await picker.get('[data-test="year-option-2004"]').trigger('click')
+    expect(picker.get('[data-test="month-label"]').text()).toContain('2004')
+    await picker.get('[data-test="month-trigger"]').trigger('click')
+    await picker.get('[data-test="previous-year"]').trigger('click')
+    expect(picker.get('[data-test="months-year-trigger"]').text()).toBe('2003')
+  })
+
+  it('uses the AHC CalendarDays icon on the trigger', async () => {
+    const wrapper = await open({ mode: 'date' })
+    expect(wrapper.get('[aria-haspopup="dialog"] svg').classes()).toContain('lucide-calendar-days')
+  })
+
   it('flips navigation chevrons in RTL', async () => {
     const picker = panel(await open())
     expect(picker.get('[aria-label="Previous month"]').html()).toContain('rtl:rotate-180')
@@ -162,6 +204,13 @@ describe('DatePicker Hijri calendar', () => {
     expect(picker.get('[data-test="month-label"]').text()).not.toMatch(/14\d\d/)
   })
 
+  it('keeps Hijri calendars on month paging without month/year views', async () => {
+    const picker = panel(await hijri())
+    expect(picker.find('[data-test="month-label"]').exists()).toBe(true)
+    expect(picker.find('[data-test="month-trigger"]').exists()).toBe(false)
+    expect(picker.find('[data-test="year-trigger"]').exists()).toBe(false)
+  })
+
   it('formats the selected date in the Hijri calendar', async () => {
     const wrapper = await hijri({ modelValue: new Date(2024, 6, 7) })
     expect(wrapper.get('[aria-haspopup="dialog"]').text()).toContain('1446')
@@ -193,5 +242,32 @@ describe('DatePicker form-field wiring', () => {
       slots: { default: () => h(DatePicker) },
     })
     expect(wrapper.get('[aria-haspopup="dialog"]').classes().join(' ')).toContain('border-error-500')
+  })
+})
+
+describe('DatePicker AHC styling', () => {
+  it('uses the AHC trigger and panel recipes with AA-safe selected days', async () => {
+    const wrapper = await open({ modelValue: new Date(2026, 11, 27) })
+    const trigger = wrapper.get('button[aria-haspopup="dialog"]')
+    expect(trigger.classes()).toEqual(
+      expect.arrayContaining([
+        'h-9.5',
+        'rounded-xl',
+        'border-border',
+        'bg-surface',
+        'shadow-xs',
+        'focus-visible:ring-primary-500/20',
+      ]),
+    )
+    const picker = panel(wrapper)
+    expect(picker.classes()).toEqual(
+      expect.arrayContaining(['z-[100]', 'rounded-xl', 'border-border', 'bg-surface', 'shadow-lg']),
+    )
+    const selected = picker.findAll('button').filter((b) => b.classes().includes('bg-primary-700'))
+    expect(selected.length).toBeGreaterThan(0)
+    for (const button of selected) {
+      expect(button.classes()).toContain('text-white')
+      expect(button.classes()).not.toContain('bg-primary-500')
+    }
   })
 })

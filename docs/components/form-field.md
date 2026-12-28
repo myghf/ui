@@ -90,13 +90,13 @@ The default slot holds the label text (or markup).
 
 ## FormDescription
 
-`FormDescription` renders `<p class="text-sm text-muted">`. It renders nothing when its
+`FormDescription` renders `<p class="text-xs text-muted">`. It renders nothing when its
 default slot has no content, and accepts an `id` (a `FormField` passes
 `` `${id}-description` ``). Use it standalone if you are not using `FormField`.
 
 ## FormMessage
 
-`FormMessage` renders `<p role="alert" class="text-sm text-error-600">`. It renders
+`FormMessage` renders `<p role="alert" class="text-xs font-medium text-error-600">`. It renders
 nothing when its default slot has no content, and accepts an `id` (a `FormField` passes
 `` `${id}-error` ``). The `role="alert"` makes the message announce when it appears.
 

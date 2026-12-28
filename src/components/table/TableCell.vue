@@ -9,7 +9,7 @@ const props = withDefaults(
 
 const classes = computed(() =>
   cn(
-    'px-3 py-2 align-middle',
+    'px-3 py-3 align-middle text-sm',
     props.align === 'center' && 'text-center',
     props.align === 'end' && 'text-end',
     props.truncate && 'max-w-0 truncate',

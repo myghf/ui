@@ -23,3 +23,12 @@ describe('StatusBadge', () => {
     expect(mount(StatusBadge, { slots: { default: 'Custom' } }).text()).toContain('Custom')
   })
 })
+
+describe('StatusBadge AHC styling', () => {
+  it('uses mono uppercase badge typography', () => {
+    const badge = mount(StatusBadge, { props: { label: 'Active' } })
+    expect(badge.classes()).toEqual(
+      expect.arrayContaining(['font-mono', 'uppercase', 'tracking-[0.08em]', 'text-[0.68rem]']),
+    )
+  })
+})

@@ -18,7 +18,7 @@ withDefaults(
 
 <template>
   <nav :aria-label="label">
-    <ol class="flex flex-wrap items-center gap-1.5 text-sm">
+    <ol class="m-0 flex list-none flex-wrap items-center gap-1.5 p-0 text-sm">
       <li
         v-for="(item, index) in items"
         :key="`${item.label}-${index}`"
