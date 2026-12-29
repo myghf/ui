@@ -141,6 +141,7 @@ No props. They render `<thead>` and `<tbody>` respectively.
 | `pageSize` | `number` | — (required) | Rows per page. Bind with `v-model:page-size`. |
 | `total` | `number` | — (required) | Total number of rows across all pages. |
 | `pageSizeOptions` | `number[]` | `[5, 10, 20]` | Options shown in the rows-per-page select. |
+| `paginationLabel` | `string` | `'Pagination'` | Accessible name for the pagination `<nav>` landmark. |
 | `rowsPerPageLabel` | `string` | `'Rows per page'` | Label beside the page-size select. |
 | `ofLabel` | `string` | `'of'` | Word between the visible range and the total. |
 | `previousLabel` | `string` | `'Previous page'` | `aria-label` of the previous button. |

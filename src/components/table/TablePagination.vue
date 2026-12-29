@@ -8,6 +8,7 @@ withDefaults(
     pageSize: number
     total: number
     pageSizeOptions?: number[]
+    paginationLabel?: string
     rowsPerPageLabel?: string
     ofLabel?: string
     previousLabel?: string
@@ -15,6 +16,7 @@ withDefaults(
   }>(),
   {
     pageSizeOptions: () => [5, 10, 20],
+    paginationLabel: () => useMyGhfConfig().labels.pagination,
     rowsPerPageLabel: () => useMyGhfConfig().labels.rowsPerPage,
     ofLabel: () => useMyGhfConfig().labels.of,
     previousLabel: () => useMyGhfConfig().labels.previousPage,
@@ -34,6 +36,7 @@ const emit = defineEmits<{
     :page-size="pageSize"
     :total="total"
     :page-size-options="pageSizeOptions"
+    :pagination-label="paginationLabel"
     :rows-per-page-label="rowsPerPageLabel"
     :of-label="ofLabel"
     :previous-label="previousLabel"
