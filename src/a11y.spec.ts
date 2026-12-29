@@ -303,6 +303,14 @@ describe('a11y: navigation & data', () => {
     )
   })
 
+  it('Pagination', async () => {
+    await expectClean(
+      mount(UI.Pagination, {
+        props: { pageIndex: 0, pageSize: 10, total: 35, showFirstLast: true },
+      }),
+    )
+  })
+
   it('DataTable', async () => {
     const columnHelper = createColumnHelper<DataTableFeatures, { id: string; patient: string }>()
     const columns = columnHelper.columns([columnHelper.accessor('patient', { header: 'Patient' })])

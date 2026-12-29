@@ -87,7 +87,7 @@ These components already handle direction:
 - **`Password`** — the visibility toggle sits at `end-2`, and the field reserves `pe-10`.
 - **`InputNumber`** — `prefix`, the input, and `suffix` sit in a flex container with `gap-1`,
   so their spacing is direction-safe; the stepper-buttons container adds `ms-1`.
-- **`TablePagination`** — previous/next chevrons use `rtl:rotate-180`.
+- **`Pagination` / `TablePagination`** — previous/next and first/last chevrons use `rtl:rotate-180`.
 - **`Tag`** — the remove button uses `ms-0.5`/`-me-0.5`.
 - **`TransferList`** — row labels use logical `text-start`, so they follow the direction.
 - **`DropdownMenu`** and **`Select`** — overlay positioning comes from Reka UI's popper

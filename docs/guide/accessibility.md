@@ -34,7 +34,7 @@ known gaps.
 | `FormErrors` | A `role="alert"` validation summary; each entry is a button that focuses the field it names. |
 | `FileUpload` | The `<input type="file">` is the control (name it with a `FormField` label or `aria-label`); each file's remove button has an `aria-label`, and the file progress is a labelled `Progress`. |
 | `TableHead` | Sets `scope="col"` and `aria-sort` when `sortDirection` is `ascending`/`descending`. |
-| `TablePagination` | The current page button gets `aria-current="page"`; previous/next buttons have labels. |
+| `Pagination` / `TablePagination` | Renders a labelled `<nav>` landmark; the current page button gets `aria-current="page"`, and previous/next (plus optional first/last) buttons have labels. |
 | `Toaster` | Reka's `ToastProvider`/`ToastViewport` announce toasts; the viewport is labelled (`label`, default `'Notifications'`). |
 | `TransferList` | Move buttons carry `aria-label`s; the columns are `ul`/`li`. |
 | `Dialog`, `Drawer` | Reka wires a labelled/described dialog and provides a labelled close button. |

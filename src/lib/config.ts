@@ -37,11 +37,14 @@ export interface MyGhfLabels {
   dropFilesPrompt: string
   browse: string
   remove: string
-  // TablePagination
+  // Pagination / TablePagination
+  pagination: string
   rowsPerPage: string
   of: string
   previousPage: string
   nextPage: string
+  firstPage: string
+  lastPage: string
 }
 
 export interface MyGhfConfig {
@@ -81,10 +84,13 @@ const EN: MyGhfLabels = {
   dropFilesPrompt: 'Drag and drop files here, or',
   browse: 'browse',
   remove: 'Remove',
+  pagination: 'Pagination',
   rowsPerPage: 'Rows per page',
   of: 'of',
   previousPage: 'Previous page',
   nextPage: 'Next page',
+  firstPage: 'First page',
+  lastPage: 'Last page',
 }
 
 const AR: MyGhfLabels = {
@@ -117,10 +123,13 @@ const AR: MyGhfLabels = {
   dropFilesPrompt: 'اسحب وأفلت الملفات هنا، أو',
   browse: 'تصفح',
   remove: 'إزالة',
+  pagination: 'ترقيم الصفحات',
   rowsPerPage: 'صفوف لكل صفحة',
   of: 'من',
   previousPage: 'الصفحة السابقة',
   nextPage: 'الصفحة التالية',
+  firstPage: 'الصفحة الأولى',
+  lastPage: 'الصفحة الأخيرة',
 }
 
 const LABEL_SETS: Record<string, MyGhfLabels> = { en: EN, ar: AR }

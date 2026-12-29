@@ -119,6 +119,7 @@ export default defineConfig({
             items: [
               { text: 'Tabs', link: '/components/tabs' },
               { text: 'Table', link: '/components/table' },
+              { text: 'Pagination', link: '/components/pagination' },
               { text: 'DataTable', link: '/components/data-table' },
               { text: 'TreeTable', link: '/components/tree-table' },
             ],
