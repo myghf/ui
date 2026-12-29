@@ -2,6 +2,7 @@
 import InputBasic from '../.vitepress/theme/demos/input/basic.vue'
 import InputSizes from '../.vitepress/theme/demos/input/sizes.vue'
 import InputFormField from '../.vitepress/theme/demos/input/form-field.vue'
+import InputStates from '../.vitepress/theme/demos/input/states.vue'
 </script>
 
 # Input
@@ -78,6 +79,17 @@ opt out per field.
 </Demo>
 
 <<< ../.vitepress/theme/demos/input/form-field.vue
+
+### Disabled, trailing icon, and readonly
+
+`disabled` removes the field from interaction, `trailingIcon` adds an icon at the inline end,
+and `readonly` keeps the value focusable/copyable without editing.
+
+<Demo>
+  <InputStates />
+</Demo>
+
+<<< ../.vitepress/theme/demos/input/states.vue
 
 ## Props
 

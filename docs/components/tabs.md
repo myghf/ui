@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import TabsBasic from '../.vitepress/theme/demos/tabs/basic.vue'
 import TabsControlled from '../.vitepress/theme/demos/tabs/controlled.vue'
+import TabsPadding from '../.vitepress/theme/demos/tabs/padding.vue'
 </script>
 
 # Tabs
@@ -55,6 +56,16 @@ anywhere, including controls outside the tab strip. `TabsContent` accepts
 </Demo>
 
 <<< ../.vitepress/theme/demos/tabs/controlled.vue
+
+### Panel padding
+
+`TabsContent` is flush by default. Set `padding` to add spacing above the panel content.
+
+<Demo>
+  <TabsPadding />
+</Demo>
+
+<<< ../.vitepress/theme/demos/tabs/padding.vue
 
 ## Props
 

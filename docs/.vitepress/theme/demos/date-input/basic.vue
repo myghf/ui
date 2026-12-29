@@ -4,6 +4,7 @@ import { DateInput, FormField, Label } from '@myghf/ui'
 
 const admissionDate = ref<string | null>('2026-12-27')
 const requiredDate = ref<string | null>(null)
+const dischargeDate = ref<string | null>('2026-12-29')
 </script>
 
 <template>
@@ -25,6 +26,11 @@ const requiredDate = ref<string | null>(null)
         placeholder="YYYY-MM-DD"
       />
       <p class="text-xs font-medium text-error-600">Enter a valid date.</p>
+    </div>
+
+    <div class="grid gap-2">
+      <Label for="date-input-disabled">Discharge date (locked)</Label>
+      <DateInput v-model="dischargeDate" input-id="date-input-disabled" disabled />
     </div>
   </div>
 </template>

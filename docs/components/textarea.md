@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import TextareaBasic from '../.vitepress/theme/demos/textarea/basic.vue'
 import TextareaAutoResize from '../.vitepress/theme/demos/textarea/auto-resize.vue'
+import TextareaFormField from '../.vitepress/theme/demos/textarea/form-field.vue'
 </script>
 
 # Textarea
@@ -48,6 +49,17 @@ internally.
 </Demo>
 
 <<< ../.vitepress/theme/demos/textarea/auto-resize.vue
+
+### Form field wiring
+
+Inside a `FormField`, the textarea inherits the label, description, error, required, and
+invalid semantics. Auto-resize still works inside the field.
+
+<Demo>
+  <TextareaFormField />
+</Demo>
+
+<<< ../.vitepress/theme/demos/textarea/form-field.vue
 
 ## Props
 

@@ -2,6 +2,7 @@
 import SelectBasic from '../.vitepress/theme/demos/select/basic.vue'
 import SelectMultiple from '../.vitepress/theme/demos/select/multiple.vue'
 import SelectFormField from '../.vitepress/theme/demos/select/form-field.vue'
+import SelectDisabled from '../.vitepress/theme/demos/select/disabled.vue'
 </script>
 
 # Select
@@ -74,6 +75,16 @@ Wrap the `Select` in [`FormField`](/components/form-field) to inherit `id`,
 </Demo>
 
 <<< ../.vitepress/theme/demos/select/form-field.vue
+
+### Disabled select
+
+Set `disabled` on the `Select` root to lock the trigger and prevent opening the listbox.
+
+<Demo>
+  <SelectDisabled />
+</Demo>
+
+<<< ../.vitepress/theme/demos/select/disabled.vue
 
 ## Parts
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import FileUploadBasic from '../.vitepress/theme/demos/file-upload/basic.vue'
+import FileUploadStates from '../.vitepress/theme/demos/file-upload/states.vue'
 </script>
 
 # FileUpload
@@ -35,6 +36,17 @@ it uploads. `accept` maps to the native attribute (the OS picker filters by it).
 </Demo>
 
 <<< ../.vitepress/theme/demos/file-upload/basic.vue
+
+### Single file, validation, and disabled states
+
+Without `multiple`, a new pick replaces the current file. `accept` filters the OS picker, a
+`FormField` error marks the zone invalid, and `disabled` locks it.
+
+<Demo>
+  <FileUploadStates />
+</Demo>
+
+<<< ../.vitepress/theme/demos/file-upload/states.vue
 
 ## Props
 

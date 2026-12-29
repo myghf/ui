@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import PasswordBasic from '../.vitepress/theme/demos/password/basic.vue'
+import PasswordStates from '../.vitepress/theme/demos/password/states.vue'
 </script>
 
 # Password
@@ -32,6 +33,17 @@ length and character variety into four segments; it is purely visual (`aria-hidd
 </Demo>
 
 <<< ../.vitepress/theme/demos/password/basic.vue
+
+### Invalid and disabled states
+
+Pair `Password` with `FormField` for validation copy, or pass `disabled` to lock both the
+input and its visibility toggle.
+
+<Demo>
+  <PasswordStates />
+</Demo>
+
+<<< ../.vitepress/theme/demos/password/states.vue
 
 ## Props
 

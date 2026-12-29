@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import TransferListBasic from '../.vitepress/theme/demos/transfer-list/basic.vue'
+import TransferListSlots from '../.vitepress/theme/demos/transfer-list/slots.vue'
+import TransferListDisabled from '../.vitepress/theme/demos/transfer-list/disabled.vue'
 </script>
 
 # TransferList
@@ -38,6 +40,27 @@ side.
 </Demo>
 
 <<< ../.vitepress/theme/demos/transfer-list/basic.vue
+
+### Custom headers and items
+
+Override the panel headers with `source-header` / `target-header`, and customize each row
+through the `item` slot (it receives `{ option }`).
+
+<Demo>
+  <TransferListSlots />
+</Demo>
+
+<<< ../.vitepress/theme/demos/transfer-list/slots.vue
+
+### Disabled state
+
+Set `disabled` to disable both panels and all move buttons while keeping the selection visible.
+
+<Demo>
+  <TransferListDisabled />
+</Demo>
+
+<<< ../.vitepress/theme/demos/transfer-list/disabled.vue
 
 ## Props
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import InputNumberBasic from '../.vitepress/theme/demos/input-number/basic.vue'
 import InputNumberFormatted from '../.vitepress/theme/demos/input-number/formatted.vue'
+import InputNumberStates from '../.vitepress/theme/demos/input-number/states.vue'
 </script>
 
 # InputNumber
@@ -48,6 +49,17 @@ the full options object (here a percent style); `locale` selects the format loca
 </Demo>
 
 <<< ../.vitepress/theme/demos/input-number/formatted.vue
+
+### Sizes, adornments, and states
+
+Use `size` for compact or large fields, `prefix` / `suffix` for fixed adornments, `invalid`
+for an error state, and `disabled` to lock the control.
+
+<Demo>
+  <InputNumberStates />
+</Demo>
+
+<<< ../.vitepress/theme/demos/input-number/states.vue
 
 ## Props
 

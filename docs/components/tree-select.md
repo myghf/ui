@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TreeSelectBasic from '../.vitepress/theme/demos/tree-select/basic.vue'
+import TreeSelectStates from '../.vitepress/theme/demos/tree-select/states.vue'
 </script>
 
 # TreeSelect
@@ -44,6 +45,17 @@ appears while anything is selected.
 </Demo>
 
 <<< ../.vitepress/theme/demos/tree-select/basic.vue
+
+### Compact, parent-selectable, and disabled
+
+`size="sm"` renders the compact trigger, `filterPlaceholder` customizes the search hint,
+`leafOnly="false"` allows selecting parent group keys, and `disabled` locks the trigger.
+
+<Demo>
+  <TreeSelectStates />
+</Demo>
+
+<<< ../.vitepress/theme/demos/tree-select/states.vue
 
 ### Node shape
 

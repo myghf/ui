@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ComboboxBasic from '../.vitepress/theme/demos/combobox/basic.vue'
+import ComboboxStates from '../.vitepress/theme/demos/combobox/states.vue'
 </script>
 
 # Combobox
@@ -40,6 +41,17 @@ button that clears the whole selection.
 </Demo>
 
 <<< ../.vitepress/theme/demos/combobox/basic.vue
+
+### Compact, invalid, and disabled states
+
+`size="sm"` renders the compact control, `invalid` / a surrounding `FormField` error marks
+the field invalid, and `disabled` locks the trigger and search.
+
+<Demo>
+  <ComboboxStates />
+</Demo>
+
+<<< ../.vitepress/theme/demos/combobox/states.vue
 
 ## Props
 

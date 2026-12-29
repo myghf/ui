@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import RadioGroupBasic from '../.vitepress/theme/demos/radio-group/basic.vue'
+import RadioGroupFormField from '../.vitepress/theme/demos/radio-group/form-field.vue'
 </script>
 
 # RadioGroup
@@ -41,6 +42,17 @@ individual option can carry `disabled: true`.
 </Demo>
 
 <<< ../.vitepress/theme/demos/radio-group/basic.vue
+
+### FormField wiring and option slot
+
+Inside a `FormField` the group inherits the label, description, and required state. Use the
+`option` slot to customize each option's label.
+
+<Demo>
+  <RadioGroupFormField />
+</Demo>
+
+<<< ../.vitepress/theme/demos/radio-group/form-field.vue
 
 ## Props
 

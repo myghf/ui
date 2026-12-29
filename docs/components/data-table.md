@@ -7,6 +7,10 @@ import DataTableFiltering from '../.vitepress/theme/demos/data-table/filtering.v
 import DataTableColumns from '../.vitepress/theme/demos/data-table/columns.vue'
 import DataTableResponsive from '../.vitepress/theme/demos/data-table/responsive.vue'
 import DataTablePagination from '../.vitepress/theme/demos/data-table/pagination.vue'
+import DataTableServerPagination from '../.vitepress/theme/demos/data-table/server-pagination.vue'
+import DataTableCustomPagination from '../.vitepress/theme/demos/data-table/custom-pagination.vue'
+import DataTableError from '../.vitepress/theme/demos/data-table/error.vue'
+import DataTableVirtual from '../.vitepress/theme/demos/data-table/virtual.vue'
 </script>
 
 # DataTable
@@ -110,6 +114,12 @@ matching record. To offer "select all N records", track that intent in the paren
 
 Set `error` to a message and `DataTable` replaces the body with it (use the `error` slot for
 custom content). The loading state still wins while `loading` is `true`.
+
+<Demo>
+  <DataTableError />
+</Demo>
+
+<<< ../.vitepress/theme/demos/data-table/error.vue
 
 ### Searching and filters
 
@@ -222,6 +232,24 @@ slot replaces the default footer.
 
 <<< ../.vitepress/theme/demos/data-table/pagination.vue
 
+In server-side mode, pass only the current page's rows and the server's `rowCount`; the footer
+still uses the shared pagination controls and emits `update:pageIndex` / `update:pageSize`.
+
+<Demo>
+  <DataTableServerPagination />
+</Demo>
+
+<<< ../.vitepress/theme/demos/data-table/server-pagination.vue
+
+Replace the footer through the `pagination` slot when you want custom controls or extra copy.
+The slot receives the current `pageIndex`, `pageSize`, and `total`.
+
+<Demo>
+  <DataTableCustomPagination />
+</Demo>
+
+<<< ../.vitepress/theme/demos/data-table/custom-pagination.vue
+
 ### Virtual scrolling
 
 For very large datasets set `maxHeight` and `virtual` together: `DataTable` renders only the
@@ -229,9 +257,11 @@ visible slice (plus a small overscan) and pads the rest with spacer rows, so the
 however many rows you pass. It assumes a uniform `rowHeight` (default `40`) and does not account
 for expansion rows, so use it with flat rows.
 
-```vue
-<DataTable :data="rows" :columns="columns" :get-row-id="getRowId" max-height="24rem" virtual />
-```
+<Demo>
+  <DataTableVirtual />
+</Demo>
+
+<<< ../.vitepress/theme/demos/data-table/virtual.vue
 
 ### DataTableFeatures
 

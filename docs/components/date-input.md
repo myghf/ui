@@ -22,6 +22,19 @@ const date = ref<string | null>('2026-12-27')
 </template>
 ```
 
+## Examples
+
+### Form field, invalid, and disabled states
+
+The input pairs with `FormField` for label/description/error wiring. Pass `invalid` for an
+error state, or `disabled` to lock both the text input and the calendar trigger.
+
+<Demo>
+  <DateInputBasic />
+</Demo>
+
+<<< ../.vitepress/theme/demos/date-input/basic.vue
+
 ## Props
 
 | Prop | Type | Default | Description |

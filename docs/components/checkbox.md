@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import CheckboxBasic from '../.vitepress/theme/demos/checkbox/basic.vue'
+import CheckboxFormField from '../.vitepress/theme/demos/checkbox/form-field.vue'
 </script>
 
 # Checkbox
@@ -35,6 +36,17 @@ accessible name. `disabled` removes it from interaction and dims it.
 </Demo>
 
 <<< ../.vitepress/theme/demos/checkbox/basic.vue
+
+### FormField wiring
+
+Inside a `FormField`, the checkbox receives the field id, description, error, and
+required/invalid state through `useFieldControl`.
+
+<Demo>
+  <CheckboxFormField />
+</Demo>
+
+<<< ../.vitepress/theme/demos/checkbox/form-field.vue
 
 ## Props
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TableBasic from '../.vitepress/theme/demos/table/basic.vue'
+import TableFeatures from '../.vitepress/theme/demos/table/features.vue'
 import PaginationDemo from '../.vitepress/theme/demos/table/pagination.vue'
 import TableEmpty from '../.vitepress/theme/demos/table/empty.vue'
 </script>
@@ -68,6 +69,18 @@ hover/pointer affordance to a row. Column alignment uses logical `start`/`end`.
 </Demo>
 
 <<< ../.vitepress/theme/demos/table/basic.vue
+
+### Contained, compact, and aligned cells
+
+Set `contained` to draw the table's own rounded border, `size="sm"` for compact text, and
+`align` / `sortDirection` on headers and cells for logical alignment. `TableCell` also supports
+`truncate` for a single-line ellipsis.
+
+<Demo>
+  <TableFeatures />
+</Demo>
+
+<<< ../.vitepress/theme/demos/table/features.vue
 
 ### Pagination
 
