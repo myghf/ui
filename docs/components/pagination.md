@@ -1,3 +1,8 @@
+<script setup lang="ts">
+import BasicDemo from '../.vitepress/theme/demos/pagination/basic.vue'
+import RangeDemo from '../.vitepress/theme/demos/pagination/with-range.vue'
+</script>
+
 # Pagination
 
 `Pagination` is a standalone, controlled page navigator for any list, card grid, or custom
@@ -25,31 +30,22 @@ const pageIndex = ref(0)
 Numbered buttons are windowed around the current page. Set `showFirstLast` to add
 first-page and last-page buttons when the range is long.
 
-```vue
-<Pagination
-  v-model:page-index="pageIndex"
-  :page-size="10"
-  :total="100"
-  :window-size="5"
-  show-first-last
-/>
-```
+<Demo>
+  <BasicDemo />
+</Demo>
+
+<<< ../.vitepress/theme/demos/pagination/basic.vue
 
 ### With a range and rows-per-page select
 
 `showRange` renders the visible row range, and `showPageSize` renders the rows-per-page
 select bound to `v-model:page-size`.
 
-```vue
-<Pagination
-  v-model:page-index="pageIndex"
-  v-model:page-size="pageSize"
-  :total="total"
-  :page-size-options="[10, 20, 50]"
-  show-range
-  show-page-size
-/>
-```
+<Demo>
+  <RangeDemo />
+</Demo>
+
+<<< ../.vitepress/theme/demos/pagination/with-range.vue
 
 ## Props
 
