@@ -34,6 +34,7 @@ import {
   Label,
   PageContent,
   PageHeader,
+  Pagination,
   Popover,
   Progress,
   RadioGroup,
@@ -324,6 +325,7 @@ const harnessExpanded: Record<string, boolean> = { r1: true }
         </TableBody>
       </Table>
 
+      <Pagination v-model:page-index="page" :page-size="10" :total="35" show-first-last />
       <TablePagination v-model:page-index="page" :page-size="10" :total="35" />
 
       <DataTable

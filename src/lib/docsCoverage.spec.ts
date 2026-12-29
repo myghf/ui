@@ -141,6 +141,7 @@ const MAP: Record<string, string> = {
   TableCell: 'components/table.md',
   TableEmpty: 'components/table.md',
   TablePagination: 'components/table.md',
+  Pagination: 'components/pagination.md',
   DataTable: 'components/data-table.md',
   TreeTable: 'components/tree-table.md',
   TreeSelect: 'components/tree-select.md',

@@ -17,7 +17,7 @@ const EXPECTED = [
   'Tooltip', 'TooltipHint', 'Popover', 'Accordion', 'AccordionItem', 'CommandPalette',
   'TransferList',
   'Table', 'TableHeader', 'TableBody', 'TableRow', 'TableHead', 'TableCell',
-  'TableEmpty', 'TablePagination', 'DataTable', 'TreeTable', 'TreeSelect',
+  'TableEmpty', 'TablePagination', 'Pagination', 'DataTable', 'TreeTable', 'TreeSelect',
   'useTheme', 'createTheme', 'ThemeToggle',
   'createConfig', 'provideMyGhfConfig', 'useMyGhfConfig', 'myghfConfigKey', 'defaultConfig',
   'Toaster', 'useToast', 'createToastStore',
