@@ -89,10 +89,8 @@ Follow the palette rules in [`DESIGN.md`](https://github.com/myghf/ui/blob/main/
 - **Rendered contrast: body text is asserted; the brand exception is documented.** The palette
   guard (`src/lib/contrast.spec.ts`) checks the tokens, and the browser tests (`tests/browser/`)
   assert that body text meets AA against the real computed CSS in light **and** dark. The
-  brand-limited pair — `muted` text (≈3.95:1) — is excluded there and pinned as an
-  exception; see `DESIGN.md` §6. The primary solid button now meets AA: it uses
-  `primary-700` (≈6.6:1) with white text, and the guard fails if any component pairs
-  `bg-primary-500` with white text.
+  brand-limited pairs — `muted` text (≈3.95:1) and the AHC-matching `primary-500` solid
+  button with white text (≈2.9:1) — are documented exceptions; see `DESIGN.md` §6.
 - **No pixel/visual regression test.** Direction and theme are covered functionally (the source
   guard `src/lib/rtlCoverage.spec.ts`, plus axe in RTL and dark in `tests/browser/`), but nothing
   compares screenshots, so pixel-correct mirroring is still reviewed by inspection against the

@@ -262,8 +262,8 @@ function save() {
 - **Defaults:** `Table` is borderless by default (wrap it or pass `contained`),
   `TabsContent` has no default padding (`:padding="true"` to add `pt-4`), and `Progress`
   resolves indeterminate from explicit `indeterminate` or a missing numeric `modelValue`.
-- **Button default:** solid primary stays on `primary-700` with white text for WCAG AA;
-  focus rings, selected states, and links use the brand blue scale.
+- **Button default:** solid primary and secondary use `primary-500` and
+  `secondary-500` with white text, matching AHC Analytics.
 - **Selected picker cells / checked controls:** use `primary-700` with white text for
   AA-safe text (date/time pickers, steppers) and `primary-500` for non-text accents.
 

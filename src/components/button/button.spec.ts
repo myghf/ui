@@ -146,11 +146,4 @@ describe('Button', () => {
     expect(wrapper.classes()).toContain('w-full')
     expect(wrapper.classes()).toContain('rounded-xl')
   })
-
-  it('does not pair bg-primary-500 with white text on the default solid button', () => {
-    const cls = buttonVariants({ variant: 'default' })
-
-    expect(cls).toContain('bg-primary-700')
-    expect(cls).not.toContain('bg-primary-500')
-  })
 })
