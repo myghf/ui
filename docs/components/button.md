@@ -90,7 +90,7 @@ import { Button, buttonVariants } from '@myghf/ui'
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `variant` | `'default' \| 'destructive' \| 'success' \| 'warning' \| 'outline' \| 'secondary' \| 'ghost' \| 'link' \| 'soft'` | `'default'` | Visual style. Solid primary uses `primary-700` with white text to meet WCAG AA; other accents use `primary-500`. |
+| `variant` | `'default' \| 'destructive' \| 'success' \| 'warning' \| 'outline' \| 'secondary' \| 'ghost' \| 'link' \| 'soft'` | `'default'` | Visual style. `default` uses `primary-500` (AHC Analytics blue) with white text; `secondary` uses `secondary-500` (AHC Analytics plum). |
 | `size` | `'sm' \| 'default' \| 'lg' \| 'icon' \| 'icon-sm' \| 'icon-lg'` | `'default'` | Control height and padding (`default` is 38px). Icon sizes render a square button. |
 | `as` | `PrimitiveProps['as']` | `'button'` | Element/component to render as (for example `'a'`). |
 | `asChild` | `boolean` | `false` | Render as the single slotted child element instead of wrapping it. |
@@ -145,10 +145,10 @@ None. `Button` does not call `defineExpose`.
 - `outline` and `ghost` style from semantic tokens (`bg-surface`, `text-foreground`,
   `border-border`, `hover:bg-surface-muted`), so they adapt to dark mode automatically.
 - `default`, `secondary`, `destructive`, `success`, and `warning` use brand-scale
-  backgrounds; `default` stays on `primary-700` so white text meets WCAG AA. `outline`,
-  `ghost`, `link`, and `soft` adapt through semantic/dark variants (`dark:text-primary-300`
-  for link text). The focus-ring offset uses `dark:focus-visible:ring-offset-background` so
-  the ring stays visible on dark surfaces.
+  backgrounds; `default` and `secondary` use the `primary-500` / `secondary-500` AHC
+  Analytics colors. `outline`, `ghost`, `link`, and `soft` adapt through semantic/dark
+  variants (`dark:text-primary-300` for link text). The focus-ring offset uses
+  `dark:focus-visible:ring-offset-background` so the ring stays visible on dark surfaces.
 - Buttons are direction-neutral: sizes use symmetric `px-*` padding and the base uses
   `gap-2`, an inline-flex layout, and `whitespace-nowrap`. No logical-property overrides
   are required.

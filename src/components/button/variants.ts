@@ -4,7 +4,7 @@ export const buttonVariants = tv({
   base: "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   variants: {
     variant: {
-      default: 'bg-primary-700 text-white shadow-xs hover:bg-primary-800 active:translate-y-px',
+      default: 'bg-primary-500 text-white shadow-xs hover:bg-primary-500/90 active:translate-y-px',
       destructive:
         'bg-error-500 text-white shadow-xs hover:bg-error-600 active:translate-y-px',
       success: 'bg-success-500 text-white shadow-xs hover:bg-success-600 active:translate-y-px',
@@ -12,7 +12,7 @@ export const buttonVariants = tv({
         'bg-warning-500 text-warning-900 shadow-xs hover:bg-warning-600 active:translate-y-px',
       outline:
         'border border-border bg-surface text-foreground shadow-xs hover:bg-surface-muted',
-      secondary: 'bg-secondary-500 text-white hover:bg-secondary-600',
+      secondary: 'bg-secondary-500 text-white hover:bg-secondary-500/75',
       ghost: 'text-foreground hover:bg-surface-muted',
       link: 'text-primary-700 underline-offset-4 hover:underline dark:text-primary-300',
       soft: 'bg-primary-50 text-primary-800 hover:bg-primary-100 dark:bg-primary-900/40 dark:text-primary-200 dark:hover:bg-primary-900/60',
